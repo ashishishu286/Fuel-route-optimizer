@@ -383,3 +383,27 @@ def test_zero_and_fallback_map_text(client, origin, osrm):
     assert b"mean price in IL" in page and b"State average" in page
     assert b"optimization=balanced" in page and b"optimization=cheapest" in page
     osrm.assert_called_once()
+
+
+def test_client_quota_counts_hits_separates_ips_and_ignores_forwarded_for(
+    client, osrm, monkeypatch
+):
+    from planner.views import RouteThrottle
+
+    monkeypatch.setitem(RouteThrottle.THROTTLE_RATES, "anon", "2/min")
+    same = {**TRIP, "finish": TRIP["start"]}
+    for _ in range(2):
+        assert client.post(URL, same, format="json").status_code == 200
+    blocked = client.post(URL, same, format="json", HTTP_X_FORWARDED_FOR="192.0.2.5")
+    assert blocked.status_code == 429 and int(blocked["Retry-After"]) > 0
+    assert (
+        client.post(URL, same, format="json", REMOTE_ADDR="192.0.2.6").status_code
+        == 200
+    )
+    osrm.assert_not_called()
+
+
+def test_client_quota_cache_failure_returns_503(client, osrm, monkeypatch):
+    monkeypatch.setattr(caches["default"], "get", Mock(side_effect=CacheError()))
+    assert client.post(URL, TRIP, format="json").status_code == 503
+    osrm.assert_not_called()

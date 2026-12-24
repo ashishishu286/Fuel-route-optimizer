@@ -117,7 +117,7 @@ spec = {
     "openapi": "3.0.3",
     "info": {
         "title": "Fuel Route",
-        "version": "2.0.0",
+        "version": "2.1.0",
         "description": "Plan fuel purchases on a US driving route. Select Try it out to send a request. Prices come from a CSV snapshot. Locations are city estimates. Allow at least one second between new routes.",
     },
     "paths": {
@@ -138,7 +138,9 @@ spec = {
                     "422": {
                         "description": "No road route or insufficient range between stations"
                     },
-                    "429": {"description": "Routing slot busy. Observe Retry-After."},
+                    "429": {
+                        "description": "Client limit reached or routing slot busy. Observe Retry-After."
+                    },
                     "503": {
                         "description": "Routing, cache or station data unavailable"
                     },

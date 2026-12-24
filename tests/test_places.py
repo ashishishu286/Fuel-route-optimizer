@@ -94,3 +94,9 @@ def test_every_city_center_is_in_its_declared_state():
         ).all(), state
     with pytest.raises(ValueError):
         resolve("Wake Island, HI")
+
+
+def test_williams_arizona_uses_town_not_distant_postal_center():
+    assert resolve("Williams, AZ").coords == pytest.approx(
+        (-112.183296, 35.24664), abs=0.015
+    )

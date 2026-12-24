@@ -16,6 +16,8 @@ The application reads three local files at runtime. It never sends station addre
 4. Check each rounded center against the declared state. For outliers, try another same-name source point within 20 miles inside that state. Exclude keys with no such evidence. This final check excluded seven localities in the bundled snapshot. Coastlines and borders are approximate.
 5. Resolve API input and imported stations from this same lookup. Suggestions are shown for likely input typos. No guessed name is silently accepted. Unmatched station IDs and cities are reported on standard error.
 
+**Reviewed exception for Williams, Arizona.** ZIP 86046 has a postal center roughly 20 miles north of the city. The two records for I-40 Exit 163 use the GeoNames town center (35.24946, −112.19100), close to the 2024 Census city point (35.24664, −112.183296). The builder applies this one reviewed exception before checking state boundaries. Tests guard both Williams and other repeated names.
+
 All 6,626 US station IDs have an offline match. Stations sharing a city share a point. In particular, a highway exit can be well outside the ten-mile corridor even when the estimated point is inside it. The lookup supports a demo and cannot verify pump positions.
 
 ## Optional rebuild

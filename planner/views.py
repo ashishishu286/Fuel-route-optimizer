@@ -9,8 +9,10 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.http import require_GET
 from redis.exceptions import RedisError
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, throttle_classes
+from rest_framework.exceptions import APIException
 from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle
 
 from .models import Station
 from .serializers import RouteSerializer
@@ -22,7 +24,23 @@ from .services.stations import NoPrices
 logger = logging.getLogger("fuel")
 
 
+class ThrottleUnavailable(APIException):
+    status_code = 503
+    default_detail = "Request limit service unavailable. Try again later."
+
+
+class RouteThrottle(AnonRateThrottle):
+    """DRF checks throttles before the view's own Redis error handling."""
+
+    def allow_request(self, request, view):
+        try:
+            return super().allow_request(request, view)
+        except RedisError as exc:
+            raise ThrottleUnavailable() from exc
+
+
 @api_view(["POST"])
+@throttle_classes([RouteThrottle])
 def route(request):
     begin = perf_counter()
     serializer = RouteSerializer(data=request.data)

@@ -187,6 +187,10 @@ Compose connects `web`, `db` and `redis` on a private network. Inside `web`, loc
 
 Gunicorn runs two Python workers. Preloading the application builds the city dictionary and resolves Django's URLs once before the workers fork. Keeping that read-only work out of the first request reduces startup latency.
 
+### Why are there two request limits?
+
+The DRF throttle in `views.py` counts requests from one direct client IP in Redis, even if the plan is cached. Its default is 60 per minute. This check happens before the view runs. A Redis failure here returns 503. The second guard in `planning.py` controls outgoing OSRM calls across all clients and workers. It applies only when we need a new road. You can exhaust the first limit while making zero OSRM requests.
+
 ## 15 likely interview questions
 
 ### 1. What exactly is optimal here?

@@ -1,8 +1,14 @@
-# Version 2 verification
+# Version 2.1 verification
+
+**77 tests passed** with real PostgreSQL and Redis. The three new tests cover the Williams location, independent client quotas including cache hits and forwarded headers, and the 503 response if Redis fails before the view. The rebuilt lookup differs from v2 only for Williams, AZ. Both station IDs 69426 and 72044 use that center. A broader automatic rule was rejected after it moved Pleasant Hill, NC to a different locality.
+
+Replaying recorded OSRM responses gave 19 purchases for $612.26 and 8 for $615.14 on Chicago to Los Angeles, $84.95 on Fairfield to Chicago, and an explicit $57.44 state estimate on Los Angeles to San Diego. Equal endpoints still returned zero. The prior live HTTP, browser and Postman measurements below belong to v2. They were not newly measured for v2.1.
+
+## Version 2 baseline
 
 The app ran on localhost with two Gunicorn workers, PostgreSQL 16.2 and Redis 6.2.14. The Python environment used Python 3.12.16, Django 6.1.4, Django REST Framework 3.18.3 and Gunicorn 27.0.1.
 
-## Live Chicago to Los Angeles request
+### Live Chicago to Los Angeles request
 
 The following measurements came from three HTTP POSTs on 24 December 2026. The first started with an empty Redis cache. The second repeated the request. The third selected Balanced with the same $3 budget. A GET of each returned map link also succeeded.
 
@@ -14,7 +20,7 @@ The following measurements came from three HTTP POSTs on 24 December 2026. The f
 
 OSRM returned a route of 2,018.628149 miles and a driving time of 35.356 hours. Both plans used 201.8628149 gallons. The response contained 765 display points. The first JSON body measured 28,399 bytes. The Balanced response measured 23,045 bytes. Client time includes local transfer and parsing up to receiving the HTTP response. View time excludes final rendering. These are sample observations, and public routing latency varies.
 
-## Checks performed
+### Checks performed on v2
 
 - Checked the Git archive, dependency consistency, Compose configuration, Django system checks and migration status. Tested startup against an empty database and repeated startup. A regression test corrects a deliberately wrong Fairfield record while preserving its custom price.
 - Loaded 6,626 unique US station IDs across 48 states from 8,151 CSV rows. Excluded 620 non-US rows and 905 duplicate US rows. Zero unmatched station IDs. Rebuilding the two offline files from the same sources produced identical bytes.

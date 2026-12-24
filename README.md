@@ -1,8 +1,10 @@
-# Fuel Route · Version 2
+# Fuel Route · Version 2.1
 
 A Django REST API that compares fuel purchases along one US road route. Supply two places to get a cost breakdown, an ordered list of purchases, GeoJSON and an interactive map. The original two-field request still uses **500 miles of range, 10 mpg and cheapest mode**.
 
 [Learn the code](LEARN.md) · [Five-minute Loom outline](LOOM.md) · [Verification](VERIFICATION.md) · [Postman collection](postman/Fuel-Route.postman_collection.json) · [Data credits](data/README.md)
+
+Version 2.1 corrects the Williams, AZ city center for both I-40 Exit 163 listings. It also adds a configurable per-IP request limit to the route API. Original vehicle and pricing defaults are unchanged.
 
 ## What does skipping a stop cost?
 
@@ -28,12 +30,12 @@ docker compose up --build
 
 Wait for Gunicorn to listen on port 8000. Open the [trip planner](http://127.0.0.1:8000/), [interactive Swagger UI](http://127.0.0.1:8000/api/docs/) or [health check](http://127.0.0.1:8000/api/health/). No API key or geographic download is needed. The first uncached driving route requires internet access.
 
-**Upgrading from Version 1 on Fedora** — Extract the new folder beside the existing one. The following keeps the old PostgreSQL volume intact. The new directory uses a separate Compose project and starts with the bundled price snapshot.
+**Upgrading from Version 1 or 2 on Fedora** — Extract the new folder beside the existing one. The following keeps the old PostgreSQL volume intact. The new directory uses a separate Compose project and starts with the bundled price snapshot.
 
 ```bash
-cd ~/Videos/fuel-route
+cd ~/Videos/fuel-route  # use ~/Videos/fuel-route-v2 if V2 is running
 sudo docker compose down
-cd ~/Videos/fuel-route-v2
+cd ~/Videos/fuel-route-v2.1
 cp -n .env.example .env
 sudo docker compose up --build
 ```
@@ -129,7 +131,7 @@ The tank capacity equals range divided by mpg. For example, 600 miles at 15 mpg 
 | 404 | Expired or unknown map |
 | 405 / 415 | Wrong method or content type |
 | 422 | No driving route, distinct locations snapped to one road point, or a gap beyond the vehicle range. Gap errors include both mile markers. |
-| 429 | Demo routing slot busy or the same route already in progress. Observe `Retry-After`. |
+| 429 | Client limit reached, routing slot busy or the same route already in progress. Observe `Retry-After`. |
 | 503 | Upstream timeout, malformed route, missing prices or unavailable dependency |
 
 ## How the calculation works
@@ -145,6 +147,7 @@ The tank capacity equals range divided by mpg. For example, 600 miles at 15 mpg 
 ## Caching, operations and limits
 
 - The two modes share a one-hour bundle keyed by road, endpoint labels, vehicle, budget and price version. A separate 24-hour cache keeps raw geometry. Changing prices, vehicle or budget can reuse the route. A manual import changes the plan key after commit. Existing links keep their original snapshot until expiry. Redis restarts discard the local cache.
+- The route API applies a best-effort per-IP limit of 60 requests per minute, including cache hits and invalid requests. Set `API_THROTTLE_RATE` in `.env` to adjust it. DRF uses Redis and ignores forwarding headers for this direct localhost setup. Clients behind one proxy can share a quota. Configure trusted proxies explicitly before deployment. Simultaneous requests can race, so use a gateway for a strict limit.
 - A cold driving route uses one HTTP request. A repeat uses zero. Atomic Redis keys protect concurrent misses and reserve one shared public routing slot per second. The client sets connect and read timeouts, disables redirects and does no automatic retries. Successful requests log mode, time, cache status, call count and purchases.
 - OSRM chooses a road route. The planner optimizes purchases on that route. It excludes detours, stop time, traffic updates, opening hours and vehicle-specific road restrictions. Only endpoints are checked against US boundaries. A route may cross another country. Incomplete coverage can produce 422 even where real pumps exist.
 - The supplied prices are a snapshot and city matches cannot confirm individual exits. Real navigation would need verified pump coordinates, current prices, road access, a reserve and detour costs.
@@ -153,4 +156,4 @@ The tank capacity equals range divided by mpg. For example, 600 miles at 15 mpg 
 
 ## GitHub handoff
 
-The ZIP includes Git history on `main` and no remote. A GitHub Actions workflow builds the Compose stack and runs checks on pushes and pull requests. To create a new private repository from the extracted project using an authenticated GitHub CLI, use `gh repo create fuel-route-v2 --private --source=. --remote=origin --push`. Keep the assessment data private unless its owner allows redistribution. Never commit `.env`.
+The ZIP includes Git history on `main` and no remote. A GitHub Actions workflow builds the Compose stack and runs checks on pushes and pull requests. To create a new private repository from the extracted project using an authenticated GitHub CLI, use `gh repo create fuel-route-v2.1 --private --source=. --remote=origin --push`. Keep the assessment data private unless its owner allows redistribution. Never commit `.env`.

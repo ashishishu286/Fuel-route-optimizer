@@ -71,6 +71,11 @@ def in_state_center(state, preferred, towns, postal, census):
     return None
 
 
+# Reviewed exceptions where an unusually large ZIP misplaces a town.
+# Both I-40 Exit 163 rows and the Census city support the GeoNames center.
+REVIEWED_CENTERS = {("williams", "AZ"): (35.24946, -112.19100)}
+
+
 def build_cities(source):
     with (DATA / "fuel-prices-for-be-assessment.csv").open() as f:
         required = {city_key(r["City"], r["State"]) for r in csv.DictReader(f)}
@@ -101,6 +106,7 @@ def build_cities(source):
         for key in keys:
             candidates = towns[key], postal[key], census[key]
             name, center = choose(*candidates)
+            center = REVIEWED_CENTERS.get(key, center)
             verified = in_state_center(key[1], center, *candidates)
             if verified is None:
                 print("Excluded unconfirmed location", name, key[1])
