@@ -6,24 +6,24 @@ A driver gives us two places. We choose how much gas to buy along **one road rou
 
 | Day | What to do | Check yourself |
 | --- | --- | --- |
-| 1 | Run the app, send requests 01 and 02 in Postman, open the map, then trace `urls.py`, `views.py` and `planning.py`. | Can you explain why the second POST and map GET need zero routing calls? |
-| 2 | Draw the worked example below. Run `pytest -q tests/test_optimizer.py` inside the web container. Read the projection and importer tests. | Predict the amount bought at mile 500 before looking at the answer. |
+| 1 | Run the app, send requests 01, 02 and 04 in Postman, open the map, then trace `urls.py`, `views.py` and `planning.py`. | Can you explain why the second POST and map GET need zero routing calls? |
+| 2 | Work through both examples. Run `pytest -q tests/test_optimizer.py tests/test_balanced.py` in the web container. Trace a stop back to its database row. | Predict the amount bought at mile 500 before looking at the answer. |
 | 3 | Explain one database query, both Redis keys and the three containers. Rehearse [the Loom outline](LOOM.md) twice. | Answer the 15 questions at the end without opening the code. |
 
-Use `docker compose exec web` before a Python or pytest command when working in Docker.
+Use `docker compose exec web` before Python or pytest commands in Docker. Add `sudo` if required on Fedora. Start with the default greedy algorithm. Learn the optional Balanced search after you can explain how leftover fuel works.
 
 ## Walk one request through the code
 
 Imagine `POST /api/route/` with Chicago and Los Angeles.
 
-1. Gunicorn accepts HTTP and hands the request to Django. The URL points to `route`. DRF reads JSON. A serializer checks both fields and resolves places. Chicago becomes latitude 41.85003, longitude −87.65005. A missing city or identical endpoints return 400 here.
-2. `plan_trip` reads the current station data version from Redis. The plan key includes the ordered endpoints, their labels and the data version. A cached answer goes straight back to the view. The view builds the map link for this host and attaches fresh timing and call counts.
-3. If the complete plan is missing, `load_route` looks for the road geometry separately. When it is missing too, a short-lived Redis key protects the same route from concurrent calculations. A second key limits all workers together to one public request per second. A busy caller gets 429 and can try again.
+1. Gunicorn accepts HTTP and hands the request to Django. The URL points to `route`. DRF reads JSON. A serializer checks both fields and resolves places. Chicago becomes latitude 41.85003, longitude −87.65005. A missing or unknown city returns 400. A typo may include a suggestion. The serializer also validates vehicle settings, mode and the extra budget.
+2. `plan_trip` reads the current station data version from Redis. The plan key includes the ordered endpoints, labels, data version, vehicle and budget. The same bundle serves both modes. A cached answer goes straight back to the view. The view builds the map link for this host and attaches fresh timing and call counts.
+3. If the resolved coordinates are equal, the service can make a zero-mile plan with a single map point without consulting a router or station table. For a driving trip with no cached plan, `load_route` looks for the road geometry separately. When it is missing too, a short-lived Redis key protects the same route from concurrent calculations. A second key limits all workers together to one public request per second. A busy caller gets 429 and can try again.
 4. `get_route` sends one GET to OSRM. The API input uses latitude first, while the URL and returned GeoJSON use longitude first. The client validates the response and converts meters to miles by dividing by 1,609.344.
 5. `find_offers` gets candidate rows in one SQL query. It keeps the cheapest station at each shared coordinate. The geometry code estimates which mile a driver passes each station and how far it lies from the route.
-6. If no station is within ten miles of the origin, one SQL average supplies an estimated price at mile zero. It would be impossible to start empty and drive to a distant first pump. The response flags this assumption.
-7. `optimize` sees only offers and total miles. It returns positive purchases. `make_plan` attaches station details, rounds each receipt to cents, totals the receipts and simplifies the line for the browser.
-8. Redis keeps the complete result for one hour. The map GET retrieves that same snapshot. Django safely embeds its JSON in HTML. Leaflet draws the route, markers and tiles. Clicking a row uses the data already on the page.
+6. If no station is within ten miles of the origin, one SQL query computes three possible averages. Use stations within 50 miles if available, then the origin state, then the whole US. It would be impossible to start empty and drive to a distant first pump. The response flags this assumption.
+7. `optimize` turns the offers, total miles and vehicle limits into the cheapest plan. `balance` looks for fewer purchases within the budget. `describe` attaches station details and calculates arrival and departure fuel. `make_plans` pairs both lists with one simplified route and two totals.
+8. Redis keeps the complete result for one hour. The map GET retrieves that same snapshot. A mode change on the map reads the other list from the bundle, with no new SQL or OSRM call. Django safely embeds its JSON in HTML. Leaflet draws the route, markers and tiles. Clicking a row uses the data already on the page.
 
 ## Files to open
 
@@ -33,25 +33,30 @@ Paths are relative to the repository root. Empty `__init__.py` files mark import
 | --- | --- |
 | `manage.py` | Command-line entry to Django for migration, import and checks |
 | `config/settings.py` | Reads environment variables, selects PostgreSQL, Redis, JSON rendering, template discovery and local asset serving |
-| `config/urls.py` | Maps two URLs to two views |
+| `config/urls.py` | Maps the form, API, map, health, schema and Swagger URLs |
 | `config/wsgi.py` | Creates the callable that Gunicorn runs. Resolves the URL and loads the city dictionary before Gunicorn forks its workers |
 | `planner/models.py` | Defines a station, positive price constraint, OPIS primary key and bounding-box index |
 | `planner/migrations/0001_initial.py` | Versioned instructions Django uses to create the schema in an empty database |
-| `planner/management/commands/load_fuel_data.py` | Filters the CSV, chooses the lowest price, matches cities, bulk inserts, then changes the price version after commit |
-| `planner/serializers.py` | Checks both required strings and reports errors under the relevant field |
-| `planner/views.py` | Handles HTTP, maps exceptions to status codes, adds timing and builds map URLs |
-| `planner/services/places.py` | Normalizes and resolves city keys, tests numeric coordinates against the US outline |
+| `planner/management/commands/load_fuel_data.py` | Imports a price snapshot, or refreshes coordinates on an existing installation. Changes the price version after commit |
+| `planner/serializers.py` | Validates endpoints, vehicle settings, budget and mode and rejects unknown fields |
+| `planner/views.py` | Handles HTTP, maps exceptions to status codes, logs timing, serves health checks and builds map URLs |
+| `planner/schema.py` | OpenAPI contract for Swagger, including example JSON and the response fields |
+| `planner/services/places.py` | Normalizes city keys, suggests spelling corrections and tests coordinates against state outlines |
 | `planner/services/routing.py` | Encapsulates the external URL, timeouts, response checks and unit conversion |
-| `planner/services/stations.py` | Finds nearby stations and computes their mile markers |
+| `planner/services/stations.py` | Finds nearby stations, computes mile markers and estimates a missing starting price |
 | `planner/services/optimizer.py` | Pure Python fuel choices, tank accounting and gap detection |
+| `planner/services/balanced.py` | Tries fewer purchases under a maximum premium, using dynamic programming |
+| `planner/services/receipts.py` | Explains each purchase and tracks fuel before and after, cost and distance to the next purchase or finish |
 | `planner/services/planning.py` | Coordinates both caches, calls the services and assembles the priced plan |
+| `planner/templates/planner/home.html`, `brand.html` and `public/home.css` | A simple trip form using the same JSON API as Postman |
+| `planner/templates/planner/docs.html` and `public/swagger/` | The API explorer and its locally served JavaScript, CSS and licenses |
 | `planner/templates/planner/map.html` | Server-rendered itinerary, totals and safely embedded route data |
 | `planner/templates/planner/map.css` | Desktop and mobile layout, stop buttons and marker styles |
 | `planner/templates/planner/map.js` | Leaflet route, numbered stop groups, popup and fit controls |
 | `planner/templates/planner/error.html` | Explains expired links or an unavailable cache |
 | `public/leaflet/` | Vendored Leaflet JS, CSS, images and upstream license. WhiteNoise serves these with Gunicorn |
 | `data/fuel-prices-for-be-assessment.csv` | Supplied retail prices, one price observation per row |
-| `data/cities.csv.gz` and `data/us.wkb.gz` | Compressed lookup and boundary, ready to load offline |
+| `data/cities.csv.gz` and `data/states.json.gz` | Compressed lookup and boundary, ready to load offline |
 | `data/README.md` and `scripts/build_lookup.py` | Attribution, optional rebuild instructions and the one-time conversion code |
 | `Dockerfile` and `entrypoint.sh` | Build the Python environment, then run migrations and initial import before starting the server |
 | `compose.yaml` | Defines the three containers, health checks, private network and database volume |
@@ -64,9 +69,18 @@ Paths are relative to the repository root. Empty `__init__.py` files mark import
 | `tests/test_places.py` | Aliases, malformed inputs, US boundary, Alaska and Hawaii |
 | `tests/test_stations.py` | Closest points inside segments, repeated coordinates, blocks and SQL counts |
 | `tests/test_optimizer.py` | Worked example, edge cases and a separate dynamic programming solver |
+| `tests/test_balanced.py` | Fewer-stop search compared to exhaustive purchases on 2,000 small trips and a fractional budget example |
 | `tests/test_api.py` | Mocked routing calls, real cache and SQL, response contract, failures and escaping |
-| `postman/Fuel-Route.postman_collection.json` | Seven requests and automatic assertions for a running server |
+| `postman/Fuel-Route.postman_collection.json` | Eleven requests and automatic assertions for a running server |
+| `.github/workflows/test.yml` | Builds and checks the Compose stack in GitHub Actions on pushes and pull requests |
+| `docs/route.png` | Screenshot of a running map for the README |
 | `README.md`, `VERIFICATION.md`, `LOOM.md` | Setup and API contract, actual evidence and recording outline |
+
+## The Fairfield bug
+
+A city name can occur more than once in one state. The old lookup used the largest population and picked a place close to Chicago for Fairfield, IL. The highway addresses in the CSV pointed to a different city. The corrected point is near 38.379 north, 88.360 west. The recorded road route from there to Chicago is about 269 miles.
+
+The offline builder now cross-checks a populated center against the median of the local postal coordinates. If they strongly disagree, it looks for a nearby Census place and same-name populated entry. A final check verifies every retained point against its state polygon. An automated test covers all retained city centers, and another checks 22 specific localities. Even a correct town match cannot give us the exact gas pump. The original assignment CSV has no pump coordinates.
 
 ## How geometry becomes a list of prices
 
@@ -108,11 +122,29 @@ Repeat the exchange after each choice. The algorithm advances in strictly increa
 
 For `n` distinct offers the sort costs O(n log n). The simple look-ahead can cost O(n²) when prices keep rising and many offers are in range. Storage is O(n). The short candidate list makes this readable implementation practical here.
 
+## How Balanced works
+
+**Why keep two plans?** Imagine driving 110.5 miles at 10 mpg. Gas costs $3.01 at the start and $3.00 at mile 10.5. The cheapest plan buys 1.05 gallons now and 10 later. Rounded receipts total $33.16. Buying all 11.05 gallons at the start costs $33.26. With nine cents extra, keep both purchases. With ten cents extra, one purchase is enough. The test in `test_balanced.py` checks this boundary.
+
+**What is the search allowed to change?** It can choose any eligible pump along the same route, even one the greedy plan passed. The default budget is the cheapest cost plus $3. The initial fill counts as a purchase. With no driving, both modes need zero.
+
+**What does the code remember?** A layer groups paths with the same number of purchases. Each arrival is described by a location, fuel remaining in miles, money spent and purchase history. Reaching the same pump with the same fuel for a higher raw cost never improves the remaining trip. Keep the cheaper path.
+
+1. Start at mile zero with no fuel and no cost. Try one purchase, then two, and so on, stopping before reaching the greedy plan's count.
+2. For each possible next purchase within range, buy just enough to reach it if its price is lower. Otherwise fill here. If the tank already contains enough, the search can skip this purchase by considering a longer direct leg. The free finish is a possible next point.
+3. Discard paths above the raw budget. When a layer reaches the finish, check that the sum of rounded receipts also fits. Return the first passing layer or fall back to the cheapest plan.
+
+**Why the binary search?** For a departure with `D` miles of range after arriving with `F` miles, we pay `(D − F) × price / mpg`. To compare several arrivals at this pump, multiply spend by mpg. Now the quantity that varies is `spent × mpg − F × price`. The term `D × price` is common. Sort arrivals by fuel and keep only improving values of that varying term. A binary search finds the best eligible arrival with `F < D`, which ensures a positive purchase. This comparison does not round fuel to whole gallons.
+
+**What are the limits?** With `n` distinct offers and `k` purchases in the greedy plan, a layer can have O(n²) arrival states. The sorting and searches take up to O(k n² log n) across layers, with extra work to copy purchase histories. A cheaper raw path can round to a slightly higher receipt total. Keeping only the raw winner can miss a shorter alternative right at the cent boundary. The final budget check still prevents overspending. The code has no minimum purchase size.
+
 ## Why trust the algorithm?
 
 The independent test uses a smaller grid. One unit represents 50 miles, or five gallons. For every position and remaining tank level it records the lowest known cost. It tries **every** purchase amount that fits and discards states that run out of fuel. This solver has no rule about cheaper pumps.
 
 The fixed random seed generates 5,000 reproducible trips, including ties and gaps. The test compares minimum costs or infeasibility. It separately simulates each greedy purchase to check arrival fuel, capacity and an empty tank at the finish. The grid comparison supports the exchange argument. A separate fractional case checks decimal arithmetic.
+
+For Balanced, another independent solver tries all purchase quantities at each mile. It tracks fuel and purchase count, then compares the least feasible count and cost against the new search for 2,000 seeded trips. Its integer grid cannot prove results for every fractional input. The decimal example above tests the budget boundary separately.
 
 ## PostgreSQL, Redis and Docker in this project
 
@@ -140,7 +172,7 @@ Redis is a shared in-memory store. A key identifies a value. A time to live (TTL
 | Key concept | Lifetime | Reason |
 | --- | --- | --- |
 | Route | 24 hours | Geometry is independent of price changes |
-| Finished plan | 1 hour | Reuse the JSON and map snapshot |
+| Finished plan | 1 hour | Reuse both plans and the common map geometry |
 | Price version | Until replacement or cache loss | A successful import makes old plan keys unreachable from new POSTs |
 | Pending route | Released on completion, 50-second expiry | Prevent concurrent duplicate work and recover if a worker dies |
 | OSRM slot | 1 second | Limit outbound demo traffic across workers |
@@ -171,15 +203,15 @@ Every gallon needed before the next full tank's limit is at least as cheap here.
 
 ### 4. Why do some trips under 500 miles still have multiple stops?
 
-Range sets an upper bound on the distance between purchases. Starting empty, a 200-mile journey with a very cheap pump halfway can cost less with two purchases. The model gives no penalty for a stop.
+Range sets an upper bound on the distance between purchases. Starting empty, a 200-mile journey with a very cheap pump halfway can cost less with two purchases. Cheapest gives no penalty for a stop. Balanced can avoid that purchase if the extra cost fits the user's budget.
 
 ### 5. What if there is no station at the origin or a 501-mile gap?
 
-The origin alone can have an explicitly flagged estimate using the nationwide station mean. An internal gap beyond 500 miles is infeasible. The API returns HTTP 422 with its endpoints. A gap of exactly 500 is allowed.
+Only the initial purchase may use an estimate. The response identifies whether it used a 50-mile, state or nationwide average. An internal gap beyond 500 miles is infeasible. The API returns HTTP 422 with its endpoints. A gap of exactly 500 is allowed.
 
 ### 6. Why use a serializer instead of parsing JSON inside the view?
 
-DRF handles missing fields, types, maximum length and error serialization consistently. The custom validation resolves both endpoints and compares coordinates, so two spellings of one city are treated as the same place.
+DRF handles missing fields, types, maximum length and error serialization consistently. Custom validation resolves both endpoints. The service compares coordinates so an alias and its equivalent can produce a zero-mile trip.
 
 ### 7. Why not geocode every address?
 
@@ -191,7 +223,7 @@ The CSV has no reliable observation time for picking a latest price. The minimum
 
 ### 9. How many SQL queries does one request make?
 
-The usual new plan makes one query for candidate stations. A missing starting price adds a single average query. A finished-plan hit or cached map requires no station SQL. Tests assert query counts with Django's test helpers. Connection setup and health checks are separate.
+The usual new plan makes one query for candidate stations. A missing starting price adds one aggregate query that computes all three fallback averages. A finished-plan hit or cached map requires no station SQL. Tests assert query counts with Django's test helpers. Connection setup and health checks are separate.
 
 ### 10. Why index these columns?
 
@@ -207,11 +239,11 @@ A successful import changes the price version in the plan key. The reusable geom
 
 ### 13. How do you know the planner is correct?
 
-Explain the exchange argument and show the seeded dynamic programming test. It covers 5,000 small trips and checks cost, capacity, final fuel and infeasible gaps. This tests the optimizer independently of city matching, which has its own uncertainty.
+Explain the exchange argument and show the seeded dynamic programming test. It covers 5,000 small trips and checks cost, capacity, final fuel and infeasible gaps. A second test checks Balanced on 2,000 small trips. This tests the optimizer independently of city matching, which has its own uncertainty.
 
 ### 14. What was a concrete bug or performance issue?
 
-During verification, a repeated POST took 324 ms at the client while the view measured only 11 ms. Lazy initialization in another worker was a plausible cause. URL resolution was moved into Gunicorn preload. The next clean run measured 6 ms and 23 ms on repeats. Those measurements are observations, not a controlled proof of causality.
+The old population rule sent Fairfield, IL to the wrong part of the state. The fix used local postal and Census evidence and added regression tests for 22 localities. You can demonstrate Fairfield with request 09 in Postman. The test checks that this is a long trip and avoids tying the test to an exact distance that might change with the road network.
 
 ### 15. What would you improve before production?
 
