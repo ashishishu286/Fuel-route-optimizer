@@ -79,3 +79,18 @@ def test_reviewed_localities():
         ("San Simon, AZ", 32.27, -109.23),
     ]:
         assert resolve(name).coords == pytest.approx((lng, lat), abs=0.05), name
+
+
+def test_every_city_center_is_in_its_declared_state():
+    import shapely
+
+    from planner.services.places import cities, state_shapes
+
+    for state, polygon in state_shapes().items():
+        places = [p for p in cities().values() if p.state == state]
+        assert places
+        assert shapely.intersects_xy(
+            polygon, [p.lng for p in places], [p.lat for p in places]
+        ).all(), state
+    with pytest.raises(ValueError):
+        resolve("Wake Island, HI")

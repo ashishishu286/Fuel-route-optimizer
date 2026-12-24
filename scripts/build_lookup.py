@@ -15,7 +15,7 @@ import shapefile
 import shapely
 from shapely.geometry import shape
 
-from planner.services.places import DATA, STATES, city_key
+from planner.services.places import DATA, STATES, city_key, state_shapes
 
 
 def records(path, encoding="utf8"):
@@ -60,6 +60,17 @@ def choose(towns, postal, census):
     return postal[0][0], anchor
 
 
+def in_state_center(state, preferred, towns, postal, census):
+    """Use another nearby same-name center when the first lies outside its state."""
+    polygon = state_shapes()[state]
+    others = [*census, *(t[2] for t in towns), *(p[1] for p in postal)]
+    for candidate in [preferred, *sorted(others, key=lambda p: gap(preferred, p))]:
+        lat, lng = (round(x, 5) for x in candidate)
+        if gap(preferred, candidate) <= 20 and shapely.intersects_xy(polygon, lng, lat):
+            return lat, lng
+    return None
+
+
 def build_cities(source):
     with (DATA / "fuel-prices-for-be-assessment.csv").open() as f:
         required = {city_key(r["City"], r["State"]) for r in csv.DictReader(f)}
@@ -86,10 +97,17 @@ def build_cities(source):
         io.TextIOWrapper(binary, encoding="utf8", newline="") as output,
     ):
         writer = csv.writer(output)
+        count = 0
         for key in keys:
-            name, (lat, lng) = choose(towns[key], postal[key], census[key])
-            writer.writerow([name, key[1], round(lat, 5), round(lng, 5)])
-    print(len(keys), "city keys")
+            candidates = towns[key], postal[key], census[key]
+            name, center = choose(*candidates)
+            verified = in_state_center(key[1], center, *candidates)
+            if verified is None:
+                print("Excluded unconfirmed location", name, key[1])
+                continue
+            writer.writerow([name, key[1], *verified])
+            count += 1
+    print(count, "city keys")
 
 
 def build_states(path):
@@ -113,5 +131,5 @@ def build_states(path):
 
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
-    build_cities(directory)
     build_states(next(directory.glob("*cb_2024_us_state_500k.zip")))
+    build_cities(directory)
