@@ -53,6 +53,25 @@ def read_prices(path):
     return prices.values(), excluded, duplicates
 
 
+def invalidate_plans():
+    cache.set("prices-version", uuid4().hex, timeout=None)
+
+
+@transaction.atomic
+def refresh_coordinates():
+    # Existing volumes may contain custom prices. Only update their positions.
+    changed = []
+    for station in Station.objects.all():
+        place = find_city(station.city, station.state)
+        if place and (place.lat, place.lng) != (station.latitude, station.longitude):
+            station.latitude, station.longitude = place.lat, place.lng
+            changed.append(station)
+    if changed:
+        Station.objects.bulk_update(changed, ["latitude", "longitude"], batch_size=500)
+        transaction.on_commit(invalidate_plans)
+    return len(changed)
+
+
 class Command(BaseCommand):
     help = "Replace US stations with the cheapest row per OPIS ID."
 
@@ -61,10 +80,20 @@ class Command(BaseCommand):
             "--file", default=DATA / "fuel-prices-for-be-assessment.csv"
         )
         parser.add_argument(
+            "--bootstrap",
+            action="store_true",
+            help="Initial load or refresh coordinates while preserving existing prices",
+        )
+        parser.add_argument(
             "--if-empty", action="store_true", help="Skip an already populated table"
         )
 
     def handle(self, *args, **options):
+        if options["bootstrap"] and Station.objects.exists():
+            self.stdout.write(
+                f"Refreshed {refresh_coordinates()} station coordinates. Prices unchanged."
+            )
+            return
         if options["if_empty"] and Station.objects.exists():
             self.stdout.write("Stations already loaded.")
             return
@@ -84,9 +113,7 @@ class Command(BaseCommand):
         with transaction.atomic():
             Station.objects.all().delete()
             Station.objects.bulk_create(matched, batch_size=1000)
-            transaction.on_commit(
-                lambda: cache.set("prices-version", uuid4().hex, timeout=None)
-            )
+            transaction.on_commit(invalidate_plans)
         self.stdout.write(
             f"Loaded {len(matched)} stations. Non-US rows: {excluded}. "
             f"Duplicate US rows: {duplicates}. Unmatched stations: {len(missing)}."

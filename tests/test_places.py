@@ -40,3 +40,42 @@ def test_coordinates():
     assert resolve("41.88, -87.63").coords == (-87.63, 41.88)
     assert resolve("21.3099, -157.8581").lat == 21.3099
     assert resolve("61.2181, -149.9").lat == 61.2181
+
+
+def test_typos_are_suggested_never_silently_substituted():
+    with pytest.raises(ValueError, match="Did you mean Chicago, IL"):
+        resolve("Chicagoo, IL")
+
+
+def test_state_lookup_for_regional_prices():
+    assert resolve("41.88,-87.63").state == "IL"
+    assert resolve("Chicago, IL").state == "IL"
+
+
+def test_reviewed_localities():
+    # Independent geographic checks, roughly 3 miles of tolerance for city centers.
+    for name, lat, lng in [
+        ("Fairfield, IL", 38.38, -88.37),
+        ("Morehead, KY", 38.19, -83.45),
+        ("Holly Springs, MS", 34.78, -89.45),
+        ("Lawrenceville, PA", 42, -77.13),
+        ("Georgetown, IN", 38.30, -85.96),
+        ("Belmont, OH", 40.03, -81.04),
+        ("Geneva, OH", 41.80, -80.95),
+        ("Liberty, PA", 41.56, -77.11),
+        ("Midway, FL", 30.50, -84.46),
+        ("Coldwater, MS", 34.69, -89.98),
+        ("Clay Center, KS", 39.38, -97.13),
+        ("Pleasant Hill, NC", 36.52, -77.52),
+        ("Lake Butler, FL", 30.02, -82.34),
+        ("Genoa, OH", 41.52, -83.36),
+        ("Centerville, IA", 40.73, -92.87),
+        ("Troy, PA", 41.78, -76.79),
+        ("Oak Grove, KY", 36.67, -87.42),
+        ("Mount Vernon, KY", 37.36, -84.33),
+        ("Evergreen, NC", 34.41, -78.91),
+        ("Ridgeway, VA", 36.58, -79.86),
+        ("Elgin, SC", 34.17, -80.79),
+        ("San Simon, AZ", 32.27, -109.23),
+    ]:
+        assert resolve(name).coords == pytest.approx((lng, lat), abs=0.05), name

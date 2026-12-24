@@ -17,6 +17,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+STATIC_URL = "/static/"
 WHITENOISE_ROOT = BASE_DIR / "public"
 TEMPLATES = [
     {"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True}
@@ -39,7 +40,7 @@ CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
         "LOCATION": os.environ["REDIS_URL"],
-        "KEY_PREFIX": "fuel-v1",
+        "KEY_PREFIX": "fuel-v2",
         "OPTIONS": {"socket_connect_timeout": 2, "socket_timeout": 2},
     }
 }
@@ -55,3 +56,12 @@ OSRM_BASE_URL = os.getenv("OSRM_BASE_URL", "https://router.project-osrm.org").rs
 OSRM_USER_AGENT = os.getenv(
     "OSRM_USER_AGENT", "FuelRouteAssessment/1.0 (educational demo)"
 )
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "stdout": {"class": "logging.StreamHandler", "stream": "ext://sys.stdout"}
+    },
+    "loggers": {"fuel": {"handlers": ["stdout"], "level": "INFO", "propagate": False}},
+}

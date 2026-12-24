@@ -1,0 +1,29 @@
+name: Fuel Route checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and start the demo stack
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 150
+      - name: Check schema, readiness and tests
+        run: |
+          curl -fsS http://127.0.0.1:8000/api/health/
+          docker compose exec -T web python manage.py check
+          docker compose exec -T web python manage.py makemigrations --check --dry-run
+          docker compose exec -T web pytest -q
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose logs --tail=80
+      - name: Stop the job's containers
+        if: always()
+        run: docker compose down

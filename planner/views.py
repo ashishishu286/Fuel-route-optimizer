@@ -1,6 +1,10 @@
+import json
+import logging
 from time import perf_counter
 
-from django.db import OperationalError
+from django.core.cache import cache
+from django.db import DatabaseError, OperationalError, connection
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.http import require_GET
@@ -8,11 +12,14 @@ from redis.exceptions import RedisError
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from .models import Station
 from .serializers import RouteSerializer
 from .services.optimizer import FuelGap
 from .services.planning import RoutingBusy, cached_plan, plan_trip
 from .services.routing import NoRoute, RoutingUnavailable
 from .services.stations import NoPrices
+
+logger = logging.getLogger("fuel")
 
 
 @api_view(["POST"])
@@ -41,6 +48,14 @@ def route(request):
             headers={"Retry-After": "1"},
         )
     except RoutingUnavailable as exc:
+        logger.warning(
+            json.dumps(
+                {
+                    "event": "routing_unavailable",
+                    "elapsed_ms": round((perf_counter() - begin) * 1000, 2),
+                }
+            )
+        )
         return Response({"code": "routing_unavailable", "detail": str(exc)}, status=503)
     except (NoPrices, RedisError, OperationalError):
         return Response(
@@ -51,13 +66,28 @@ def route(request):
             status=503,
         )
     url = reverse("route-map", kwargs={"plan_id": plan_id})
+    if data["optimization"] == "balanced":
+        url += "?optimization=balanced"
+    elapsed = round((perf_counter() - begin) * 1000, 2)
+    logger.info(
+        json.dumps(
+            {
+                "event": "route",
+                "optimization": data["optimization"],
+                "cache_hit": hit,
+                "external_calls": calls,
+                "elapsed_ms": elapsed,
+                "stops": data["total_stops"],
+            }
+        )
+    )
     return Response(
         {
             "map_url": request.build_absolute_uri(url),
             "metadata": {
                 "cache_hit": hit,
                 "external_calls": calls,
-                "time_ms": round((perf_counter() - begin) * 1000, 2),
+                "time_ms": elapsed,
             },
             **data,
         }
@@ -66,8 +96,11 @@ def route(request):
 
 @require_GET
 def route_map(request, plan_id):
+    mode = request.GET.get("optimization", "cheapest")
+    if mode not in ("cheapest", "balanced"):
+        return JsonResponse({"detail": "Use cheapest or balanced."}, status=400)
     try:
-        data = cached_plan(plan_id)
+        data = cached_plan(plan_id, mode)
     except RedisError:
         return render(
             request,
@@ -83,3 +116,24 @@ def route_map(request, plan_id):
             status=404,
         )
     return render(request, "planner/map.html", {"plan": data})
+
+
+@require_GET
+def health(request):
+    """Readiness without an external routing request or secrets in responses."""
+    checks = {}
+    try:
+        connection.ensure_connection()
+        checks["postgresql"] = "ok" if Station.objects.exists() else "empty"
+    except DatabaseError:
+        checks["postgresql"] = "unavailable"
+    try:
+        cache.get("prices-version")
+        checks["redis"] = "ok"
+    except RedisError:
+        checks["redis"] = "unavailable"
+    ready = all(value == "ok" for value in checks.values())
+    return JsonResponse(
+        {"status": "ok" if ready else "unavailable", **checks},
+        status=200 if ready else 503,
+    )

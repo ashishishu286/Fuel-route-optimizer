@@ -43,3 +43,22 @@ def test_bad_load_preserves_data_and_reports_unknown(tmp_path):
     with pytest.raises(CommandError):
         call_command("load_fuel_data", file=str(path))
     assert Station.objects.get().opis_id == 1
+
+
+@pytest.mark.django_db(transaction=True)
+def test_upgrade_corrects_v1_station_preserving_custom_price():
+    s = Station.objects.create(
+        pk=69057,
+        city="Fairfield",
+        state="IL",
+        price="4.179",
+        latitude=42.21919,
+        longitude=-88.06147,
+    )
+    call_command("load_fuel_data", bootstrap=True)
+    s.refresh_from_db()
+    assert abs(s.latitude - 38.38) < 0.05 and s.price == Decimal("4.179")
+    version = cache.get("prices-version")
+    assert version
+    call_command("load_fuel_data", bootstrap=True)
+    assert cache.get("prices-version") == version and Station.objects.count() == 1

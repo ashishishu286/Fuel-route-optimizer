@@ -24,6 +24,7 @@ class NoRoute(Exception):
 class Route:
     miles: Decimal
     points: np.ndarray  # GeoJSON order: longitude, latitude
+    duration_hours: float = 0.0
 
 
 def get_route(start, finish):
@@ -53,6 +54,7 @@ def get_route(start, finish):
             raise ValueError("Unexpected OSRM code")
         path = body["routes"][0]
         meters = float(path["distance"])
+        seconds = float(path["duration"])
         points = np.asarray(path["geometry"]["coordinates"], dtype=float)
         if (
             path["geometry"]["type"] != "LineString"
@@ -62,6 +64,8 @@ def get_route(start, finish):
             or not np.isfinite(points).all()
             or (np.abs(points) > [180, 90]).any()
             or not math.isfinite(meters)
+            or seconds < 0
+            or not math.isfinite(seconds)
             or meters < 0
         ):
             raise ValueError("Invalid geometry or distance")
@@ -70,7 +74,7 @@ def get_route(start, finish):
         miles = (Decimal(str(meters)) / Decimal("1609.344")).quantize(
             Decimal("0.000001")
         )
-        return Route(miles, points)
+        return Route(miles, points, round(seconds / 3600, 3))
     except requests.RequestException as exc:
         logger.warning("OSRM request failed (%s)", type(exc).__name__)
         raise RoutingUnavailable(

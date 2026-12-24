@@ -1,16 +1,19 @@
 """Orchestrate two cache lifetimes, routing, pricing and response formatting."""
 
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal
 from hashlib import sha256
 from uuid import uuid4
 
+import numpy as np
 from django.conf import settings
 from django.core.cache import cache
 from shapely import LineString
 from shapely.geometry import mapping
 
 from . import routing
-from .optimizer import optimize
+from .balanced import balance
+from .optimizer import optimize, total
+from .receipts import describe
 from .stations import find_offers
 
 ROUTE_TTL = 24 * 3600
@@ -47,70 +50,93 @@ def load_route(key, start, finish):
         cache.delete(pending)
 
 
-def make_plan(start, finish, route):
-    offers, stations = find_offers(route)
-    purchases = optimize(offers, route.miles)
-    stops = []
-    total = Decimal(0)
-    for purchase in purchases:
-        offer = purchase.offer
-        station = stations.get(offer.station_id)
-        cost = (purchase.gallons * offer.price).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
-        total += cost
-        stops.append(
-            {
-                "station_id": offer.station_id,
-                "name": station.name if station else "Estimated origin fuel",
-                "address": station.address if station else None,
-                "city": station.city if station else None,
-                "state": station.state if station else None,
-                "latitude": station.latitude if station else start.lat,
-                "longitude": station.longitude if station else start.lng,
-                "mile_marker": float(offer.mile),
-                "price_per_gallon": float(offer.price),
-                "gallons_bought": float(purchase.gallons),
-                "cost": float(cost),
-                "estimated_price": station is None,
-            }
-        )
+def make_plans(start, finish, route, range_miles, mpg, max_extra_cost):
     assumptions = [
         "Start empty. Stations within 10 miles of the route origin count as mile zero.",
-        "City-level station locations within 10 miles of the route. Detours are excluded.",
-        "Fixed route, 500-mile tank range, 10 mpg. USD costs rounded per purchase.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only.",
     ]
-    if stops[0]["estimated_price"]:
-        assumptions.append(
-            "No origin station found. First purchase uses the mean US station price."
+    if route.miles:
+        offers, stations = find_offers(route, start.state)
+        cheapest = optimize(offers, route.miles, range_miles, mpg)
+        balanced = balance(
+            offers, route.miles, cheapest, range_miles, mpg, max_extra_cost
         )
-    line = LineString(route.points).simplify(0.002, preserve_topology=False)
-    return {
+        line = mapping(
+            LineString(route.points).simplify(0.002, preserve_topology=False)
+        )
+        fallback = {
+            "nearby": "mean price within 50 miles",
+            "state": f"mean price in {start.state}",
+            "national": "mean US station price",
+        }.get(cheapest[0].offer.price_source)
+        if fallback:
+            assumptions.append(
+                f"No starting station found. Origin fuel uses the {fallback}."
+            )
+    else:
+        stations, cheapest, balanced = {}, [], []
+        line = {"type": "Point", "coordinates": start.coords}
+        assumptions = ["Same start and finish. No driving or fuel purchase needed."]
+
+    summaries = {}
+    plans = {}
+    for mode, purchases in (("cheapest", cheapest), ("balanced", balanced)):
+        plans[mode] = describe(
+            purchases, stations, start, route.miles, range_miles, mpg
+        )
+        summaries[mode] = {
+            "total_cost": plans[mode]["total_cost"],
+            "total_stops": len(purchases),
+        }
+
+    common = {
         "start": start.label,
         "finish": finish.label,
         "distance_miles": float(route.miles),
-        "total_gallons": float(sum(p.gallons for p in purchases)),
-        "total_cost": float(total),
+        "duration_hours": route.duration_hours,
+        "total_gallons": float(route.miles / mpg),
         "currency": "USD",
-        "stops": stops,
+        "range_miles": int(range_miles),
+        "mpg": float(mpg),
+        "tank_capacity_gallons": float(range_miles / mpg),
+        "coordinate_accuracy": "city_level",
+        "max_extra_cost": float(max_extra_cost),
+        "comparison": {
+            **summaries,
+            "stops_saved": len(cheapest) - len(balanced),
+            "extra_cost": float(total(balanced) - total(cheapest)),
+        },
         "assumptions": assumptions,
-        "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames.",
-        "route_geojson": mapping(line),
+        "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+        "route_geojson": line,
     }
+    return {"common": common, **plans}
 
 
-def plan_trip(start, finish):
+def select_plan(bundle, optimization):
+    return {"optimization": optimization, **bundle[optimization], **bundle["common"]}
+
+
+def plan_trip(start, finish, optimization, range_miles, mpg, max_extra_cost):
     version = cache.get_or_set("prices-version", lambda: uuid4().hex, timeout=None)
     route_id = fingerprint(settings.OSRM_BASE_URL, start.coords, finish.coords)
-    plan_id = fingerprint(route_id, version, start.label, finish.label)
-    cached = cache.get("plan:" + plan_id)
-    if cached is not None:
-        return plan_id, cached, True, 0
-    route, calls = load_route("route:" + route_id, start, finish)
-    plan = make_plan(start, finish, route)
-    cache.set("plan:" + plan_id, plan, PLAN_TTL)
-    return plan_id, plan, False, calls
+    # Both modes share a snapshot. Changing vehicle or budget never changes the road.
+    plan_id = fingerprint(
+        route_id, version, start.label, finish.label, range_miles, mpg, max_extra_cost
+    )
+    bundle = cache.get("plan:" + plan_id)
+    if bundle is not None:
+        return plan_id, select_plan(bundle, optimization), True, 0
+    if start.coords == finish.coords:
+        route, calls = routing.Route(Decimal(0), np.array([start.coords])), 0
+    else:
+        route, calls = load_route("route:" + route_id, start, finish)
+    bundle = make_plans(start, finish, route, Decimal(range_miles), mpg, max_extra_cost)
+    cache.set("plan:" + plan_id, bundle, PLAN_TTL)
+    return plan_id, select_plan(bundle, optimization), False, calls
 
 
-def cached_plan(plan_id):
-    return cache.get("plan:" + plan_id)
+def cached_plan(plan_id, optimization):
+    bundle = cache.get("plan:" + plan_id)
+    return select_plan(bundle, optimization) if bundle else None

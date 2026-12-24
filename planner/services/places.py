@@ -2,9 +2,11 @@
 
 import csv
 import gzip
+import json
 import math
 import re
 import unicodedata
+from difflib import get_close_matches
 from functools import cache
 from pathlib import Path
 from typing import NamedTuple
@@ -31,6 +33,7 @@ class Place(NamedTuple):
     label: str
     lat: float
     lng: float
+    state: str
 
     @property
     def coords(self):
@@ -49,17 +52,42 @@ def city_key(city, state):
 def cities():
     with gzip.open(DATA / "cities.csv.gz", "rt", encoding="utf8") as f:
         return {
-            city_key(city, state): Place(f"{city}, {state}", float(lat), float(lng))
+            city_key(city, state): Place(
+                f"{city}, {state}", float(lat), float(lng), state
+            )
             for city, state, lat, lng in csv.reader(f)
         }
 
 
 @cache
-def us_boundary():
-    with gzip.open(DATA / "us.wkb.gz", "rb") as f:
-        geometry = shapely.from_wkb(f.read())
-    shapely.prepare(geometry)
-    return geometry
+def state_shapes():
+    with gzip.open(DATA / "states.json.gz", "rt") as f:
+        shapes = {state: shapely.from_wkb(wkb) for state, wkb in json.load(f).items()}
+    for polygon in shapes.values():
+        shapely.prepare(polygon)
+    return shapes
+
+
+def state_at(lng, lat):
+    for state, polygon in state_shapes().items():
+        if shapely.intersects_xy(polygon, lng, lat):
+            return state
+    return None
+
+
+def unknown_city(city, state):
+    name, code = city_key(city, state)
+    candidates = {
+        key: place.label for (key, st), place in cities().items() if st == code
+    }
+    suggestions = get_close_matches(name, candidates, n=3, cutoff=0.75)
+    if suggestions:
+        return (
+            "Unknown US city. Did you mean "
+            + " or ".join(candidates[k] for k in suggestions)
+            + "?"
+        )
+    return "Unknown US city. Check the spelling or use latitude,longitude."
 
 
 def find_city(city, state):
@@ -79,9 +107,7 @@ def resolve(value):
             raise ValueError("Use a two-letter US state code or DC.")
         place = find_city(city, state)
         if place is None:
-            raise ValueError(
-                "Unknown US city. Check the spelling or use latitude,longitude."
-            )
+            raise ValueError(unknown_city(city, state))
         return place
     try:
         lat, lng = (round(float(part), 6) for part in parts)
@@ -92,7 +118,9 @@ def resolve(value):
         and math.isfinite(lng)
         and -90 <= lat <= 90
         and -180 <= lng <= 180
-        and shapely.intersects_xy(us_boundary(), lng, lat)
     ):
         raise ValueError("Coordinates must be inside the 50 US states or DC.")
-    return Place(f"{lat}, {lng}", lat, lng)
+    state = state_at(lng, lat)
+    if not state:
+        raise ValueError("Coordinates must be inside the 50 US states or DC.")
+    return Place(f"{lat}, {lng}", lat, lng, state)

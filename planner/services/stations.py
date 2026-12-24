@@ -4,7 +4,8 @@ import math
 from decimal import Decimal
 
 import numpy as np
-from django.db.models import Avg
+from django.db.models import Avg, Q
+from django.db.models.functions import Cos, Radians, Sin
 
 from planner.models import Station
 
@@ -92,7 +93,36 @@ def project(points, cities, miles):
     return best, markers
 
 
-def find_offers(route: Route):
+class NoPrices(Exception):
+    pass
+
+
+def origin_estimate(point, state):
+    """One aggregate query computes three fallback tiers for a missing origin."""
+    lng, lat = map(float, point)
+    # The spherical law of cosines gives cos(angular distance). Larger is nearer.
+    north = math.radians(lat)
+    proximity = math.sin(north) * Sin(Radians("latitude")) + math.cos(north) * Cos(
+        Radians("latitude")
+    ) * Cos(Radians("longitude") - math.radians(lng))
+    prices = Station.objects.alias(proximity=proximity).aggregate(
+        nearby=Avg("price", filter=Q(proximity__gte=math.cos(50 / EARTH_MILES))),
+        state=Avg("price", filter=Q(state=state)),
+        national=Avg("price"),
+    )
+    for source in ("nearby", "state", "national"):
+        if prices[source] is not None:
+            return Offer(
+                Decimal(0),
+                prices[source].quantize(Decimal("0.00000001")),
+                None,
+                None,
+                source,
+            )
+    raise NoPrices("No stations loaded. Run load_fuel_data.")
+
+
+def find_offers(route: Route, state=None):
     nearby = candidates(route.points)
     offers, stations = [], {}
     if nearby:
@@ -107,16 +137,12 @@ def find_offers(route: Route):
                 if origin[index] <= CORRIDOR
                 else Decimal(f"{markers[index]:.6f}")
             )
-            offers.append(Offer(mile, station.price, station.pk))
+            offers.append(
+                Offer(
+                    mile, station.price, station.pk, round(float(distances[index]), 3)
+                )
+            )
             stations[station.pk] = station
-
     if not any(o.mile == 0 for o in offers):
-        price = Station.objects.aggregate(mean=Avg("price"))["mean"]
-        if price is None:
-            raise NoPrices("No stations loaded. Run load_fuel_data.")
-        offers.append(Offer(Decimal(0), price.quantize(Decimal("0.00000001")), None))
+        offers.append(origin_estimate(route.points[0], state))
     return offers, stations
-
-
-class NoPrices(Exception):
-    pass
