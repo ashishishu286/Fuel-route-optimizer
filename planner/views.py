@@ -51,42 +51,32 @@ def route(request):
     try:
         result = plan_trip(**serializer.validated_data)
     except FuelGap as gap:
-        return Response(
-            {
-                "code": "fuel_gap",
-                "detail": str(gap),
-                "from_mile": float(gap.start),
-                "to_mile": float(gap.end),
-            },
-            status=422,
+        return route_error(
+            422,
+            "fuel_gap",
+            str(gap),
+            from_mile=float(gap.start),
+            to_mile=float(gap.end),
         )
     except NoRoute as error:
-        return Response({"code": "no_route", "detail": str(error)}, status=422)
+        return route_error(422, "no_route", str(error))
     except RoutingBusy as error:
-        return Response(
-            {"code": "busy", "detail": str(error)},
-            status=429,
-            headers={"Retry-After": "1"},
-        )
+        return route_error(429, "busy", str(error), headers={"Retry-After": "1"})
     except RoutingUnavailable as error:
-        logger.warning(
-            json.dumps(
-                {"event": "routing_unavailable", "elapsed_ms": elapsed_ms(started)}
-            )
-        )
-        return Response(
-            {"code": "routing_unavailable", "detail": str(error)}, status=503
-        )
+        event = {"event": "routing_unavailable", "elapsed_ms": elapsed_ms(started)}
+        logger.warning(json.dumps(event))
+        return route_error(503, "routing_unavailable", str(error))
     except (NoPrices, RedisError, OperationalError):
-        return Response(
-            {
-                "code": "data_unavailable",
-                "detail": "Station data or cache unavailable.",
-            },
-            status=503,
+        return route_error(
+            503, "data_unavailable", "Station data or cache unavailable."
         )
 
     return route_response(request, result, started)
+
+
+def route_error(status, code, detail, *, headers=None, **fields):
+    body = {"code": code, "detail": detail, **fields}
+    return Response(body, status=status, headers=headers)
 
 
 def elapsed_ms(started):

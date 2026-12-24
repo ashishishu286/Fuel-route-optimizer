@@ -1,0 +1,519 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Fuel Route",
+    "version": "2.2.0",
+    "description": "Plan fuel purchases on a US driving route. Select Try it out to send a request. Prices come from a CSV snapshot. Locations are city estimates. Allow at least one second between new routes."
+  },
+  "paths": {
+    "/api/route/": {
+      "post": {
+        "summary": "Calculate a route and compare two purchase plans",
+        "description": "Cheapest minimizes unrounded fuel cost. Balanced seeks fewer purchases under the supplied budget. Both share one cached map. Trip duration excludes stops and detours.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Trip"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Selected plan and comparison",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, unknown place or out-of-US coordinate"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "No road route or insufficient range between stations"
+          },
+          "429": {
+            "description": "Client limit reached or routing slot busy. Observe Retry-After."
+          },
+          "503": {
+            "description": "Routing, cache or station data unavailable"
+          }
+        }
+      }
+    },
+    "/api/route/{plan_id}/map/": {
+      "get": {
+        "summary": "Open a cached map in your browser",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          {
+            "name": "optimization",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "cheapest",
+                "balanced"
+              ],
+              "default": "cheapest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Interactive itinerary",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid mode"
+          },
+          "404": {
+            "description": "Unknown or expired plan"
+          },
+          "503": {
+            "description": "Redis unavailable"
+          }
+        }
+      }
+    },
+    "/api/health/": {
+      "get": {
+        "summary": "Check the station table and Redis",
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "postgresql": {
+                      "type": "string"
+                    },
+                    "redis": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "postgresql",
+                    "redis"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "postgresql": {
+                      "type": "string"
+                    },
+                    "redis": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "postgresql",
+                    "redis"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Trip": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "finish"
+        ],
+        "properties": {
+          "start": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "City, ST or latitude,longitude in a US state or DC."
+          },
+          "finish": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "City, ST or latitude,longitude in a US state or DC."
+          },
+          "optimization": {
+            "type": "string",
+            "enum": [
+              "cheapest",
+              "balanced"
+            ],
+            "default": "cheapest"
+          },
+          "max_extra_cost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000,
+            "multipleOf": 0.01,
+            "default": 3,
+            "description": "Maximum extra USD over cheapest for the balanced plan."
+          },
+          "range_miles": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 1500,
+            "default": 500
+          },
+          "mpg": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "multipleOf": 0.01,
+            "default": 10
+          }
+        },
+        "example": {
+          "start": "Chicago, IL",
+          "finish": "Los Angeles, CA",
+          "optimization": "balanced",
+          "max_extra_cost": 3,
+          "range_miles": 500,
+          "mpg": 10
+        }
+      },
+      "Plan": {
+        "type": "object",
+        "properties": {
+          "map_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "start": {
+            "type": "string"
+          },
+          "finish": {
+            "type": "string"
+          },
+          "optimization": {
+            "type": "string",
+            "enum": [
+              "cheapest",
+              "balanced"
+            ],
+            "default": "cheapest"
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "cache_hit": {
+                "type": "boolean"
+              },
+              "external_calls": {
+                "type": "integer"
+              },
+              "time_ms": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "cache_hit",
+              "external_calls",
+              "time_ms"
+            ]
+          },
+          "comparison": {
+            "type": "object",
+            "properties": {
+              "cheapest": {
+                "type": "object",
+                "properties": {
+                  "total_cost": {
+                    "type": "number"
+                  },
+                  "total_stops": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "total_cost",
+                  "total_stops"
+                ]
+              },
+              "balanced": {
+                "type": "object",
+                "properties": {
+                  "total_cost": {
+                    "type": "number"
+                  },
+                  "total_stops": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "total_cost",
+                  "total_stops"
+                ]
+              },
+              "stops_saved": {
+                "type": "integer"
+              },
+              "extra_cost": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "cheapest",
+              "balanced",
+              "stops_saved",
+              "extra_cost"
+            ]
+          },
+          "range_miles": {
+            "type": "integer"
+          },
+          "mpg": {
+            "type": "number"
+          },
+          "tank_capacity_gallons": {
+            "type": "number"
+          },
+          "coordinate_accuracy": {
+            "type": "string"
+          },
+          "max_extra_cost": {
+            "type": "number"
+          },
+          "distance_miles": {
+            "type": "number"
+          },
+          "duration_hours": {
+            "type": "number"
+          },
+          "total_gallons": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "total_cost": {
+            "type": "number"
+          },
+          "total_stops": {
+            "type": "integer"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Stop"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "route_geojson": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "LineString",
+                  "Point"
+                ]
+              },
+              "coordinates": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "minItems": 2
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "coordinates"
+            ]
+          }
+        },
+        "required": [
+          "map_url",
+          "start",
+          "finish",
+          "optimization",
+          "metadata",
+          "comparison",
+          "range_miles",
+          "mpg",
+          "tank_capacity_gallons",
+          "coordinate_accuracy",
+          "max_extra_cost",
+          "distance_miles",
+          "duration_hours",
+          "total_gallons",
+          "currency",
+          "total_cost",
+          "total_stops",
+          "stops",
+          "assumptions",
+          "attribution",
+          "route_geojson"
+        ]
+      },
+      "Stop": {
+        "type": "object",
+        "properties": {
+          "stop_number": {
+            "type": "integer"
+          },
+          "station_id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "mile_marker": {
+            "type": "number"
+          },
+          "miles_off_route": {
+            "type": "number",
+            "nullable": true
+          },
+          "price_per_gallon": {
+            "type": "number"
+          },
+          "gallons_bought": {
+            "type": "number"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "estimated_price": {
+            "type": "boolean"
+          },
+          "price_source": {
+            "type": "string",
+            "enum": [
+              "station",
+              "nearby",
+              "state",
+              "national"
+            ]
+          },
+          "lowest_price": {
+            "type": "boolean"
+          },
+          "arrival_gallons": {
+            "type": "number"
+          },
+          "departure_gallons": {
+            "type": "number"
+          },
+          "miles_to_next_stop": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stop_number",
+          "station_id",
+          "name",
+          "address",
+          "city",
+          "state",
+          "latitude",
+          "longitude",
+          "mile_marker",
+          "miles_off_route",
+          "price_per_gallon",
+          "gallons_bought",
+          "cost",
+          "estimated_price",
+          "price_source",
+          "lowest_price",
+          "arrival_gallons",
+          "departure_gallons",
+          "miles_to_next_stop",
+          "reason"
+        ]
+      }
+    }
+  }
+}

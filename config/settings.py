@@ -9,13 +9,16 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = False
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 ROOT_URLCONF = "config.urls"
+
 INSTALLED_APPS = ["rest_framework", "planner"]
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 STATIC_URL = "/static/"
 WHITENOISE_ROOT = BASE_DIR / "public"
@@ -23,6 +26,8 @@ TEMPLATES = [
     {"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True}
 ]
 TIME_ZONE = "UTC"
+
+# Compose supplies the database host "db". Local Python uses localhost.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -36,6 +41,8 @@ DATABASES = {
         "OPTIONS": {"connect_timeout": 3},
     }
 }
+
+# The workers share this namespace. The test suite overrides it per test.
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
@@ -44,6 +51,8 @@ CACHES = {
         "OPTIONS": {"socket_connect_timeout": 2, "socket_timeout": 2},
     }
 }
+
+# This API accepts JSON without a login. Apply the anonymous rate in RouteThrottle.
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
@@ -52,6 +61,7 @@ REST_FRAMEWORK = {
     "NUM_PROXIES": 0,  # Direct clients only. Ignore untrusted forwarding headers.
     "DEFAULT_THROTTLE_RATES": {"anon": os.getenv("API_THROTTLE_RATE", "60/min")},
 }
+
 OSRM_BASE_URL = os.getenv("OSRM_BASE_URL", "https://router.project-osrm.org").rstrip(
     "/"
 )
