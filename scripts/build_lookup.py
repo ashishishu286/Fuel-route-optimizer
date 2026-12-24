@@ -38,18 +38,21 @@ def build_cities(dump, postal):
             continue
         key = city_key(row[1], row[10])
         pop = int(row[14] or 0)
-        if pop or key in required or key in zips:
-            if key not in places or places[key][0] < pop:
-                places[key] = pop, row[1], float(row[4]), float(row[5])
+        if not pop and key not in required and key not in zips:
+            continue
+        if key not in places or places[key][0] < pop:
+            places[key] = pop, row[1], float(row[4]), float(row[5])
     for key, rows in zips.items():
         if key not in places or not places[key][0]:
-            names, lats, lngs = zip(*rows)
+            names, lats, lngs = zip(*rows, strict=True)
             places[key] = 0, names[0], median(lats), median(lngs)
-    with gzip.GzipFile(DATA / "cities.csv.gz", "wb", mtime=0) as binary:
-        with io.TextIOWrapper(binary, encoding="utf8", newline="") as output:
-            writer = csv.writer(output)
-            for key, (_, name, lat, lng) in sorted(places.items()):
-                writer.writerow([name, key[1], round(lat, 5), round(lng, 5)])
+    with (
+        gzip.GzipFile(DATA / "cities.csv.gz", "wb", mtime=0) as binary,
+        io.TextIOWrapper(binary, encoding="utf8", newline="") as output,
+    ):
+        writer = csv.writer(output)
+        for key, (_, name, lat, lng) in sorted(places.items()):
+            writer.writerow([name, key[1], round(lat, 5), round(lng, 5)])
     print(len(places), "city keys")
 
 
