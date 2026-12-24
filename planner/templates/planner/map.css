@@ -1,0 +1,60 @@
+* { box-sizing: border-box }
+:root { --ink:#102e29; --pine:#006552; --accent:#cdf476; --muted:#546961 }
+body { margin:0; color:var(--ink); font:14px/1.4 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+header { display:flex; align-items:center; gap:12px; padding:0 26px; height:64px; background:var(--ink); color:white }
+header svg { color:var(--accent) }
+header strong { font-size:21px; letter-spacing:-.6px }
+header span { margin-left:auto; font-size:13px; color:#d7e6dd }
+main { height:calc(100dvh - 64px); display:grid; grid-template-columns:min(410px,42vw) 1fr }
+aside { min-height:0; display:flex; flex-direction:column; z-index:2; box-shadow:2px 0 14px #112c2514 }
+.summary { padding:24px; border-bottom:1px solid #d9e2dc }
+h1,h2,dl,dd,ol,p { margin:0 }
+h1 { font-size:22px; letter-spacing:-.8px; line-height:1.35; text-wrap:balance }
+h1 span { color:var(--pine) }
+dl { display:flex; justify-content:space-between; margin-top:20px; gap:12px; flex-wrap:wrap }
+dt { font-size:12px; color:var(--muted); font-weight:500 }
+dd { font-size:clamp(16px,1.45vw,20px); font-weight:660; letter-spacing:-.5px }
+dl div:first-child dd { color:var(--pine) }
+.itinerary { padding:20px 0; overflow:auto; scrollbar-width:thin }
+h2 { padding:0 24px; font-size:17px; letter-spacing:-.3px }
+h2 span { background:#e0f0e8; color:var(--pine); padding:2px 8px; font-size:13px; border-radius:10px; margin-left:4px }
+p { color:var(--muted); font-size:13px; margin:4px 24px 12px }
+.warning { color:#784600; background:#fff4d7; padding:10px }
+ol { list-style:none; padding:0 }
+li { position:relative }
+li:not(:last-child)::before { content:""; position:absolute; left:37px; top:38px; bottom:-24px; width:2px; background:#d4e2dc; pointer-events:none }
+button { color:inherit; background:white; cursor:pointer; font:inherit; border:0 }
+button:focus-visible { outline:3px solid var(--pine); outline-offset:-3px }
+.stop { width:100%; display:flex; gap:14px; align-items:flex-start; padding:16px 24px; text-align:left }
+.stop:hover,.stop[aria-pressed=true] { background:#f0f7f2 }
+.number,.pin { background:var(--pine); color:white; font-size:13px; font-weight:700; border-radius:50%; display:grid; place-items:center; width:28px; height:28px; flex:none; position:relative }
+.place,.amount { display:grid; gap:3px; min-width:0 }
+.place span { font-size:13px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; color:var(--muted) }
+.amount { margin-left:auto; text-align:right; white-space:nowrap; flex:none }
+small { font-size:12px; color:var(--muted) }
+footer { font-size:12px; color:var(--muted); margin:16px 24px 0 }
+a { color:var(--pine) }
+.canvas { position:relative; min-height:0 }
+#map { position:absolute; inset:0; background:#e4ece7; font-family:inherit }
+#fit,#offline { z-index:500; position:absolute; left:18px; top:18px; padding:10px 14px; border-radius:7px; box-shadow:0 1px 8px #122d2330; background:white }
+#fit { display:flex; align-items:center; gap:9px; font-weight:600 }
+#offline { top:auto; bottom:35px; font-size:12px }
+.pin { position:absolute; border:2px solid white; box-shadow:0 2px 6px #102e295e }
+.pin.selected,.pin.finish { background:var(--accent); color:var(--ink); border-color:var(--ink) }
+.leaflet-popup-content { line-height:1.6; font-size:14px }
+.leaflet-control-attribution { max-width:100%; text-align:right }
+@media (max-width:800px) {
+  header { height:52px; padding:0 16px; gap:8px }
+  header strong { font-size:18px }
+  header span { font-size:11px }
+  main { height:calc(100dvh - 52px); display:flex; flex-direction:column }
+  .canvas { order:-1; height:42%; flex-shrink:0 }
+  aside { flex:1; overflow:auto; display:block }
+  .summary { padding:16px 20px }
+  h1 { font-size:19px }
+  dl { margin-top:10px }
+  dd { font-size:16px }
+  .itinerary { overflow:visible; padding-top:16px }
+  .leaflet-control-attribution { font-size:10px }
+}
+.pin.group { border-radius:16px; font-size:12px; background:#103f35 }
