@@ -41,9 +41,10 @@ def balance(offers, distance, cheapest, range_miles, mpg, extra):
 def advance_layer(layer, stops, range_miles, mpg, scaled_limit):
     """Take one positive purchase, then drive to any reachable next stop."""
     next_layer = defaultdict(dict)
-    distance = stops[-1].mile
+    finish_mile = stops[-1].mile
     for index, arrivals in layer.items():
         current = stops[index]
+        miles_to_finish = finish_mile - current.mile
         fuel_levels, options = useful_arrivals(arrivals, current.price)
         for next_index in range(index + 1, len(stops)):
             target = stops[next_index]
@@ -53,7 +54,7 @@ def advance_layer(layer, stops, range_miles, mpg, scaled_limit):
 
             # For this chosen pair the greedy fuel rule still applies.
             departure = leg if target.price < current.price else range_miles
-            if departure > distance - current.mile:
+            if departure > miles_to_finish:
                 continue  # A full tank would leave unused fuel at the finish.
 
             # A purchase requires arrival fuel < departure. Skipping this pump
@@ -67,11 +68,12 @@ def advance_layer(layer, stops, range_miles, mpg, scaled_limit):
                 continue
 
             fuel_left = departure - leg
-            previous = next_layer[next_index].get(fuel_left)
+            arrivals_at_target = next_layer[next_index]
+            previous = arrivals_at_target.get(fuel_left)
             if previous is not None and previous[0] <= scaled_cost:
                 continue
             buy = Purchase(current, departure - fuel_levels[best], mpg)
-            next_layer[next_index][fuel_left] = (scaled_cost, (*history, buy))
+            arrivals_at_target[fuel_left] = (scaled_cost, (*history, buy))
     return next_layer
 
 
