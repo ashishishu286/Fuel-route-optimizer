@@ -50,6 +50,7 @@ def city_key(city, state):
 
 @cache
 def cities():
+    """Load the prebuilt lookup once per process. See scripts/build_lookup.py."""
     with gzip.open(DATA / "cities.csv.gz", "rt", encoding="utf8") as f:
         return {
             city_key(city, state): Place(
@@ -101,16 +102,25 @@ def resolve(value):
     parts = [part.strip() for part in value.split(",")]
     if len(parts) != 2 or not all(parts):
         raise ValueError("Enter City, ST or latitude,longitude within the US.")
-    city, state = parts
-    if state.isalpha():
-        if state.upper() not in STATES:
-            raise ValueError("Use a two-letter US state code or DC.")
-        place = find_city(city, state)
-        if place is None:
-            raise ValueError(unknown_city(city, state))
-        return place
+    first, second = parts
+    if second.isalpha():
+        return resolve_city(first, second)
+    return resolve_coordinates(first, second)
+
+
+def resolve_city(city, state):
+    if state.upper() not in STATES:
+        raise ValueError("Use a two-letter US state code or DC.")
+    place = find_city(city, state)
+    if place is None:
+        raise ValueError(unknown_city(city, state))
+    return place
+
+
+def resolve_coordinates(latitude, longitude):
     try:
-        lat, lng = (round(float(part), 6) for part in parts)
+        lat = round(float(latitude), 6)
+        lng = round(float(longitude), 6)
     except ValueError:
         raise ValueError("Use City, ST or numeric latitude,longitude.") from None
     if not (

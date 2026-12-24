@@ -13,21 +13,25 @@ def reason(next_purchase, full):
 
 def describe(plan, stations, start, distance, range_miles, mpg):
     rows = []
-    remaining = previous = ZERO
+    previous_mile = ZERO
+    departure_range = ZERO
     lowest = min(
         (p.offer.price for p in plan if p.offer.station_id is not None), default=None
     )
-    for i, purchase in enumerate(plan):
+    for index, purchase in enumerate(plan):
         offer = purchase.offer
         station = stations.get(offer.station_id)
-        arrival = remaining - (offer.mile - previous)
-        remaining = arrival + purchase.miles_bought
-        previous = offer.mile
-        following = plan[i + 1] if i + 1 < len(plan) else None
+        # Track range in miles until the JSON boundary. Rounding gallons
+        # between stops would change the fuel carried into the next leg.
+        arrival_range = departure_range - (offer.mile - previous_mile)
+        departure_range = arrival_range + purchase.miles_bought
+        previous_mile = offer.mile
+
+        following = plan[index + 1] if index + 1 < len(plan) else None
         target = following.offer.mile if following else distance
         rows.append(
             {
-                "stop_number": i + 1,
+                "stop_number": index + 1,
                 "station_id": offer.station_id,
                 "name": station.name if station else "Estimated origin fuel",
                 "address": station.address if station else None,
@@ -43,10 +47,32 @@ def describe(plan, stations, start, distance, range_miles, mpg):
                 "estimated_price": station is None,
                 "price_source": offer.price_source,
                 "lowest_price": station is not None and offer.price == lowest,
-                "arrival_gallons": float(arrival / mpg),
-                "departure_gallons": float(remaining / mpg),
+                "arrival_gallons": float(arrival_range / mpg),
+                "departure_gallons": float(departure_range / mpg),
                 "miles_to_next_stop": float(target - offer.mile),
-                "reason": reason(following, remaining == range_miles),
+                "reason": reason(following, departure_range == range_miles),
             }
         )
     return {"total_cost": float(total(plan)), "total_stops": len(plan), "stops": rows}
+
+
+def plan_assumptions(purchases, state):
+    if not purchases:
+        return ["Same start and finish. No driving or fuel purchase needed."]
+
+    notes = [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only.",
+    ]
+    source = purchases[0].offer.price_source
+    estimates = {
+        "nearby": "mean price within 50 miles",
+        "state": f"mean price in {state}",
+        "national": "mean US station price",
+    }
+    if source in estimates:
+        notes.append(
+            f"No starting station found. Origin fuel uses the {estimates[source]}."
+        )
+    return notes

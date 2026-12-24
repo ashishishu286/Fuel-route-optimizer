@@ -2,6 +2,8 @@ from django.db import models
 
 
 class Station(models.Model):
+    """One row per US OPIS station ID, using the lowest observed CSV price."""
+
     opis_id = models.PositiveIntegerField(primary_key=True)
     name = models.CharField(max_length=120)
     address = models.CharField(max_length=160)
@@ -12,6 +14,7 @@ class Station(models.Model):
     longitude = models.FloatField()
 
     class Meta:
+        # The candidate query restricts both coordinates to a bounding box.
         indexes = [
             models.Index(fields=["longitude", "latitude"], name="station_bbox_idx")
         ]

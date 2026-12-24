@@ -28,12 +28,14 @@ class RouteSerializer(serializers.Serializer):
     )
 
     def validate(self, attrs):
+        """Turn the two strings into Place objects before planning. Report both errors together."""
         errors = {}
         for field in ("start", "finish"):
             try:
                 attrs[field] = resolve(attrs[field])
             except ValueError as exc:
                 errors[field] = str(exc)
+        # Reject misspelled options instead of silently falling back to defaults.
         for field in self.initial_data.keys() - self.fields.keys():
             errors[field] = "Unknown field."
         if errors:

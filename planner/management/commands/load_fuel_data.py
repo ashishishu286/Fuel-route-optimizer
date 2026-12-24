@@ -2,14 +2,13 @@
 
 import csv
 from decimal import Decimal, InvalidOperation
-from uuid import uuid4
 
-from django.core.cache import cache
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from planner.models import Station
 from planner.services.places import DATA, STATES, find_city
+from planner.services.trip_cache import invalidate_plans
 
 
 def read_prices(path):
@@ -53,8 +52,21 @@ def read_prices(path):
     return prices.values(), excluded, duplicates
 
 
-def invalidate_plans():
-    cache.set("prices-version", uuid4().hex, timeout=None)
+def match_stations(stations):
+    """Resolve each distinct ID once, after duplicate prices have been merged."""
+    matched, missing = [], []
+    for station in stations:
+        place = find_city(station.city, station.state)
+        if place is None:
+            missing.append(f"{station.opis_id} {station.city}, {station.state}")
+            continue
+        station.latitude, station.longitude = place.lat, place.lng
+        matched.append(station)
+    if not matched:
+        raise CommandError(
+            f"No US stations matched ({len(missing)} unmatched). No changes made."
+        )
+    return matched, missing
 
 
 @transaction.atomic
@@ -98,18 +110,9 @@ class Command(BaseCommand):
             self.stdout.write("Stations already loaded.")
             return
         stations, excluded, duplicates = read_prices(options["file"])
-        matched, missing = [], []
-        for station in stations:
-            place = find_city(station.city, station.state)
-            if place is None:
-                missing.append(f"{station.opis_id} {station.city}, {station.state}")
-                continue
-            station.latitude, station.longitude = place.lat, place.lng
-            matched.append(station)
-        if not matched:
-            raise CommandError(
-                f"No US stations matched ({len(missing)} unmatched). No changes made."
-            )
+        matched, missing = match_stations(stations)
+        # Readers see either the old snapshot or the complete replacement.
+        # Invalidate cached prices only after PostgreSQL makes the changes visible.
         with transaction.atomic():
             Station.objects.all().delete()
             Station.objects.bulk_create(matched, batch_size=1000)

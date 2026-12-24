@@ -17,9 +17,10 @@ from rest_framework.throttling import AnonRateThrottle
 from .models import Station
 from .serializers import RouteSerializer
 from .services.optimizer import FuelGap
-from .services.planning import RoutingBusy, cached_plan, plan_trip
+from .services.planning import TripResult, cached_plan, plan_trip
 from .services.routing import NoRoute, RoutingUnavailable
 from .services.stations import NoPrices
+from .services.trip_cache import PRICE_VERSION_KEY, RoutingBusy
 
 logger = logging.getLogger("fuel")
 
@@ -42,39 +43,40 @@ class RouteThrottle(AnonRateThrottle):
 @api_view(["POST"])
 @throttle_classes([RouteThrottle])
 def route(request):
-    begin = perf_counter()
+    """Validate the input, plan the trip, then add HTTP-specific fields."""
+    started = perf_counter()
     serializer = RouteSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
+
     try:
-        plan_id, data, hit, calls = plan_trip(**serializer.validated_data)
-    except FuelGap as exc:
+        result = plan_trip(**serializer.validated_data)
+    except FuelGap as gap:
         return Response(
             {
                 "code": "fuel_gap",
-                "detail": str(exc),
-                "from_mile": float(exc.start),
-                "to_mile": float(exc.end),
+                "detail": str(gap),
+                "from_mile": float(gap.start),
+                "to_mile": float(gap.end),
             },
             status=422,
         )
-    except NoRoute as exc:
-        return Response({"code": "no_route", "detail": str(exc)}, status=422)
-    except RoutingBusy as exc:
+    except NoRoute as error:
+        return Response({"code": "no_route", "detail": str(error)}, status=422)
+    except RoutingBusy as error:
         return Response(
-            {"code": "busy", "detail": str(exc)},
+            {"code": "busy", "detail": str(error)},
             status=429,
             headers={"Retry-After": "1"},
         )
-    except RoutingUnavailable as exc:
+    except RoutingUnavailable as error:
         logger.warning(
             json.dumps(
-                {
-                    "event": "routing_unavailable",
-                    "elapsed_ms": round((perf_counter() - begin) * 1000, 2),
-                }
+                {"event": "routing_unavailable", "elapsed_ms": elapsed_ms(started)}
             )
         )
-        return Response({"code": "routing_unavailable", "detail": str(exc)}, status=503)
+        return Response(
+            {"code": "routing_unavailable", "detail": str(error)}, status=503
+        )
     except (NoPrices, RedisError, OperationalError):
         return Response(
             {
@@ -83,31 +85,40 @@ def route(request):
             },
             status=503,
         )
-    url = reverse("route-map", kwargs={"plan_id": plan_id})
-    if data["optimization"] == "balanced":
-        url += "?optimization=balanced"
-    elapsed = round((perf_counter() - begin) * 1000, 2)
-    logger.info(
-        json.dumps(
-            {
-                "event": "route",
-                "optimization": data["optimization"],
-                "cache_hit": hit,
-                "external_calls": calls,
-                "elapsed_ms": elapsed,
-                "stops": data["total_stops"],
-            }
-        )
-    )
+
+    return route_response(request, result, started)
+
+
+def elapsed_ms(started):
+    return round((perf_counter() - started) * 1000, 2)
+
+
+def route_response(request, result: TripResult, started):
+    # Cache the plan alone. Host, mode link and timing belong to this request.
+    path = reverse("route-map", kwargs={"plan_id": result.plan_id})
+    mode = result.plan["optimization"]
+    if mode == "balanced":
+        path += "?optimization=balanced"
+
+    metadata = {
+        "cache_hit": result.cache_hit,
+        "external_calls": result.external_calls,
+        "time_ms": elapsed_ms(started),
+    }
+    event = {
+        "event": "route",
+        "optimization": mode,
+        "cache_hit": result.cache_hit,
+        "external_calls": result.external_calls,
+        "elapsed_ms": metadata["time_ms"],
+        "stops": result.plan["total_stops"],
+    }
+    logger.info(json.dumps(event))
     return Response(
         {
-            "map_url": request.build_absolute_uri(url),
-            "metadata": {
-                "cache_hit": hit,
-                "external_calls": calls,
-                "time_ms": elapsed,
-            },
-            **data,
+            "map_url": request.build_absolute_uri(path),
+            "metadata": metadata,
+            **result.plan,
         }
     )
 
@@ -146,7 +157,7 @@ def health(request):
     except DatabaseError:
         checks["postgresql"] = "unavailable"
     try:
-        cache.get("prices-version")
+        cache.get(PRICE_VERSION_KEY)
         checks["redis"] = "ok"
     except RedisError:
         checks["redis"] = "unavailable"
