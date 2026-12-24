@@ -34,7 +34,8 @@ class Purchase:
 
 
 def total(plan):
-    return sum((p.cost for p in plan), ZERO)
+    """Sum the cent-rounded receipts, including the first fill."""
+    return sum((purchase.cost for purchase in plan), ZERO)
 
 
 class FuelGap(ValueError):
@@ -51,19 +52,23 @@ def ordered_stops(offers, distance):
     for offer in offers:
         if offer.price <= 0 or offer.mile < 0:
             raise ValueError("Invalid fuel offer")
-        if offer.mile < distance and (
-            offer.mile not in best or offer.price < best[offer.mile].price
-        ):
+        if offer.mile >= distance:
+            continue
+        previous = best.get(offer.mile)
+        if previous is None or offer.price < previous.price:
             best[offer.mile] = offer
     if 0 not in best:
         raise ValueError("A starting price is required")
-    return [best[mile] for mile in sorted(best)] + [Offer(distance, ZERO, None)]
+
+    stops = [best[mile] for mile in sorted(best)]
+    stops.append(Offer(distance, ZERO, None))
+    return stops
 
 
 def optimize(
     offers: list[Offer], distance: Decimal, range_miles=RANGE, mpg=MPG
 ) -> list[Purchase]:
-    """Start empty, arrive empty. Buy at the first cheaper pump or fill here."""
+    """Choose a target, buy only the shortfall, then drive to that target."""
     if distance < 0 or range_miles <= 0 or mpg <= 0:
         raise ValueError("Invalid distance or vehicle")
     if distance == 0:
@@ -71,29 +76,40 @@ def optimize(
 
     stops = ordered_stops(offers, distance)
     purchases = []
-    i = 0
+    current_index = 0
     fuel_miles = ZERO
-    while i < len(stops) - 1:
-        here = stops[i]
-        target = None
-        for j in range(i + 1, len(stops)):
-            candidate = stops[j]
-            if candidate.mile - here.mile > range_miles:
-                break
-            if candidate.price < here.price:
-                target = j
-                break
-            if target is None or candidate.price <= stops[target].price:
-                target = j
+    while current_index < len(stops) - 1:
+        next_index = choose_next_stop(stops, current_index, range_miles)
+        current = stops[current_index]
+        target = stops[next_index]
+        leg = target.mile - current.mile
 
-        if target is None:
-            raise FuelGap(here.mile, stops[i + 1].mile, range_miles)
-        next_stop = stops[target]
-        leg = next_stop.mile - here.mile
-        desired = leg if next_stop.price < here.price else range_miles
-        bought = max(ZERO, desired - fuel_miles)
-        if bought:
-            purchases.append(Purchase(here, bought, mpg))
-        fuel_miles += bought - leg
-        i = target
+        # Any extra gallon is cheaper at the target if its price is lower.
+        # Otherwise fill here. The free finish makes the last leg exact.
+        departure_goal = leg if target.price < current.price else range_miles
+        buy_miles = max(ZERO, departure_goal - fuel_miles)
+        if buy_miles > 0:
+            purchases.append(Purchase(current, buy_miles, mpg))
+        fuel_miles += buy_miles - leg
+        current_index = next_index
     return purchases
+
+
+def choose_next_stop(stops, current_index, range_miles):
+    """Return the first cheaper stop, or the cheapest stop within a full tank."""
+    current = stops[current_index]
+    cheapest_index = None
+    for index in range(current_index + 1, len(stops)):
+        candidate = stops[index]
+        if candidate.mile - current.mile > range_miles:
+            break
+        if candidate.price < current.price:
+            return index
+
+        # On equal prices prefer the farther reachable stop.
+        if cheapest_index is None or candidate.price <= stops[cheapest_index].price:
+            cheapest_index = index
+
+    if cheapest_index is None:
+        raise FuelGap(current.mile, stops[current_index + 1].mile, range_miles)
+    return cheapest_index

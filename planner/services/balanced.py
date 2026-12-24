@@ -1,4 +1,10 @@
-"""Search by number of purchases. No discretization of route miles or prices."""
+"""Try fewer purchases than the greedy plan while respecting the extra budget.
+
+A layer contains all retained arrivals after exactly k purchases.
+layer[stop_index][fuel_miles] = (scaled_cost, purchase_history)
+Scaled cost is unrounded dollars times mpg, so each transition uses
+miles bought × price per gallon. Only the receipt check rounds to cents.
+"""
 
 from bisect import bisect_left
 from collections import defaultdict
@@ -6,67 +12,86 @@ from collections import defaultdict
 from .optimizer import ZERO, Purchase, ordered_stops, total
 
 
-def useful_arrivals(states, price):
-    """Which arrivals could win if we buy here?
-
-    For departure range D, the cost after buying is spent + (D - fuel)*price,
-    expressed in USD times mpg. The D*price term is common. In fuel order,
-    keep only new lows of spent - fuel*price. A later arrival with more fuel
-    can only buy here for a smaller set of departure choices.
-    """
-    levels, options = [], []
-    for fuel, (spent, path) in sorted(states.items()):
-        adjusted = spent - fuel * price
-        if not options or adjusted < options[-1][0]:
-            levels.append(fuel)
-            options.append((adjusted, path))
-    return levels, options
-
-
 def balance(offers, distance, cheapest, range_miles, mpg, extra):
-    """Return a shorter feasible plan under both raw and receipt budgets."""
+    """Search in order of purchase count. Keep the original plan as a fallback."""
     if len(cheapest) < 2:
         return cheapest
+
     stops = ordered_stops(offers, distance)
-    finish = len(stops) - 1
-    # Store spend multiplied by mpg to avoid dividing at every transition.
-    limit = sum(p.miles_bought * p.offer.price for p in cheapest) + extra * mpg
+    finish_index = len(stops) - 1
+    baseline = sum(buy.miles_bought * buy.offer.price for buy in cheapest)
+    scaled_limit = baseline + extra * mpg
     receipt_limit = total(cheapest) + extra
 
-    # For a fixed purchase count, keep the cheapest path to each (pump, fuel).
+    # Start at stop 0 with no fuel, no cost and an empty purchase history.
     layer = {0: {ZERO: (ZERO, ())}}
     for _ in range(1, len(cheapest)):
-        following = defaultdict(dict)
-        for i, states in layer.items():
-            here = stops[i]
-            levels, options = useful_arrivals(states, here.price)
-            for j in range(i + 1, len(stops)):
-                target = stops[j]
-                leg = target.mile - here.mile
-                if leg > range_miles:
-                    break
-                # For any chosen pair of consecutive purchases, postpone
-                # extra gallons to a cheaper pump. Otherwise fill here.
-                desired = leg if target.price < here.price else range_miles
-                if desired > distance - here.mile:
-                    continue
-                # Only positive purchases count. Skips are direct edges.
-                pos = bisect_left(levels, desired) - 1
-                if pos < 0:
-                    continue
-                adjusted, path = options[pos]
-                cost = adjusted + desired * here.price
-                if cost > limit:
-                    continue
-                remaining = desired - leg
-                previous = following[j].get(remaining)
-                if previous is None or cost < previous[0]:
-                    purchase = Purchase(here, desired - levels[pos], mpg)
-                    following[j][remaining] = (cost, (*path, purchase))
-        arrival = following.pop(finish, {}).get(ZERO)
-        if arrival and total(arrival[1]) <= receipt_limit:
-            return list(arrival[1])
-        layer = following
+        layer = advance_layer(layer, stops, range_miles, mpg, scaled_limit)
+        finish = layer.pop(finish_index, {}).get(ZERO)
+        if finish is not None:
+            _, purchases = finish
+            # Rounding each purchase can push the total over the USD budget.
+            if total(purchases) <= receipt_limit:
+                return list(purchases)
         if not layer:
             break
     return cheapest
+
+
+def advance_layer(layer, stops, range_miles, mpg, scaled_limit):
+    """Take one positive purchase, then drive to any reachable next stop."""
+    next_layer = defaultdict(dict)
+    distance = stops[-1].mile
+    for index, arrivals in layer.items():
+        current = stops[index]
+        fuel_levels, options = useful_arrivals(arrivals, current.price)
+        for next_index in range(index + 1, len(stops)):
+            target = stops[next_index]
+            leg = target.mile - current.mile
+            if leg > range_miles:
+                break
+
+            # For this chosen pair the greedy fuel rule still applies.
+            departure = leg if target.price < current.price else range_miles
+            if departure > distance - current.mile:
+                continue  # A full tank would leave unused fuel at the finish.
+
+            # A purchase requires arrival fuel < departure. Skipping this pump
+            # is already covered by a direct edge from the earlier purchase.
+            best = bisect_left(fuel_levels, departure) - 1
+            if best < 0:
+                continue
+            adjusted_cost, history = options[best]
+            scaled_cost = adjusted_cost + departure * current.price
+            if scaled_cost > scaled_limit:
+                continue
+
+            fuel_left = departure - leg
+            previous = next_layer[next_index].get(fuel_left)
+            if previous is not None and previous[0] <= scaled_cost:
+                continue
+            buy = Purchase(current, departure - fuel_levels[best], mpg)
+            next_layer[next_index][fuel_left] = (scaled_cost, (*history, buy))
+    return next_layer
+
+
+def useful_arrivals(arrivals, price):
+    """Build prefix minima for a binary search over feasible arrivals.
+
+    At this pump let F be arrival range, D departure range and P unit price.
+    For each arrival the new scaled cost is
+
+        spent + (D - F) * P = (spent - F * P) + D * P
+
+    For a fixed D, every arrival adds the same D * P. We only need to
+    minimize the bracketed term over F < D. Scan F in ascending order.
+    If a smaller F was already as cheap, it also fits every departure
+    this arrival could make. Retain only strict improvements.
+    """
+    fuel_levels, options = [], []
+    for fuel, (spent, history) in sorted(arrivals.items()):
+        adjusted_cost = spent - fuel * price
+        if not options or adjusted_cost < options[-1][0]:
+            fuel_levels.append(fuel)
+            options.append((adjusted_cost, history))
+    return fuel_levels, options
