@@ -1,39 +1,50 @@
-# Version 2.1 verification
+# Fuel Route 2.2 verification
 
-**77 tests passed** with real PostgreSQL and Redis. The three new tests cover the Williams location, independent client quotas including cache hits and forwarded headers, and the 503 response if Redis fails before the view. The rebuilt lookup differs from v2 only for Williams, AZ. Both station IDs 69426 and 72044 use that center. A broader automatic rule was rejected after it moved Pleasant Hill, NC to a different locality.
+Checked on 25 December 2026 (IST). The services ran directly on Linux with Python 3.12.16, Django 6.1.4, DRF 3.18.3, Gunicorn 27.0.1, PostgreSQL 16.2 and Redis 6.2.14.
 
-Replaying recorded OSRM responses gave 19 purchases for $612.26 and 8 for $615.14 on Chicago to Los Angeles, $84.95 on Fairfield to Chicago, and an explicit $57.44 state estimate on Los Angeles to San Diego. Equal endpoints still returned zero. The prior live HTTP, browser and Postman measurements below belong to v2. They were not newly measured for v2.1.
+## What changed in the refactor?
 
-## Version 2 baseline
+The route view delegates to `planning.plan_trip`. Redis operations live in `trip_cache.py` and NumPy calculations in `geometry.py`. The two optimizers use the same decisions as version 2.1. The Swagger contract moved into `planner/openapi.json` and identifies version 2.2.0. The CSV, geographic lookups, database schema, Docker configuration, dependency versions, browser templates and Postman requests remain unchanged.
 
-The app ran on localhost with two Gunicorn workers, PostgreSQL 16.2 and Redis 6.2.14. The Python environment used Python 3.12.16, Django 6.1.4, Django REST Framework 3.18.3 and Gunicorn 27.0.1.
+## Did the responses change?
 
-### Live Chicago to Los Angeles request
+I ran both versions against the same PostgreSQL price snapshot with isolated Redis prefixes, matching price-version identifiers and recorded OSRM responses. All 18 cases produced identical status codes, JSON after excluding `metadata.time_ms`, SQL counts and outbound call counts. The 13 successful cases also produced identical map HTML. Each map GET used zero SQL queries.
 
-The following measurements came from three HTTP POSTs on 24 December 2026. The first started with an empty Redis cache. The second repeated the request. The third selected Balanced with the same $3 budget. A GET of each returned map link also succeeded.
+The cases included a new road, its repeat, a mode switch, custom vehicle and budget, an infeasible gap, zero premium, fractional mpg, alternate spelling, coordinate input, Fairfield to Chicago, an estimated LA origin, two zero-distance requests, a typo, non-US input, an unknown field, invalid range and a new price version.
 
-| Request | Client time | Django view | Plan hit | OSRM calls | Purchases | Cost |
-| --- | ---: | ---: | --- | ---: | ---: | ---: |
-| Cheapest | 5,092.41 ms | 5,081.65 ms | No | 1 | 19 | $612.26 |
-| Cheapest again | 7.53 ms | 2.79 ms | Yes | 0 | 19 | $612.26 |
-| Balanced | 10.08 ms | 4.06 ms | Yes | 0 | 8 | $615.14 |
+## Live route and cache
 
-OSRM returned a route of 2,018.628149 miles and a driving time of 35.356 hours. Both plans used 201.8628149 gallons. The response contained 765 display points. The first JSON body measured 28,399 bytes. The Balanced response measured 23,045 bytes. Client time includes local transfer and parsing up to receiving the HTTP response. View time excludes final rendering. These are sample observations, and public routing latency varies.
+These results came from three consecutive HTTP POSTs to two local Gunicorn workers. The first request used the public OSRM server. Each returned map opened successfully.
 
-### Checks performed on v2
+| Chicago, IL to Los Angeles, CA | Client elapsed | View elapsed | OSRM calls | Purchases | Cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First request | 6,600.85 ms | 6,588.57 ms | 1 | 19 | $612.26 |
+| Identical repeat | 3.93 ms | 1.09 ms | 0 | 19 | $612.26 |
+| Switch to Balanced | 5.53 ms | 2.01 ms | 0 | 8 | $615.14 |
 
-- Checked the Git archive, dependency consistency, Compose configuration, Django system checks and migration status. Tested startup against an empty database and repeated startup. A regression test corrects a deliberately wrong Fairfield record while preserving its custom price.
-- Loaded 6,626 unique US station IDs across 48 states from 8,151 CSV rows. Excluded 620 non-US rows and 905 duplicate US rows. Zero unmatched station IDs. Rebuilding the two offline files from the same sources produced identical bytes.
-- Checked every retained city center against the corresponding state polygon and 22 named localities against approximate expected coordinates. The corrected Fairfield, IL is at 38.37894, −88.35977. Its recorded road route to Chicago measured 268.72 miles. These checks establish the selected city, with no claim of pump-level accuracy.
-- **74 pytest tests passed** with real PostgreSQL and Redis. The independent solvers compare 5,000 small trips against the greedy algorithm and 2,000 against the Balanced search. Tests check gaps, budget boundaries, tank levels, zero-distance trips, price fallbacks, US validation, errors, cache invalidation, map escaping and the HTTP contract.
-- Tests replace the OSRM network boundary and assert exactly one outbound call across a new POST, its repeat and the map. Candidate lookup normally needs one SQL query. Estimating an absent starting price adds one aggregate query. A plan hit and map GET require zero station queries.
-- On the bounding box in `LEARN.md`, PostgreSQL used `station_bbox_idx` and returned 97 rows in 0.127 ms in one `EXPLAIN ANALYZE` run. Plans and timings vary by area and database state.
-- All **11 Postman requests and 35 assertions** passed in Newman against Gunicorn, including the short trip from coordinates, Fairfield to Chicago and a different vehicle. The desktop Postman application was not used.
-- Checked Chromium at 1390 × 850 and 390 × 850. Submitted the trip form, checked a typo suggestion, switched plans, expanded a marker group, opened a purchase and restored the overview. The test also checked zero trips, estimated origins, external tile loading and behavior with tiles blocked. Swagger's Try it out sent a successful POST.
-- Validated the OpenAPI document with Swagger Parser. Ran Ruff lint and formatting checks. After tightening the city-boundary filter, repeated the suite and replayed recorded OSRM responses to check Chicago, Fairfield, Los Angeles and a zero trip.
+One road covered 2,018.628149 miles and used 201.8628149 gallons. View time excludes final rendering and network transfer. Public-server latency varies.
+
+## Local performance comparison
+
+To isolate the application, I replayed the same Chicago OSRM response via the Django test client. Both versions used PostgreSQL and Redis. Each version ran in eight processes, alternating the order of versions across pairs. Each process discarded one warm-up round, then measured six rounds of a cold road and plan followed by five cached POSTs. The cold measurements include parsing the recorded response and computing both modes. They exclude the public network.
+
+| Median client time | Samples per version | V2.1 | V2.2 |
+| --- | ---: | ---: | ---: |
+| Cold road and plan | 48 | 85.79 ms | 79.96 ms |
+| Finished plan hit | 240 | 2.11 ms | 1.98 ms |
+
+In an earlier, smaller trial before moving a repeated subtraction outside the inner DP loop, the cold medians were 77.70 ms and 81.35 ms respectively. The order changed across runs. These results show comparable performance in this environment. They do not establish a speedup or predict production throughput.
+
+## Other checks
+
+- **84 pytest tests passed**, including all 77 original tests. The independent solvers compare 5,000 greedy and 2,000 balanced cases. The seven new [walkthrough tests](tests/test_walkthrough.py) cover parsing, transaction rollback, duplicate workers, lock cleanup, tied prices, DP pruning and positive purchases.
+- All **11 Postman requests and 35 assertions** passed through Newman against the running API. The desktop Postman GUI was not used.
+- Chromium checks at desktop and phone widths covered the form, typo suggestions, map grouping, switching plans, stop popups, fit control, a virtual origin, a zero trip and a Swagger request. The route overlays and itinerary also worked with external tiles blocked.
+- Imported 6,626 stations from 8,151 rows with 620 non-US rows excluded, 905 duplicates removed and zero unmatched IDs. The study guide's PostgreSQL example used a bitmap index scan on `station_bbox_idx` and returned 97 rows. A wide route may use another plan.
+- Validated the OpenAPI document with Swagger Parser, ran Ruff checks, checked Django migrations and validated the Compose configuration. The archive check covers clean extraction, Git integrity, bootstrap on a new database, repeat startup and pytest.
 
 ## Limits
 
-Docker was unavailable in the verification environment. Compose configuration was validated, but the v2 image build, container networking, Redis 7 image and GitHub Actions workflow have yet to run there. The services ran directly on Linux. No public repository was created, no Loom was recorded and no production load test was performed.
+Docker and its daemon were unavailable here. The container build, Compose networking, Redis 7 image and GitHub Actions run remain unverified. No GitHub push or Loom recording was performed.
 
-The main uncertainties are historical prices, city-level positions, incomplete station coverage and ignored detours. Balanced respects the configured extra budget, but per-receipt cent rounding can affect ties. Public OSRM and OpenStreetMap availability are outside the application's control.
+Station positions are city estimates and the CSV is a price snapshot. Detours, reserve fuel and time per stop are excluded. Balanced checks both the raw and rounded premium. Per-receipt rounding can still change the ranking of near-tied plans.

@@ -5,9 +5,9 @@ Aim to finish by 4:55. Keep the last five seconds as a buffer. Use your own word
 ## Before recording
 
 - Start the application and import `postman/Fuel-Route.postman_collection.json` into Postman. Select the collection's local `base_url`. Open the response in Pretty JSON. Keep a browser ready for `map_url`.
-- Run `docker compose exec web pytest -q` once. Keep the test result visible in a separate terminal. Avoid live builds or dependency installs during the recording.
-- Open `views.py`, `load_fuel_data.py`, `planning.py`, `stations.py`, `optimizer.py`, `balanced.py` and `test_optimizer.py` in that order. Hide credentials and unrelated tabs.
-- For a cold demonstration, use a route you have not just requested. In this local Compose project only, `docker compose restart redis` resets the disposable cache and expires existing map links. Wait for Redis to be healthy. Leave the PostgreSQL volume alone.
+- Run `sudo docker compose exec web pytest -q` once. Keep the test result visible in a separate terminal. Avoid live builds or dependency installs during the recording.
+- Open `views.py`, `load_fuel_data.py`, `planning.py`, `trip_cache.py`, `stations.py`, `optimizer.py`, `balanced.py` and `test_optimizer.py` in that order. Hide credentials and unrelated tabs.
+- For a cold demonstration, use a route you have not just requested. In this local Compose project only, `sudo docker compose restart redis` resets the disposable cache and expires existing map links. Wait for Redis to be healthy. Leave the PostgreSQL volume alone.
 - If OSRM is slow, narrate the request body while it runs. If it is unavailable, show an earlier successful response and identify it as a previous run.
 
 ## First two minutes in Postman
@@ -27,9 +27,9 @@ Aim to finish by 4:55. Keep the last five seconds as a buffer. Use your own word
 | --- | --- | --- |
 | 2:00–2:25 | `planner/views.py` and `serializers.py` | The serializer validates, the service plans, the view translates failures into HTTP. Point to 422 for an unreachable gap. |
 | 2:25–2:55 | `load_fuel_data.py` and `models.py` | 8,151 rows became 6,626 US stations. Show the OPIS primary key, lowest price, offline lookup, atomic bulk insert and index. All matched at city level. |
-| 2:55–3:25 | `planning.py` and `routing.py` | Show the one-hour result cache and 24-hour geometry cache. Price reloads keep the road route. Show the single timed GET, rate guard and no retries. |
-| 3:25–3:55 | `stations.py` | Explain one bounding query, nearest point on road segments and the ten-mile cutoff. A missing origin uses a flagged nearby, state or US average. |
-| 3:55–4:20 | `optimizer.py` | “If a cheaper station is reachable, buy enough to reach the first one. Otherwise fill up and choose the cheapest reachable pump. Subtract what's left. A zero-price destination stops overbuying.” Explain that today's extra gallon can be postponed when a cheaper pump is reachable. |
-| 4:20–4:38 | `balanced.py` | “I try one purchase, then two and so on. For a given station, fuel level and purchase count, I keep the least expensive path. I check the extra budget before returning a shorter plan.” |
+| 2:55–3:25 | `planning.plan_trip` and `trip_cache.load_route` | Show the separate keys and lifetimes. Repricing reuses geometry. The pending key protects one road. The one-second slot protects the router across workers. |
+| 3:25–3:55 | `stations.find_offers` | Point to one SQL query in `candidates`, the call to `geometry.project` and the ten-mile cutoff. A missing origin uses a flagged nearby, state or US average. |
+| 3:55–4:20 | `optimizer.choose_next_stop` | “If a cheaper station is reachable, buy enough to reach the first one. Otherwise fill up and choose the cheapest reachable pump. Subtract what's left. A zero-price destination stops overbuying.” Explain that today's extra gallon can be postponed when a cheaper pump is reachable. |
+| 4:20–4:38 | `balanced.balance` | “I try one purchase, then two and so on. For a given station, fuel level and purchase count, I keep the least expensive path. I check the extra budget before returning a shorter plan.” |
 | 4:38–4:50 | Tests and terminal | Point to 5,000 greedy and 2,000 balanced comparisons against exhaustive searches. Show the passing pytest summary. |
 | 4:50–4:55 | Return to the map | “Next I’d verify pump locations and price the detours.” Stop recording. |

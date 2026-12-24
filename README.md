@@ -1,10 +1,10 @@
-# Fuel Route · Version 2.1
+# Fuel Route · Version 2.2
 
 A Django REST API that compares fuel purchases along one US road route. Supply two places to get a cost breakdown, an ordered list of purchases, GeoJSON and an interactive map. The original two-field request still uses **500 miles of range, 10 mpg and cheapest mode**.
 
 [Learn the code](LEARN.md) · [Five-minute Loom outline](LOOM.md) · [Verification](VERIFICATION.md) · [Postman collection](postman/Fuel-Route.postman_collection.json) · [Data credits](data/README.md)
 
-Version 2.1 corrects the Williams, AZ city center for both I-40 Exit 163 listings. It also adds a configurable per-IP request limit to the route API. Original vehicle and pricing defaults are unchanged.
+**Reading the backend for the first time?** Follow [one request through three days of exercises](LEARN.md). Version 2.2 separates Redis coordination from pricing, isolates the route geometry calculations and documents the DP transition. It retains the V2.1 algorithms, vehicle defaults, per-client throttle, city corrections and map behavior. Seven [short tests](tests/test_walkthrough.py) demonstrate the decisions behind the code.
 
 ## What does skipping a stop cost?
 
@@ -30,17 +30,19 @@ docker compose up --build
 
 Wait for Gunicorn to listen on port 8000. Open the [trip planner](http://127.0.0.1:8000/), [interactive Swagger UI](http://127.0.0.1:8000/api/docs/) or [health check](http://127.0.0.1:8000/api/health/). No API key or geographic download is needed. The first uncached driving route requires internet access.
 
-**Upgrading from Version 1 or 2 on Fedora** — Extract the new folder beside the existing one. The following keeps the old PostgreSQL volume intact. The new directory uses a separate Compose project and starts with the bundled price snapshot.
+### Upgrading on Fedora
+
+Extract the ZIP next to the previous project. If an older instance is running, run `sudo docker compose down` from its folder first to free port 8000. This preserves its PostgreSQL volume. A separate folder starts its own Compose project with the bundled price snapshot by default.
 
 ```bash
-cd ~/Videos/fuel-route  # use ~/Videos/fuel-route-v2 if V2 is running
-sudo docker compose down
-cd ~/Videos/fuel-route-v2.1
+cd ~/Videos/fuel-route-v2.2
 cp -n .env.example .env
 sudo docker compose up --build
 ```
 
-If you deploy over an existing database instead, startup updates changed city coordinates and preserves stored prices. V1 cached plans use a separate namespace. Generate a new map link in v2.
+If you intentionally reuse the previous database, startup refreshes changed station locations while preserving stored prices. No new migration is needed for V2.2.
+
+### Try a route
 
 In a second terminal, try the original request or import the Postman collection. For the full collection, run in order with a 1,200 ms delay between requests. Request 03 uses the map URL saved by the previous POST.
 
@@ -53,7 +55,7 @@ curl -sS http://127.0.0.1:8000/api/route/ \
 
 Open `map_url` in a browser. Switch plans using the two price cards. Click a group to zoom, or choose a purchase to inspect its address, reason and next leg. The gold label marks the lowest actual station price in the displayed plan. **Fit route** restores the overview.
 
-| Task | Command from the v2 directory |
+| Task | Command from the project directory |
 | --- | --- |
 | Run tests | `docker compose exec web pytest -q` |
 | Check services | `docker compose ps` |
@@ -156,4 +158,4 @@ The tank capacity equals range divided by mpg. For example, 600 miles at 15 mpg 
 
 ## GitHub handoff
 
-The ZIP includes Git history on `main` and no remote. A GitHub Actions workflow builds the Compose stack and runs checks on pushes and pull requests. To create a new private repository from the extracted project using an authenticated GitHub CLI, use `gh repo create fuel-route-v2.1 --private --source=. --remote=origin --push`. Keep the assessment data private unless its owner allows redistribution. Never commit `.env`.
+The ZIP includes Git history on `main` and no remote. A GitHub Actions workflow builds the Compose stack and runs checks on pushes and pull requests. To create a new private repository from the extracted project using an authenticated GitHub CLI, use `gh repo create fuel-route-v2.2 --private --source=. --remote=origin --push`. Keep the assessment data private unless its owner allows redistribution. Never commit `.env`.
