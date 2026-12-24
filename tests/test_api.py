@@ -109,7 +109,9 @@ def test_no_origin_uses_explicit_average(
     client, osrm, origin, django_assert_num_queries
 ):
     Station.objects.update(longitude=-75, latitude=40, state="PA")
-    Station.objects.create(pk=6, latitude=35, longitude=-101, state="TX", price=Decimal("4.775"))
+    Station.objects.create(
+        pk=6, latitude=35, longitude=-101, state="TX", price=Decimal("4.775")
+    )
     with django_assert_num_queries(2):
         r = client.post(URL, TRIP, format="json").json()
     assert r["total_cost"] == 40 and r["stops"][0]["estimated_price"]
@@ -232,67 +234,152 @@ def test_request_methods_and_unknown_map(client, osrm):
     assert client.post(URL, "bad", content_type="text/plain").status_code == 415
     osrm.assert_not_called()
 
-@pytest.mark.parametrize("finish",["Chicago, IL","41.85003,-87.65005"])
-def test_same_location_returns_point_and_free_trip(client,osrm,finish):
-    data={**TRIP,"finish":finish}
-    r=client.post(URL,data,format="json")
-    assert r.status_code==200
-    p=r.json()
-    assert p["total_cost"]==p["total_gallons"]==p["distance_miles"]==p["total_stops"]==p["duration_hours"]==0
-    assert p["stops"]==[] and p["route_geojson"]["type"]=="Point"
-    assert client.get(p["map_url"]).status_code==200
-    assert client.post(URL,data,format="json").json()["metadata"]["cache_hit"]
+
+@pytest.mark.parametrize("finish", ["Chicago, IL", "41.85003,-87.65005"])
+def test_same_location_returns_point_and_free_trip(client, osrm, finish):
+    data = {**TRIP, "finish": finish}
+    r = client.post(URL, data, format="json")
+    assert r.status_code == 200
+    p = r.json()
+    assert (
+        p["total_cost"]
+        == p["total_gallons"]
+        == p["distance_miles"]
+        == p["total_stops"]
+        == p["duration_hours"]
+        == 0
+    )
+    assert p["stops"] == [] and p["route_geojson"]["type"] == "Point"
+    assert client.get(p["map_url"]).status_code == 200
+    assert client.post(URL, data, format="json").json()["metadata"]["cache_hit"]
     osrm.assert_not_called()
 
 
-@pytest.mark.parametrize(("lng","source","price"),[(-88.15,"nearby",3.225),(-89.5,"state",3.225)])
-def test_price_fallback_tiers(lng,source,price,origin,osrm,client,django_assert_num_queries):
-    Station.objects.update(longitude=lng,latitude=41.85)
-    Station.objects.create(pk=6,latitude=33,longitude=-97,state="TX",price=Decimal("5.00"))
+@pytest.mark.parametrize(
+    ("lng", "source", "price"), [(-88.15, "nearby", 3.225), (-89.5, "state", 3.225)]
+)
+def test_price_fallback_tiers(
+    lng, source, price, origin, osrm, client, django_assert_num_queries
+):
+    Station.objects.update(longitude=lng, latitude=41.85)
+    Station.objects.create(
+        pk=6, latitude=33, longitude=-97, state="TX", price=Decimal("5.00")
+    )
     with django_assert_num_queries(2):
-        r=client.post(URL,TRIP,format="json").json()
-    first=r["stops"][0]
+        r = client.post(URL, TRIP, format="json").json()
+    first = r["stops"][0]
     assert first["estimated_price"] and not first["lowest_price"]
-    assert first["price_source"]==source and first["price_per_gallon"]==price
+    assert first["price_source"] == source and first["price_per_gallon"] == price
     assert first["station_id"] is None and first["miles_off_route"] is None
 
 
-@pytest.mark.parametrize("invalid",[{"mpg":0},{"mpg":101},{"range_miles":49},{"max_extra_cost":-1},
-                                    {"max_extra_cost":"3.141"},{"max_extra_cost":1001},{"mpgg":15}])
-def test_bad_options(client,osrm,invalid):
-    assert client.post(URL,{**TRIP,**invalid},format="json").status_code==400
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        {"mpg": 0},
+        {"mpg": 101},
+        {"range_miles": 49},
+        {"max_extra_cost": -1},
+        {"max_extra_cost": "3.141"},
+        {"max_extra_cost": 1001},
+        {"mpgg": 15},
+    ],
+)
+def test_bad_options(client, osrm, invalid):
+    assert client.post(URL, {**TRIP, **invalid}, format="json").status_code == 400
     osrm.assert_not_called()
 
 
-def test_mode_budget_vehicle_cache_and_tank(client,origin,osrm,django_assert_num_queries):
-    Station.objects.create(pk=6,latitude=42.5,longitude=-87.75,city="Other",state="IL",price=Decimal("3.00"))
-    cheap=client.post(URL,TRIP,format="json").json()
-    assert cheap["duration_hours"]==2 and cheap["tank_capacity_gallons"]==50
-    assert cheap["optimization"]=="cheapest" and cheap["total_stops"]==2
-    assert cheap["stops"][1]["lowest_price"] and cheap["stops"][1]["arrival_gallons"]==0
-    assert cheap["stops"][1]["miles_off_route"]==0
+def test_mode_budget_vehicle_cache_and_tank(
+    client, origin, osrm, django_assert_num_queries
+):
+    Station.objects.create(
+        pk=6,
+        latitude=42.5,
+        longitude=-87.75,
+        city="Other",
+        state="IL",
+        price=Decimal("3.00"),
+    )
+    cheap = client.post(URL, TRIP, format="json").json()
+    assert cheap["duration_hours"] == 2 and cheap["tank_capacity_gallons"] == 50
+    assert cheap["optimization"] == "cheapest" and cheap["total_stops"] == 2
+    assert (
+        cheap["stops"][1]["lowest_price"] and cheap["stops"][1]["arrival_gallons"] == 0
+    )
+    assert cheap["stops"][1]["miles_off_route"] == 0
     with django_assert_num_queries(0):
-        bal=client.post(URL,{**TRIP,"optimization":"balanced"},format="json").json()
-        assert bal["metadata"]["cache_hit"] and bal["total_stops"]==1
-        assert bal["total_cost"]<=cheap["total_cost"]+3
-        assert bal["stops"][0]["departure_gallons"]==10 and bal["stops"][0]["miles_to_next_stop"]==100
-        assert bal["comparison"]["stops_saved"]==1
+        bal = client.post(
+            URL, {**TRIP, "optimization": "balanced"}, format="json"
+        ).json()
+        assert bal["metadata"]["cache_hit"] and bal["total_stops"] == 1
+        assert bal["total_cost"] <= cheap["total_cost"] + 3
+        assert (
+            bal["stops"][0]["departure_gallons"] == 10
+            and bal["stops"][0]["miles_to_next_stop"] == 100
+        )
+        assert bal["comparison"]["stops_saved"] == 1
         assert "optimization=balanced" in bal["map_url"]
-        assert client.get(bal["map_url"]).status_code==200
-        assert client.get(cheap["map_url"]+"?optimization=bad").status_code==400
-    tight=client.post(URL,{**TRIP,"optimization":"balanced","max_extra_cost":0},format="json").json()
-    assert tight["total_cost"]==cheap["total_cost"] and tight["total_stops"]==2
-    fast=client.post(URL,{**TRIP,"range_miles":600,"mpg":20},format="json").json()
-    assert fast["total_gallons"]==5 and fast["tank_capacity_gallons"]==30
-    assert fast["metadata"]["external_calls"]==0 and fast["map_url"]!=cheap["map_url"]
+        assert client.get(bal["map_url"]).status_code == 200
+        assert client.get(cheap["map_url"] + "?optimization=bad").status_code == 400
+    tight = client.post(
+        URL, {**TRIP, "optimization": "balanced", "max_extra_cost": 0}, format="json"
+    ).json()
+    assert tight["total_cost"] == cheap["total_cost"] and tight["total_stops"] == 2
+    fast = client.post(
+        URL, {**TRIP, "range_miles": 600, "mpg": 20}, format="json"
+    ).json()
+    assert fast["total_gallons"] == 5 and fast["tank_capacity_gallons"] == 30
+    assert (
+        fast["metadata"]["external_calls"] == 0 and fast["map_url"] != cheap["map_url"]
+    )
     osrm.assert_called_once()
 
 
-def test_health_dependency_failures(client,db,osrm,monkeypatch):
-    url="/api/health/"
-    assert client.get(url).status_code==503
-    Station.objects.create(pk=1,latitude=35,longitude=-97,state="OK",price=Decimal(3))
-    assert client.get(url).json()=={"status":"ok","postgresql":"ok","redis":"ok"}
-    monkeypatch.setattr(caches["default"],"get",Mock(side_effect=CacheError()))
-    assert client.get(url).json()["redis"]=="unavailable"
+def test_health_dependency_failures(client, db, osrm, monkeypatch):
+    url = "/api/health/"
+    assert client.get(url).status_code == 503
+    Station.objects.create(
+        pk=1, latitude=35, longitude=-97, state="OK", price=Decimal(3)
+    )
+    assert client.get(url).json() == {"status": "ok", "postgresql": "ok", "redis": "ok"}
+    monkeypatch.setattr(caches["default"], "get", Mock(side_effect=CacheError()))
+    assert client.get(url).json()["redis"] == "unavailable"
     osrm.assert_not_called()
+
+
+def test_user_interface_and_docs(client, osrm):
+    assert b'id="trip"' in client.get("/").content
+    assert b"/swagger/swagger-ui-bundle.js" in client.get("/api/docs/").content
+    for url in (
+        "/home.css",
+        "/swagger/swagger-ui-bundle.js",
+        "/swagger/swagger-ui.css",
+        "/leaflet/leaflet.js",
+    ):
+        response = client.get(url)
+        assert response.status_code == 200, url
+        response.close()
+    spec = client.get("/api/schema/").json()
+    assert "post" in spec["paths"][URL]
+    assert spec["components"]["schemas"]["Trip"]["required"] == ["start", "finish"]
+    osrm.assert_not_called()
+
+
+def test_schema_matches_response(client, origin, osrm):
+    schemas = client.get("/api/schema/").json()["components"]["schemas"]
+    example = schemas["Trip"]["example"]
+    data = client.post(URL, {**example, **TRIP}, format="json").json()
+    assert set(data) == set(schemas["Plan"]["properties"])
+    assert set(data["stops"][0]) == set(schemas["Stop"]["properties"])
+
+
+def test_zero_and_fallback_map_text(client, origin, osrm):
+    same = client.post(URL, {**TRIP, "finish": TRIP["start"]}, format="json").json()
+    assert b"No fuel required" in client.get(same["map_url"]).content
+    Station.objects.update(longitude=-90)
+    data = client.post(URL, TRIP, format="json").json()
+    page = client.get(data["map_url"]).content
+    assert b"mean price in IL" in page and b"State average" in page
+    assert b"optimization=balanced" in page and b"optimization=cheapest" in page
+    osrm.assert_called_once()

@@ -54,7 +54,7 @@ OSRM_BASE_URL = os.getenv("OSRM_BASE_URL", "https://router.project-osrm.org").rs
     "/"
 )
 OSRM_USER_AGENT = os.getenv(
-    "OSRM_USER_AGENT", "FuelRouteAssessment/1.0 (educational demo)"
+    "OSRM_USER_AGENT", "FuelRouteAssessment/2.0 (educational demo)"
 )
 
 LOGGING = {
