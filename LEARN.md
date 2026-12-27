@@ -1,12 +1,6 @@
-# Learn Fuel Route in three days
+# Technical reference
 
-Start with one question. **What happens between clicking Send and seeing the price?** Read the files in the order below. Each day ends with something you can prove in a terminal. The full [file index](#file-index) is at the end.
-
-Start the app using the [README](README.md#run-locally). Open a second terminal inside the project and import the [Postman collection](postman/Fuel-Route.postman_collection.json). The examples use Fedora with `sudo`. Omit it if your Docker setup allows that.
-
-## Day 1 · Django, DRF and PostgreSQL
-
-**Goal** — Follow one POST from raw input to the candidate SQL query.
+## Request flow
 
 ```mermaid
 sequenceDiagram
@@ -38,73 +32,17 @@ sequenceDiagram
 
 The diagram covers a successful driving request. Equal endpoints skip the road and station lookups. A missing origin price adds one SQL aggregate.
 
-### Trace request 01
-
 1. [config/urls.py](config/urls.py) maps `/api/route/` to [views.route](planner/views.py). Django chooses the function. Django REST Framework (DRF) checks the HTTP method and client quota, then parses JSON when the view reads `request.data`.
 2. [RouteSerializer](planner/serializers.py) applies defaults and validates ranges. Its `validate` method uses [places.resolve](planner/services/places.py) to turn each string into a `Place`. Unknown options and invalid places return 400 before any OSRM call.
 3. In `plan_trip(**serializer.validated_data)`, Python unpacks dictionary keys into named arguments. Open [planning.py](planner/services/planning.py). Follow only the path where `saved` is missing. One road goes into `make_plans`.
 4. [stations.candidates](planner/services/stations.py) uses Django's ORM. A QuerySet describes a SQL query. The loop evaluates it once. A dictionary keeps one station per coordinate and later another dictionary indexes the retained stations by ID. [receipts.describe](planner/services/receipts.py) reuses those rows without a database call per stop.
 5. Return to `route_response` in the view. The service returned a `TripResult` with four named fields. The view builds a URL for this host and adds timing for this request. DRF renders JSON.
 
-**Try it.** Inspect the values that enter the service. This reads the offline lookup and sends no HTTP request.
-
-```bash
-sudo docker compose exec web python manage.py shell -c '
-from planner.serializers import RouteSerializer
-s = RouteSerializer(data={"start": " chicago, il ", "finish": "Los Angeles, CA"})
-s.is_valid(raise_exception=True)
-print(s.validated_data)
-'
-```
-
-Find the normalized city, 500-mile default, 10 mpg and $3 allowance. Chicago is stored as latitude 41.85003 and longitude −87.65005. The `coords` property reverses them for OSRM and GeoJSON.
-
-**Then try request 05.** Which layer suggests Chicago? Which layers never run? Check the SQL explanation under [PostgreSQL](#postgresql) and the rollback test in [test_walkthrough.py](tests/test_walkthrough.py). You should be able to explain why deleting the old rows inside an atomic transaction is safe if the replacement insert fails.
-
-## Day 2 · Redis, concurrency and Docker
-
-**Goal** — Predict each call count before pressing Send. Begin with a fresh local stack or choose a route whose road is uncached. The table assumes successful driving requests, no missing origin price and no expiration during the exercise.
-
-| Action | Plan hit | OSRM calls | Station SQL queries |
-| --- | --- | ---: | ---: |
-| 01. New road and plan | No | 1 | 1 |
-| 02. Identical POST | Yes | 0 | 0 |
-| 04. Switch to Balanced | Yes | 0 | 0 |
-| 10. Change vehicle and budget | No | 0 | 1 |
-| Open the cached map | Reads the saved plan | 0 | 0 |
-
-[planning.plan_trip](planner/services/planning.py) computes two identifiers. Trace exactly which inputs go into each. Both modes use the same plan ID. Changing mpg changes the plan ID and leaves the road ID alone. A cache miss for a plan can therefore still make zero external calls.
-
-Read [trip_cache.load_route](planner/services/trip_cache.py) next. Imagine workers A and B both miss the same key. If B tries to claim the pending key while A holds it, B gets 429. If A finishes and releases the key before B claims it, B's **second read** finds the saved road. The `finally` block releases the pending key even on a timeout. The separate global slot lasts one second.
-
-```bash
-sudo docker compose ps
-sudo docker compose logs --tail=20 web
-sudo docker compose exec redis redis-cli PING
-sudo docker compose exec web pytest -v tests/test_walkthrough.py -k 'worker or lock'
-```
-
-Look for `PONG` and the two passing tests. Match the log fields to Postman's `metadata`. Review [Redis](#redis) and [Docker](#docker) below. Explain why `localhost` inside the web container and `localhost` in your browser mean different machines from the application's perspective.
-
-## Day 3 · Geometry, the two algorithms and interview practice
-
-**Goal** — Explain one station's mile marker, one greedy decision and one DP transition with numbers.
-
-1. Start at [geometry.project](planner/services/geometry.py). Work through [the projection example](#how-geometry-becomes-a-list-of-prices). Find where repeated route points are handled and why the simplified map line never drives the station search.
-2. In [optimizer.py](planner/services/optimizer.py), compare `choose_next_stop` with `optimize`. One chooses a target. The other accounts for the fuel already in the tank. Predict the purchase at mile 500 in the [worked example](#worked-fuel-example).
-3. In [balanced.py](planner/services/balanced.py), read `balance`, `advance_layer` and `useful_arrivals` in that order. Use [the cost table](#how-balanced-works) below to explain exactly what `bisect_left` selects.
-4. Run the seven short examples and then the complete suite. Rehearse the [15 questions](#15-likely-interview-questions) and the [five-minute demo](LOOM.md). Practice once with the code open and once with it closed.
-
-```bash
-sudo docker compose exec web pytest -v tests/test_walkthrough.py
-sudo docker compose exec web pytest -q
-```
-
 ## PostgreSQL, Redis and Docker in this project
 
 ### PostgreSQL
 
-Read [models.py](planner/models.py) and [load_fuel_data.py](planner/management/commands/load_fuel_data.py) together. A row holds one station. The primary key is its existing OPIS ID, so a second row cannot use the same ID. A decimal column stores the exact source price. Latitude and longitude use floating point because city geometry is approximate.
+The [station model](planner/models.py) and [import command](planner/management/commands/load_fuel_data.py) define how station data is stored. A row holds one station. The primary key is its existing OPIS ID, so a second row cannot use the same ID. A decimal column stores the exact source price. Latitude and longitude use floating point because city geometry is approximate.
 
 A migration creates the table. `read_prices` picks one row per ID and `match_stations` resolves its city before any replacement starts. A transaction makes the delete and bulk insert one replacement. If the insert fails, PostgreSQL rolls the transaction back. The Redis version changes only after the SQL transaction commits. The two systems are separate. If Redis fails at that point, fix it and rerun the import to refresh the version.
 
@@ -117,7 +55,7 @@ WHERE longitude BETWEEN -88.2 AND -87.3
   AND latitude BETWEEN 41.6 AND 43.25;
 ```
 
-Look for `station_bbox_idx` and the actual row count. Use `\q` to exit.
+The plan reports whether PostgreSQL uses `station_bbox_idx` and the actual row count.
 
 ### Redis
 
@@ -139,7 +77,7 @@ An image is a packaged filesystem and startup instructions. A container is a run
 
 Compose connects `web`, `db` and `redis` on a private network. Inside `web`, localhost refers to the web container itself. Compose overrides the local development settings to use the other services' DNS names. The web service waits for their health checks, starts `entrypoint.sh` and hands control to Gunicorn. The port mapping lets your browser reach the API. The named volume keeps database files across ordinary restarts. Redis persistence is disabled so a restart produces a cold cache.
 
-Trace startup in [compose.yaml](compose.yaml), [Dockerfile](Dockerfile) and [entrypoint.sh](entrypoint.sh). Compose waits for PostgreSQL and Redis health checks. The shell runs migrations, then `load_fuel_data --bootstrap`. Its final `exec` replaces the shell with Gunicorn so the server receives container stop signals directly.
+Startup is defined in [compose.yaml](compose.yaml), [Dockerfile](Dockerfile) and [entrypoint.sh](entrypoint.sh). Compose waits for PostgreSQL and Redis health checks. The shell runs migrations, then `load_fuel_data --bootstrap`. Its final `exec` replaces the shell with Gunicorn so the server receives container stop signals directly.
 
 Gunicorn runs two Python workers. Preloading the application builds the city dictionary and resolves Django's URLs once before the workers fork. Keeping that read-only work out of the first request reduces startup latency.
 
@@ -177,7 +115,7 @@ The trip is 800 miles. Stops at miles 0, 200 and 500 charge $3, $2 and $4 per ga
 | 500 | 20 gal | The remaining 300 miles need 30 gallons. Subtract the 20 left | 10 gal | $40 | 30 gal |
 | 800 | 0 gal | Arrive | 0 gal | $0 | 0 gal |
 
-**Total spent is $200 for 80 gallons.** The most common mistake is buying 30 gallons at mile 500. That ignores the 20 carried forward and leaves extra fuel at the finish.
+**Total spent is $200 for 80 gallons.** Buying 30 gallons at mile 500 would ignore the 20 carried forward and leave extra fuel at the finish.
 
 The code tracks fuel as miles of range and converts to gallons only when it records a purchase. The destination acts like a station with price zero. No positive-priced station beyond the destination can influence a choice.
 
@@ -207,7 +145,7 @@ For `n` distinct offers the sort costs O(n log n). The simple look-ahead can cos
 
 **Why the binary search?** For a departure with `D` miles of range after arriving with `F` miles, we pay `(D − F) × price / mpg`. To compare several arrivals at this pump, multiply spend by mpg. Now the quantity that varies is `spent × mpg − F × price`. The term `D × price` is common. Sort arrivals by fuel and keep only improving values of that varying term. A binary search finds the best eligible arrival with `F < D`, which ensures a positive purchase. This comparison does not round fuel to whole gallons.
 
-**Try the binary search by hand.** At a pump charging $3, suppose you have three arrival states in one layer. The table uses scaled spend (dollars × mpg). These are the same numbers as `test_dp_retains_only_improving_adjusted_costs`.
+**Binary search example.** At a pump charging $3, suppose you have three arrival states in one layer. The table uses scaled spend (dollars × mpg). These are the same numbers as `test_dp_retains_only_improving_adjusted_costs`.
 
 | Fuel on arrival F, in miles | Scaled spend S | S − 3F | Keep? |
 | ---: | ---: | ---: | --- |
@@ -219,75 +157,13 @@ The remaining levels are `[0, 20]`. For departure range 25, the search picks 20 
 
 **What are the limits?** With `n` distinct offers and `k` purchases in the greedy plan, a layer can have O(n²) arrival states. The sorting and searches take up to O(k n² log n) across layers, with extra work to copy purchase histories. A cheaper raw path can round to a slightly higher receipt total. Keeping only the raw winner can miss a shorter alternative right at the cent boundary. The final budget check still prevents overspending. The code has no minimum purchase size.
 
-## Why trust the algorithm?
+## Algorithm validation
 
 The independent test uses a smaller grid. One unit represents 50 miles, or five gallons. For every position and remaining tank level it records the lowest known cost. It tries **every** purchase amount that fits and discards states that run out of fuel. This solver has no rule about cheaper pumps.
 
 The fixed random seed generates 5,000 reproducible trips, including ties and gaps. The test compares minimum costs or infeasibility. It separately simulates each greedy purchase to check arrival fuel, capacity and an empty tank at the finish. The grid comparison supports the exchange argument. A separate fractional case checks decimal arithmetic.
 
 For Balanced, another independent solver tries all purchase quantities at each mile. It tracks fuel and purchase count, then compares the least feasible count and cost against the new search for 2,000 seeded trips. Its integer grid cannot prove results for every fractional input. The decimal example above tests the budget boundary separately.
-
-## 15 likely interview questions
-
-### 1. What exactly is optimal here?
-
-Fuel expenditure along one given route, before per-receipt rounding, under our tank and pricing assumptions. The algorithm does not choose between road routes or minimize elapsed time. Adding detour and stop costs changes the objective.
-
-### 2. Why use the first cheaper pump instead of the cheapest one in range?
-
-A pump 100 miles ahead at $3 lets you stop paying today's $4 sooner, even if there is a $2 pump 300 miles ahead. Buying 30 gallons today costs $120. Buying 10 today and 20 at the first cheaper pump costs $100 to reach the same point.
-
-### 3. Why fill up if every reachable station is more expensive?
-
-Every gallon needed before the next full tank's limit is at least as cheap here. Fill now, use the cheapest reachable next pump and subtract the fuel left in the tank. If the destination is closer, the free destination rule buys only what is needed.
-
-### 4. Why do some trips under 500 miles still have multiple stops?
-
-Range sets an upper bound on the distance between purchases. Starting empty, a 200-mile journey with a very cheap pump halfway can cost less with two purchases. Cheapest gives no penalty for a stop. Balanced can avoid that purchase if the extra cost fits the user's budget.
-
-### 5. What if there is no station at the origin or a 501-mile gap?
-
-Only the initial purchase may use an estimate. The response identifies whether it used a 50-mile, state or nationwide average. An internal gap beyond 500 miles is infeasible. The API returns HTTP 422 with its endpoints. A gap of exactly 500 is allowed.
-
-### 6. Why use a serializer instead of parsing JSON inside the view?
-
-DRF handles missing fields, types, maximum length and error serialization consistently. Custom validation resolves both endpoints. The service compares coordinates so an alias and its equivalent can produce a zero-mile trip.
-
-### 7. Why not geocode every address?
-
-The file mostly contains highway exits. Repeated online geocoding would add cost, latency and bad matches. A versioned city lookup makes the demo reproducible. Its main weakness is that a city center can be miles from a particular station or on the wrong side of a river.
-
-### 8. Why choose the lowest duplicate price?
-
-The CSV has no reliable observation time for picking a latest price. The minimum is a reproducible, optimistic assumption for this assessment. In production I would store observations and timestamps, then apply a freshness policy.
-
-### 9. How many SQL queries does one request make?
-
-The usual new plan makes one query for candidate stations. A missing starting price adds one aggregate query that computes all three fallback averages. A finished-plan hit or cached map requires no station SQL. Tests assert query counts with Django's test helpers. Connection setup and health checks are separate.
-
-### 10. Why index these columns?
-
-Both appear in every bounding query. PostgreSQL can use the leading longitude range to narrow a scan and check latitude in the index. A coast-to-coast box can include much of the table, so the planner may prefer scanning it. Extra indexes on name, city or price would add write cost without serving this lookup.
-
-### 11. How does the code avoid an enormous matrix of distances?
-
-It filters once in SQL, collapses identical city positions, and processes the route in blocks of at most 256 segments. Each block only projects nearby candidates. In the worst case the arithmetic is proportional to the number of cities times the number of segments, but the full product is never held at once.
-
-### 12. What prevents stale prices and duplicate OSRM calls?
-
-A successful import changes the price version in the plan key. The reusable geometry key excludes prices. An atomic Redis add allows one worker to claim an in-progress route, while a separate one-second key protects the public demo. Losing Redis loses those temporary keys. The app returns 503 during a cache outage.
-
-### 13. How do you know the planner is correct?
-
-Explain the exchange argument and show the seeded dynamic programming test. It covers 5,000 small trips and checks cost, capacity, final fuel and infeasible gaps. A second test checks Balanced on 2,000 small trips. This tests the optimizer independently of city matching, which has its own uncertainty.
-
-### 14. What was a concrete bug or performance issue?
-
-The old population rule sent Fairfield, IL to the wrong part of the state. The fix used local postal and Census evidence and added regression tests for 22 localities plus Williams, AZ. You can demonstrate Fairfield with request 09 in Postman. The test checks that this is a long trip and avoids tying the test to an exact distance that might change with the road network.
-
-### 15. What would you improve before production?
-
-I would verify exact station coordinates and current prices first, then model real detours, vehicle restrictions, reserves and per-stop costs. I would use a routing service with agreed capacity, bound cache memory, protect the API, and measure latency and coverage before adding further infrastructure.
 
 ## File index
 
@@ -341,4 +217,4 @@ Paths are relative to the repository root. Empty `__init__.py` files mark import
 | `postman/Fuel-Route.postman_collection.json` | Eleven requests and automatic assertions for a running server |
 | `.github/workflows/test.yml` | Builds and checks the Compose stack in GitHub Actions on pushes and pull requests |
 | `docs/route.png` | Screenshot of a running map for the README |
-| `README.md`, `VERIFICATION.md`, `LOOM.md` | Setup and API contract, actual evidence and recording outline |
+| `README.md`, `VERIFICATION.md`, `LEARN.md` | Setup, recorded test results and technical reference |
