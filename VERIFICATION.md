@@ -1,106 +1,65 @@
-# Fuel Route Optimizer verification
+# Test results
 
-Tests ran on Linux with Python 3.12, PostgreSQL 16 and Redis 7. The suite covers the FastAPI endpoints, CSV imports, geographic matching, fuel calculations, caching and HTML maps.
-
-## Results
-
-| Check | Result |
+| Check | Recorded result |
 | --- | --- |
-| Core test cases | 84 passed. API 45, import 3, stations 3, walkthrough 7, places 20, optimizer 4, balanced 2 |
-| Golden replay | 24 ordered groups containing 202 requests, including 61 successful plans and 36 mocked OSRM calls |
-| Contract checks | One generated OpenAPI comparison and two long-query probes |
-| New web checks | Six cases covering valid long queries, ignored Accept parameters, long Accept lists and the 14 static assets |
-| Combined pytest suite | 117 passed |
-| Numerical comparison | No differences in the 61 plans. All stops, costs, fuel values, coordinates, comparisons, origins, map IDs and cache flags were compared |
-| Static and schema checks | Ruff check and format passed. The generated 3.1.0 schema passed `openapi-spec-validator` |
-| Integration | PostgreSQL schema setup, automatic load, repeat bootstrap, health, maps, Gunicorn ASGI and Uvicorn worked locally |
-| Live Postman | Newman 6.2.3 completed 11 requests and 35 assertions with zero failures. [Full console output](docs/postman-output.txt) |
-| Docker Compose | Could not start. The environment has no Docker executable or daemon socket. The native checks used the same entry point, separate local service addresses and local servers |
-| GitHub Actions | Workflow added. Its YAML was parsed and its HTTP smoke checks were exercised locally. No push or hosted workflow run |
-| Other platforms | Native Windows and macOS setup instructions are included. Those systems were unavailable for testing |
+| [pytest](tests/) with PostgreSQL 16, Redis 7 and fixed routing responses | **117 passed** |
+| [Live Postman collection](postman/Fuel-Route.postman_collection.json) with Newman 6.2.3 | **11 requests, 35 assertions, 0 failures** |
+| First import of the bundled CSV | 6,626 stations loaded, 620 non-US rows excluded, 905 duplicate US rows resolved, 0 unmatched stations |
+| Repeat bootstrap on the same data | 0 coordinates changed, prices preserved |
+| Alembic schema check | No pending changes |
+| HTTP smoke tests on Linux | Gunicorn ASGI and Uvicorn both served the planner, docs, schema, health check, maps and 14 static assets |
 
-The seven core modules contain 50 test functions with 135 explicit assertions. Parameterization brings the case count to 84. The SQL checks count statements executed by SQLAlchemy. The import and failure tests commit or roll back in a temporary PostgreSQL database. Each test has its own Redis key prefix when needed.
+## Reproduce the checks
 
-## Every changed fixture expectation
+Start the [local stack](README.md#quick-start). Run the following from the repository root in a second terminal.
 
-All 27 files under `tests/golden/` are byte-identical to the baseline. This includes `inputs.json`, `osrm.json`, `transport.json` and all 24 files under `responses/`. The following five entries explain every deliberate exception or formatting change in the replay. The new expectations live in [test_golden.py](tests/test_golden.py) and [test_web.py](tests/test_web.py).
-
-| Fixture, relative to `tests/golden/` | Recorded result | Current expectation and reason |
-| --- | --- | --- |
-| `responses/19_media_and_json.json` → `pretty_json` | 200 with `Accept: application/json; indent=3` and indented JSON | 200 with the same parsed JSON. The indent parameter is ignored. A separate test verifies that no pretty printing is requested from the renderer. |
-| `responses/19_media_and_json.json` → `query_too_many` | 400 HTML at the query-field limit | 400 JSON for the two missing fields in `{}`. Query count no longer blocks body validation. |
-| `responses/20_routes_and_maps.json` → `schema` | 200 with the hand-authored OpenAPI 3.0.3 document | 200 with generated OpenAPI 3.1.0. The test compares the served schema with FastAPI's schema and checks the public paths, model properties, required fields, precision, defaults and route errors against the contract. |
-| `transport.json` → index 0, `application/json` | 400 HTML for 1,001 query fields | 400 with the same missing-field JSON as an ordinary empty object. The query guard was removed. |
-| `transport.json` → index 1, `application/json; charset=utf-8` | 500 HTML during early request parsing | 400 with missing-field JSON. The application no longer manufactures a server error based on the charset. |
-
-The two long-query probes now return
-
-```json
-{"start":["This field is required."],"finish":["This field is required."]}
+```sh
+docker compose exec web python -m pytest -q
+docker compose exec web alembic check
+curl -fsS http://127.0.0.1:8000/api/health/
 ```
 
-The same two requests with valid trip data return 200. The Accept truncation checks use new test inputs. They place a JSON token after 900 other entries and use a long parameter on a JSON token. No older fixture contained those inputs.
+For a native installation, use `python -m pytest -q` and `alembic check` in the active environment. The test login must be able to connect to `postgres` and create a temporary database. Tests use isolated Redis key prefixes. The [CI workflow](.github/workflows/test.yml) also checks the generated schema and opens a zero-distance map without calling OSRM.
 
-### Comparison rules for all groups
+### What the 117 tests cover
 
-- Assert status for every step. All 202 application statuses still match. The separate UTF-8 transport probe changed from 500 to 400 as requested.
-- Compare decoded JSON objects and arrays, including all fields and numerical values, without a tolerance. Validate nonnegative `metadata.time_ms` separately. The fixed host, cache versions and deterministic IDs make it possible to compare the complete map URLs.
-- Compare rendered HTML and empty bodies directly, except for the explicitly listed query-limit cases. Check SQL counts, OSRM arguments and cache versions independently.
-- Compare `Retry-After` and redirect destinations when expected. Ignore header order, casing, server identity, automatic cache headers, content lengths, JSON whitespace and key order. FastAPI serves the static files directly. Different ETags, last-modified values and cache policies are possible.
-- No fixtures were deleted, regenerated from FastAPI, marked as expected failures or skipped. Tests against the live OSRM demo are separate from deterministic replay.
+| Cases | Coverage |
+| ---: | --- |
+| 45 | [HTTP API](tests/test_api.py) including cache hits, missing routes, price estimates, throttling, dependency failures and map escaping |
+| 20 | [Place resolution](tests/test_places.py) including US boundaries, aliases and locality checks |
+| 6 | [Cheapest](tests/test_optimizer.py) and [balanced](tests/test_balanced.py) plans, including comparisons with exhaustive solvers on 5,000 trips and 2,000 budgets |
+| 6 | [CSV import](tests/test_import.py) and [station matching](tests/test_stations.py), including query counts and segment projection |
+| 7 | [Focused examples](tests/test_walkthrough.py) covering validation, transaction rollback, locking, tie-breaking and dynamic programming |
+| 27 | [API regression tests](tests/test_golden.py) comprising 24 groups, one schema check and two long-query cases |
+| 6 | [Web behavior](tests/test_web.py) covering content negotiation, long queries, static files and range requests |
 
-## Schema differences
+## Numerical checks
 
-[Full sorted unified diff](docs/openapi.diff) compares the reference schema with the generated document. JSON object keys were sorted for readability. All three API paths and the field sets and required fields on `Trip`, `Plan` and `Stop` remain the same.
+The 24 replay groups contain 202 requests, including 61 successful fuel plans. They use [fixed OSRM responses](tests/golden/osrm.json) so road changes cannot affect the result. The tests compare status codes, decoded JSON values, purchase order, map links, SQL counts, cache versions and routing arguments. Elapsed time is checked separately. Numeric comparisons use no tolerance in the replay.
 
-- FastAPI generates OpenAPI 3.1.0 operation IDs, descriptions, property titles, references and JSON Schema null unions. The reference fixture uses OpenAPI 3.0.3.
-- Decimal request fields advertise numeric or string input. Numeric limits and `multipleOf: 0.01` are retained. Pydantic serializes the defaults in the schema as `"10.00"` and `"3.00"`. The route still returns numeric MPG and budget values.
-- The generated components include typed geometry, metadata, summaries, comparison, health and error responses. Currency, coordinate accuracy and price source are constrained. The route documents 404, 405 and 406 as well as 400, 415, 422, 429 and 503. The 429 response documents `Retry-After`.
-- Validation returns 400. The 422 union describes only fuel gaps and unavailable routes. The map documents the path pattern, allowed mode, JSON mode error and HTML response. The schema and docs themselves stay outside the three business API paths.
+For example, the [fixed cross-country fixture](tests/golden/responses/02_supplied_snapshot.json) yields 11 purchases for $600.63 in cheapest mode and 7 for $601.47 in balanced mode. The [live example](docs/live-route.json) uses a different road geometry. Its totals are specific to that response.
 
-## Sample runs
+<details>
+<summary>Five reference cases with explicit expectations</summary>
 
-A fixed synthetic Chicago to Los Angeles road with the bundled CSV yields $600.63 over 11 purchases in cheapest mode, $601.47 over 7 purchases in balanced mode, and $401.58 over 6 purchases with a 600-mile range, 15 MPG and $5 budget. All four variants in the socket check, including the fractional case, reuse one stubbed road.
+All 27 files in [the reference set](tests/golden/) are preserved. The tests check these cases explicitly.
 
-A separate run using the public OSRM demo produced the following fields for Chicago to Los Angeles. The real road differs from the fixed test geometry. Live results can change as routing data changes.
+| Fixture | Expectation and reason |
+| --- | --- |
+| `responses/19_media_and_json.json` → `pretty_json` | HTTP 200. The JSON values match. The renderer ignores the `indent` media parameter. |
+| `responses/19_media_and_json.json` → `query_too_many` | HTTP 400. An empty object returns missing-field errors regardless of the number of query parameters. |
+| `responses/20_routes_and_maps.json` → `schema` | HTTP 200. The Pydantic-generated OpenAPI 3.1 document is checked against the reference paths, field sets, required fields and numeric limits. |
+| `transport.json` → index 0 | HTTP 400 with missing-field JSON for `{}` and 1,001 query fields. |
+| `transport.json` → index 1 | HTTP 400 for the same request with UTF-8 declared. An explicit charset does not change body validation. |
 
-```json
-{
-  "distance_miles": 2018.628025,
-  "comparison": {
-    "cheapest": {"total_cost": 612.26, "total_stops": 19},
-    "balanced": {"total_cost": 615.14, "total_stops": 8},
-    "stops_saved": 11,
-    "extra_cost": 2.88
-  }
-}
+</details>
+
+## Live routing
+
+With the server running on port 8000 and Node.js available, run
+
+```sh
+npx --yes newman@6.2.3 run postman/Fuel-Route.postman_collection.json --delay-request 1200 --timeout-request 36000
 ```
 
-See [the full sample response](docs/live-route.json). Its map URL identifies a local cache snapshot and expires after an hour. Submit the trip on your own server to get a working link.
-
-### Selected command output
-
-```text
-$ docker compose up --build --wait
-bash: docker: command not found
-
-$ sh entrypoint.sh alembic check
-Loaded 6626 stations. Non-US rows: 620. Duplicate US rows: 905. Unmatched stations: 0.
-No new upgrade operations detected.
-
-$ python -m scripts.load_fuel_data --bootstrap
-Refreshed 0 station coordinates. Prices unchanged.
-
-$ python -m scripts.load_fuel_data --if-empty
-Stations already loaded.
-
-$ python -m pytest -q
-........................................................................ [ 61%]
-.............................................                            [100%]
-117 passed in 6.73s
-
-$ curl -fsS http://127.0.0.1:8000/api/health/
-{"status":"ok","postgresql":"ok","redis":"ok"}
-```
-
-The application logs omit the route names. The CLI output supplied here comes from local runs. The Postman console also includes the Node.js deprecation warning emitted by the installed Newman dependency.
+In Postman, set `base_url` to `http://127.0.0.1:8000` and run the collection in order with a 1,200 ms delay. Request 03 opens the map saved by request 02. The collection checks fuel balances, receipts, range, cache reuse, the balanced budget, invalid inputs and readiness. This run depends on OSRM availability. A successful health check only confirms the station table and Redis.

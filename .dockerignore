@@ -9,3 +9,12 @@ venv
 .pytest_cache
 .ruff_cache
 docs/
+EXPLAIN.md
+*.zip
+*.log
+*.pem
+*.key
+prices.csv
+plan.json
+node_modules
+newman
