@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Fuel Route v2 · Django API",
+    "name": "Fuel Route v2 · FastAPI",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Start the local stack. Run in order with a 1200 ms delay for the public OSRM demo server. Open a returned map_url in a browser. Request 03 uses the URL saved by the previous request."
   },

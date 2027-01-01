@@ -1,0 +1,109 @@
+{
+  "negotiation_before_quota": {
+    "status": 406,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "57",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Could not satisfy the request Accept header."
+    },
+    "raw_json": "{\"detail\":\"Could not satisfy the request Accept header.\"}"
+  },
+  "method_counted": {
+    "status": 405,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "40",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Method \"GET\" not allowed."
+    },
+    "raw_json": "{\"detail\":\"Method \\\"GET\\\" not allowed.\"}"
+  },
+  "invalid_counted": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "74",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "start": [
+        "This field is required."
+      ],
+      "finish": [
+        "This field is required."
+      ]
+    },
+    "raw_json": "{\"start\":[\"This field is required.\"],\"finish\":[\"This field is required.\"]}"
+  },
+  "quota_before_media": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json",
+      "Retry-After": "60",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "69",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Request was throttled. Expected available in 60 seconds."
+    },
+    "raw_json": "{\"detail\":\"Request was throttled. Expected available in 60 seconds.\"}"
+  },
+  "quota_before_options": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json",
+      "Retry-After": "60",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "69",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Request was throttled. Expected available in 60 seconds."
+    },
+    "raw_json": "{\"detail\":\"Request was throttled. Expected available in 60 seconds.\"}"
+  }
+}

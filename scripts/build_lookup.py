@@ -15,7 +15,7 @@ import shapefile
 import shapely
 from shapely.geometry import shape
 
-from planner.services.places import DATA, STATES, city_key, state_shapes
+from app.services.places import DATA, STATES, city_key, state_shapes
 
 
 def records(path, encoding="utf8"):

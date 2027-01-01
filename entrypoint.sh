@@ -1,5 +1,5 @@
 #!/bin/sh
 set -eu
-python manage.py migrate --noinput
-python manage.py load_fuel_data --bootstrap
+alembic upgrade head
+python -m scripts.load_fuel_data --bootstrap
 exec "$@"

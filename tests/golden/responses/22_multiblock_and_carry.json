@@ -1,0 +1,458 @@
+{
+  "carry_leftover": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "2413",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-88.0,41.0;-88.0,43.0",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/3742e10066d83c4bf8fc604c881fb25e8276d4fba0099ed6c19fc98da88df912/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 1,
+        "time_ms": 4.64
+      },
+      "optimization": "cheapest",
+      "total_cost": 200.0,
+      "total_stops": 3,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 1,
+          "name": "Origin & Co.",
+          "address": "I-55 / Exit 1",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.0,
+          "longitude": -88.0,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.0,
+          "gallons_bought": 20.0,
+          "cost": 60.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 20.0,
+          "miles_to_next_stop": 200.0,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 2,
+          "name": "Lower price",
+          "address": "I-55 / Exit 1",
+          "city": "B",
+          "state": "IL",
+          "latitude": 41.5,
+          "longitude": -88.0,
+          "mile_marker": 200.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.0,
+          "gallons_bought": 50.0,
+          "cost": 100.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 300.0,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 3,
+          "station_id": 3,
+          "name": "Last pump",
+          "address": "I-55 / Exit 1",
+          "city": "C",
+          "state": "IL",
+          "latitude": 42.25,
+          "longitude": -88.0,
+          "mile_marker": 500.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 4.0,
+          "gallons_bought": 10.0,
+          "cost": 40.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 20.0,
+          "departure_gallons": 30.0,
+          "miles_to_next_stop": 300.0,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "41.0, -88.0",
+      "finish": "43.0, -88.0",
+      "distance_miles": 800.0,
+      "duration_hours": 13.09,
+      "total_gallons": 80.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 200.0,
+          "total_stops": 3
+        },
+        "balanced": {
+          "total_cost": 200.0,
+          "total_stops": 3
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -88.0,
+            41.0
+          ],
+          [
+            -88.0,
+            43.0
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/3742e10066d83c4bf8fc604c881fb25e8276d4fba0099ed6c19fc98da88df912/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":1,\"time_ms\":4.64},\"optimization\":\"cheapest\",\"total_cost\":200.0,\"total_stops\":3,\"stops\":[{\"stop_number\":1,\"station_id\":1,\"name\":\"Origin & Co.\",\"address\":\"I-55 / Exit 1\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.0,\"longitude\":-88.0,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.0,\"gallons_bought\":20.0,\"cost\":60.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":20.0,\"miles_to_next_stop\":200.0,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":2,\"name\":\"Lower price\",\"address\":\"I-55 / Exit 1\",\"city\":\"B\",\"state\":\"IL\",\"latitude\":41.5,\"longitude\":-88.0,\"mile_marker\":200.0,\"miles_off_route\":0.0,\"price_per_gallon\":2.0,\"gallons_bought\":50.0,\"cost\":100.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":50.0,\"miles_to_next_stop\":300.0,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":3,\"station_id\":3,\"name\":\"Last pump\",\"address\":\"I-55 / Exit 1\",\"city\":\"C\",\"state\":\"IL\",\"latitude\":42.25,\"longitude\":-88.0,\"mile_marker\":500.0,\"miles_off_route\":0.0,\"price_per_gallon\":4.0,\"gallons_bought\":10.0,\"cost\":40.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":20.0,\"departure_gallons\":30.0,\"miles_to_next_stop\":300.0,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"41.0, -88.0\",\"finish\":\"43.0, -88.0\",\"distance_miles\":800.0,\"duration_hours\":13.09,\"total_gallons\":80.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":200.0,\"total_stops\":3},\"balanced\":{\"total_cost\":200.0,\"total_stops\":3},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-88.0,41.0],[-88.0,43.0]]}}"
+  },
+  "carry_balanced": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "2434",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/3742e10066d83c4bf8fc604c881fb25e8276d4fba0099ed6c19fc98da88df912/map/?optimization=balanced",
+      "metadata": {
+        "cache_hit": true,
+        "external_calls": 0,
+        "time_ms": 0.81
+      },
+      "optimization": "balanced",
+      "total_cost": 200.0,
+      "total_stops": 3,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 1,
+          "name": "Origin & Co.",
+          "address": "I-55 / Exit 1",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.0,
+          "longitude": -88.0,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.0,
+          "gallons_bought": 20.0,
+          "cost": 60.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 20.0,
+          "miles_to_next_stop": 200.0,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 2,
+          "name": "Lower price",
+          "address": "I-55 / Exit 1",
+          "city": "B",
+          "state": "IL",
+          "latitude": 41.5,
+          "longitude": -88.0,
+          "mile_marker": 200.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.0,
+          "gallons_bought": 50.0,
+          "cost": 100.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 300.0,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 3,
+          "station_id": 3,
+          "name": "Last pump",
+          "address": "I-55 / Exit 1",
+          "city": "C",
+          "state": "IL",
+          "latitude": 42.25,
+          "longitude": -88.0,
+          "mile_marker": 500.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 4.0,
+          "gallons_bought": 10.0,
+          "cost": 40.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 20.0,
+          "departure_gallons": 30.0,
+          "miles_to_next_stop": 300.0,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "41.0, -88.0",
+      "finish": "43.0, -88.0",
+      "distance_miles": 800.0,
+      "duration_hours": 13.09,
+      "total_gallons": 80.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 200.0,
+          "total_stops": 3
+        },
+        "balanced": {
+          "total_cost": 200.0,
+          "total_stops": 3
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -88.0,
+            41.0
+          ],
+          [
+            -88.0,
+            43.0
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/3742e10066d83c4bf8fc604c881fb25e8276d4fba0099ed6c19fc98da88df912/map/?optimization=balanced\",\"metadata\":{\"cache_hit\":true,\"external_calls\":0,\"time_ms\":0.81},\"optimization\":\"balanced\",\"total_cost\":200.0,\"total_stops\":3,\"stops\":[{\"stop_number\":1,\"station_id\":1,\"name\":\"Origin & Co.\",\"address\":\"I-55 / Exit 1\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.0,\"longitude\":-88.0,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.0,\"gallons_bought\":20.0,\"cost\":60.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":20.0,\"miles_to_next_stop\":200.0,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":2,\"name\":\"Lower price\",\"address\":\"I-55 / Exit 1\",\"city\":\"B\",\"state\":\"IL\",\"latitude\":41.5,\"longitude\":-88.0,\"mile_marker\":200.0,\"miles_off_route\":0.0,\"price_per_gallon\":2.0,\"gallons_bought\":50.0,\"cost\":100.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":50.0,\"miles_to_next_stop\":300.0,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":3,\"station_id\":3,\"name\":\"Last pump\",\"address\":\"I-55 / Exit 1\",\"city\":\"C\",\"state\":\"IL\",\"latitude\":42.25,\"longitude\":-88.0,\"mile_marker\":500.0,\"miles_off_route\":0.0,\"price_per_gallon\":4.0,\"gallons_bought\":10.0,\"cost\":40.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":20.0,\"departure_gallons\":30.0,\"miles_to_next_stop\":300.0,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"41.0, -88.0\",\"finish\":\"43.0, -88.0\",\"distance_miles\":800.0,\"duration_hours\":13.09,\"total_gallons\":80.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":200.0,\"total_stops\":3},\"balanced\":{\"total_cost\":200.0,\"total_stops\":3},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-88.0,41.0],[-88.0,43.0]]}}"
+  },
+  "middle_gap": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "129",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "fuel_gap",
+      "detail": "No fuel between mile 200.000000 and 500.000000 (250-mile range).",
+      "from_mile": 200.0,
+      "to_mile": 500.0
+    },
+    "raw_json": "{\"code\":\"fuel_gap\",\"detail\":\"No fuel between mile 200.000000 and 500.000000 (250-mile range).\",\"from_mile\":200.0,\"to_mile\":500.0}"
+  },
+  "exact_300": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "2412",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/7d0fefbe874be5e95a52917ee1c5628a17fac2013046c3e08de187d551dfe363/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 0,
+        "time_ms": 2.85
+      },
+      "optimization": "cheapest",
+      "total_cost": 240.0,
+      "total_stops": 3,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 1,
+          "name": "Origin & Co.",
+          "address": "I-55 / Exit 1",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.0,
+          "longitude": -88.0,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.0,
+          "gallons_bought": 20.0,
+          "cost": 60.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 20.0,
+          "miles_to_next_stop": 200.0,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 2,
+          "name": "Lower price",
+          "address": "I-55 / Exit 1",
+          "city": "B",
+          "state": "IL",
+          "latitude": 41.5,
+          "longitude": -88.0,
+          "mile_marker": 200.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.0,
+          "gallons_bought": 30.0,
+          "cost": 60.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 30.0,
+          "miles_to_next_stop": 300.0,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 3,
+          "station_id": 3,
+          "name": "Last pump",
+          "address": "I-55 / Exit 1",
+          "city": "C",
+          "state": "IL",
+          "latitude": 42.25,
+          "longitude": -88.0,
+          "mile_marker": 500.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 4.0,
+          "gallons_bought": 30.0,
+          "cost": 120.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 30.0,
+          "miles_to_next_stop": 300.0,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "41.0, -88.0",
+      "finish": "43.0, -88.0",
+      "distance_miles": 800.0,
+      "duration_hours": 13.09,
+      "total_gallons": 80.0,
+      "currency": "USD",
+      "range_miles": 300,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 30.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 240.0,
+          "total_stops": 3
+        },
+        "balanced": {
+          "total_cost": 240.0,
+          "total_stops": 3
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -88.0,
+            41.0
+          ],
+          [
+            -88.0,
+            43.0
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/7d0fefbe874be5e95a52917ee1c5628a17fac2013046c3e08de187d551dfe363/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":0,\"time_ms\":2.85},\"optimization\":\"cheapest\",\"total_cost\":240.0,\"total_stops\":3,\"stops\":[{\"stop_number\":1,\"station_id\":1,\"name\":\"Origin & Co.\",\"address\":\"I-55 / Exit 1\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.0,\"longitude\":-88.0,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.0,\"gallons_bought\":20.0,\"cost\":60.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":20.0,\"miles_to_next_stop\":200.0,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":2,\"name\":\"Lower price\",\"address\":\"I-55 / Exit 1\",\"city\":\"B\",\"state\":\"IL\",\"latitude\":41.5,\"longitude\":-88.0,\"mile_marker\":200.0,\"miles_off_route\":0.0,\"price_per_gallon\":2.0,\"gallons_bought\":30.0,\"cost\":60.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":30.0,\"miles_to_next_stop\":300.0,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":3,\"station_id\":3,\"name\":\"Last pump\",\"address\":\"I-55 / Exit 1\",\"city\":\"C\",\"state\":\"IL\",\"latitude\":42.25,\"longitude\":-88.0,\"mile_marker\":500.0,\"miles_off_route\":0.0,\"price_per_gallon\":4.0,\"gallons_bought\":30.0,\"cost\":120.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":30.0,\"miles_to_next_stop\":300.0,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"41.0, -88.0\",\"finish\":\"43.0, -88.0\",\"distance_miles\":800.0,\"duration_hours\":13.09,\"total_gallons\":80.0,\"currency\":\"USD\",\"range_miles\":300,\"mpg\":10.0,\"tank_capacity_gallons\":30.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":240.0,\"total_stops\":3},\"balanced\":{\"total_cost\":240.0,\"total_stops\":3},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-88.0,41.0],[-88.0,43.0]]}}"
+  }
+}

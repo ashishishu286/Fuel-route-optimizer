@@ -1,0 +1,296 @@
+{
+  "first_counted": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "888",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 0,
+        "time_ms": 0.77
+      },
+      "optimization": "cheapest",
+      "total_cost": 0.0,
+      "total_stops": 0,
+      "stops": [],
+      "start": "Chicago, IL",
+      "finish": "Chicago, IL",
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
+      "total_gallons": 0.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "balanced": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Same start and finish. No driving or fuel purchase needed."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "Point",
+        "coordinates": [
+          -87.65005,
+          41.85003
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":0,\"time_ms\":0.77},\"optimization\":\"cheapest\",\"total_cost\":0.0,\"total_stops\":0,\"stops\":[],\"start\":\"Chicago, IL\",\"finish\":\"Chicago, IL\",\"distance_miles\":0.0,\"duration_hours\":0.0,\"total_gallons\":0.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":0.0,\"total_stops\":0},\"balanced\":{\"total_cost\":0.0,\"total_stops\":0},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Same start and finish. No driving or fuel purchase needed.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"Point\",\"coordinates\":[-87.65005,41.85003]}}"
+  },
+  "hit_counted": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "887",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/",
+      "metadata": {
+        "cache_hit": true,
+        "external_calls": 0,
+        "time_ms": 0.93
+      },
+      "optimization": "cheapest",
+      "total_cost": 0.0,
+      "total_stops": 0,
+      "stops": [],
+      "start": "Chicago, IL",
+      "finish": "Chicago, IL",
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
+      "total_gallons": 0.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "balanced": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Same start and finish. No driving or fuel purchase needed."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "Point",
+        "coordinates": [
+          -87.65005,
+          41.85003
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/\",\"metadata\":{\"cache_hit\":true,\"external_calls\":0,\"time_ms\":0.93},\"optimization\":\"cheapest\",\"total_cost\":0.0,\"total_stops\":0,\"stops\":[],\"start\":\"Chicago, IL\",\"finish\":\"Chicago, IL\",\"distance_miles\":0.0,\"duration_hours\":0.0,\"total_gallons\":0.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":0.0,\"total_stops\":0},\"balanced\":{\"total_cost\":0.0,\"total_stops\":0},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Same start and finish. No driving or fuel purchase needed.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"Point\",\"coordinates\":[-87.65005,41.85003]}}"
+  },
+  "forwarded_ignored": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json",
+      "Retry-After": "58",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "69",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Request was throttled. Expected available in 58 seconds."
+    },
+    "raw_json": "{\"detail\":\"Request was throttled. Expected available in 58 seconds.\"}"
+  },
+  "other_ip": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "887",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/",
+      "metadata": {
+        "cache_hit": true,
+        "external_calls": 0,
+        "time_ms": 0.56
+      },
+      "optimization": "cheapest",
+      "total_cost": 0.0,
+      "total_stops": 0,
+      "stops": [],
+      "start": "Chicago, IL",
+      "finish": "Chicago, IL",
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
+      "total_gallons": 0.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "balanced": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Same start and finish. No driving or fuel purchase needed."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "Point",
+        "coordinates": [
+          -87.65005,
+          41.85003
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/\",\"metadata\":{\"cache_hit\":true,\"external_calls\":0,\"time_ms\":0.56},\"optimization\":\"cheapest\",\"total_cost\":0.0,\"total_stops\":0,\"stops\":[],\"start\":\"Chicago, IL\",\"finish\":\"Chicago, IL\",\"distance_miles\":0.0,\"duration_hours\":0.0,\"total_gallons\":0.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":0.0,\"total_stops\":0},\"balanced\":{\"total_cost\":0.0,\"total_stops\":0},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Same start and finish. No driving or fuel purchase needed.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"Point\",\"coordinates\":[-87.65005,41.85003]}}"
+  },
+  "singular_wait": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json",
+      "Retry-After": "1",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "67",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Request was throttled. Expected available in 1 second."
+    },
+    "raw_json": "{\"detail\":\"Request was throttled. Expected available in 1 second.\"}"
+  },
+  "rollover": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "887",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/",
+      "metadata": {
+        "cache_hit": true,
+        "external_calls": 0,
+        "time_ms": 0.67
+      },
+      "optimization": "cheapest",
+      "total_cost": 0.0,
+      "total_stops": 0,
+      "stops": [],
+      "start": "Chicago, IL",
+      "finish": "Chicago, IL",
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
+      "total_gallons": 0.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "balanced": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Same start and finish. No driving or fuel purchase needed."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "Point",
+        "coordinates": [
+          -87.65005,
+          41.85003
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/\",\"metadata\":{\"cache_hit\":true,\"external_calls\":0,\"time_ms\":0.67},\"optimization\":\"cheapest\",\"total_cost\":0.0,\"total_stops\":0,\"stops\":[],\"start\":\"Chicago, IL\",\"finish\":\"Chicago, IL\",\"distance_miles\":0.0,\"duration_hours\":0.0,\"total_gallons\":0.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":0.0,\"total_stops\":0},\"balanced\":{\"total_cost\":0.0,\"total_stops\":0},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Same start and finish. No driving or fuel purchase needed.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"Point\",\"coordinates\":[-87.65005,41.85003]}}"
+  }
+}

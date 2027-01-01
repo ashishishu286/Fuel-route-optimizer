@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ plan.start }} to {{ plan.finish }} · Fuel Route</title>
+  <link rel="stylesheet" href="/leaflet/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>{% include "map.css" %}</style>
+</head>
+<body>
+  <header>
+    {% include "brand.html" %}
+    <span>{{ plan.range_miles }} mi range &nbsp; / &nbsp; {{ plan.mpg|floatformat("-2") }} mpg</span>
+    <a class="new" href="/">New trip</a>
+  </header>
+  <main>
+    <aside>
+      <section class="summary">
+        <h1>{{ plan.start }} <span>→</span> {{ plan.finish }}</h1>
+        <dl>
+          <div><dt>Distance</dt><dd>{{ plan.distance_miles|floatformat("1g") }} mi</dd></div>
+          <div><dt>Driving time</dt><dd>{{ plan.duration_hours|floatformat(1) }} hr</dd></div>
+          <div><dt>Fuel</dt><dd>{{ plan.total_gallons|floatformat(2) }} gal</dd></div>
+        </dl>
+        {% with c=plan.comparison %}
+        <nav aria-label="Compare fuel plans">
+          <a href="?optimization=cheapest" {% if plan.optimization == "cheapest" %}aria-current="page"{% endif %}>
+            Cheapest <strong>${{ c.cheapest.total_cost|floatformat(2) }}</strong>{{ c.cheapest.total_stops }} stop{{ c.cheapest.total_stops|pluralize }}
+          </a>
+          <a href="?optimization=balanced" {% if plan.optimization == "balanced" %}aria-current="page"{% endif %}>
+            Balanced <strong>${{ c.balanced.total_cost|floatformat(2) }}</strong>{{ c.balanced.total_stops }} stop{{ c.balanced.total_stops|pluralize }}
+          </a>
+        </nav>
+        {% if plan.total_stops %}
+        <p class="delta">{% if c.stops_saved %}Balanced saves {{ c.stops_saved }} stop{{ c.stops_saved|pluralize }}{% if c.extra_cost > 0 %} for ${{ c.extra_cost|floatformat(2) }} more{% else %} at no extra cost{% endif %}.{% else %}Both plans have the same stops.{% endif %} Extra limit ${{ plan.max_extra_cost|floatformat(2) }}.</p>
+        {% endif %}
+        {% endwith %}
+      </section>
+      <section class="itinerary">
+        <h2>Fuel stops <span>{{ plan.total_stops }}</span></h2>
+        {% if plan.stops %}<p>City centers only. Detours and stop time excluded.</p>{% endif %}
+        {% if plan.stops and plan.stops[0].estimated_price %}<p class="warning">{{ plan.assumptions|last }}</p>{% endif %}
+        <ol>
+          {% for stop in plan.stops %}
+          <li><button class="stop" type="button" aria-pressed="false">
+            <span class="number{% if stop.lowest_price %} low{% elif stop.estimated_price %} estimate{% endif %}">{{ stop.stop_number }}</span>
+            <span class="place">
+              <strong>{% if stop.estimated_price %}Estimated origin fuel{% else %}{{ stop.city }}, {{ stop.state }}{% endif %}</strong>
+              <span>{% if stop.estimated_price %}{{ stop.price_source|capfirst }} average{% else %}{{ stop.name }}{% endif %}</span>
+              <small>Mile {{ stop.mile_marker|floatformat(1) }} · ${{ stop.price_per_gallon|floatformat(3) }}/gal</small>
+              <small>Tank {{ stop.arrival_gallons|floatformat(2) }} → {{ stop.departure_gallons|floatformat(2) }} gal</small>
+              {% if stop.lowest_price %}<small class="tag">Lowest price in this plan</small>{% endif %}
+            </span>
+            <span class="amount"><strong>${{ stop.cost|floatformat(2) }}</strong>
+              <small>{{ stop.gallons_bought|floatformat(3) }} gal</small>
+            </span>
+          </button></li>
+          {% else %}
+          <li><p>You're already at the destination. No fuel required.</p></li>
+          {% endfor %}
+        </ol>
+        <footer>City locations by US Census Bureau and <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+      </section>
+    </aside>
+    <section class="canvas" aria-label="Route map">
+      <div id="map"></div>
+      <button id="fit" type="button">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/>
+        </svg>Fit route
+      </button>
+      <span id="offline" hidden>Map tiles unavailable</span>
+    </section>
+  </main>
+  <script id="plan" type="application/json">{{ plan|script_json }}</script>
+  <script src="/leaflet/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>{% include "map.js" %}</script>
+</body>
+</html>

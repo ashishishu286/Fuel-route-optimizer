@@ -1,6 +1,6 @@
 import pytest
 
-from planner.services.places import resolve
+from app.services.places import resolve
 
 
 @pytest.mark.parametrize(
@@ -84,7 +84,7 @@ def test_reviewed_localities():
 def test_every_city_center_is_in_its_declared_state():
     import shapely
 
-    from planner.services.places import cities, state_shapes
+    from app.services.places import cities, state_shapes
 
     for state, polygon in state_shapes().items():
         places = [p for p in cities().values() if p.state == state]

@@ -3,9 +3,8 @@ from decimal import Decimal
 import numpy as np
 import pytest
 
-from planner.models import Station
-from planner.services.routing import Route
-from planner.services.stations import find_offers, haversine, project
+from app.services.routing import Route
+from app.services.stations import find_offers, haversine, project
 
 
 def test_projection_inside_long_segment_and_repeated_point():
@@ -23,16 +22,15 @@ def test_projection_across_blocks():
     assert d[0] == 0 and 0 < d[1] < 10 and d[2] > 10
 
 
-@pytest.mark.django_db
-def test_one_bounding_query_and_no_query_per_stop(django_assert_num_queries):
+def test_one_bounding_query_and_no_query_per_stop(assert_num_queries, add_station):
     for pk, lon, lat, price in [
         (1, -88, 41, 4),
         (2, -88, 41, 3),
         (3, -87, 41.1, 2),
         (4, -87, 41.2, 1),
     ]:
-        Station.objects.create(pk=pk, longitude=lon, latitude=lat, price=price)
-    with django_assert_num_queries(1):
+        add_station(opis_id=pk, longitude=lon, latitude=lat, price=price)
+    with assert_num_queries(1):
         offers, stations = find_offers(
             Route(Decimal(200), np.array([[-88, 41], [-86, 41], [-86, 42]]))
         )

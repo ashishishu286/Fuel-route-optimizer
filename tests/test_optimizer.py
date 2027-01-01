@@ -3,7 +3,7 @@ from random import Random
 
 import pytest
 
-from planner.services.optimizer import FuelGap, Offer, optimize
+from app.services.optimizer import FuelGap, Offer, optimize
 
 
 def offer(mile, price, ident=1):

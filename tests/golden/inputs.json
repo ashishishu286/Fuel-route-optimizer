@@ -1,0 +1,2915 @@
+{
+  "revision": "0bc0aa09905ac8ce4c80c1ff37093a94c1da75ae",
+  "defaults": {
+    "host": "localhost:8000",
+    "ip": "192.0.2.10",
+    "now": 1000.0,
+    "rate": "60/min",
+    "price_version": "00000000000040008000000000000001",
+    "replacement_version": "00000000000040008000000000000002",
+    "osrm_base": "https://router.project-osrm.org",
+    "user_agent": "FuelRouteAssessment/2.0 (educational demo)"
+  },
+  "station_sets": {
+    "empty": [],
+    "one": [
+      {
+        "opis_id": 5,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500000",
+        "longitude": -87.65005,
+        "latitude": 41.85003
+      }
+    ],
+    "two": [
+      {
+        "opis_id": 5,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500000",
+        "longitude": -87.65005,
+        "latitude": 41.85003
+      },
+      {
+        "opis_id": 6,
+        "name": "Midpoint",
+        "address": "I-55 / Exit 1",
+        "city": "Midway",
+        "state": "IL",
+        "price": "3.00000000",
+        "longitude": -87.75,
+        "latitude": 42.5
+      }
+    ],
+    "nearby": [
+      {
+        "opis_id": 5,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500001",
+        "longitude": -88.15,
+        "latitude": 41.85
+      },
+      {
+        "opis_id": 8,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500002",
+        "longitude": -88.2,
+        "latitude": 41.9
+      },
+      {
+        "opis_id": 27,
+        "name": "Remote",
+        "address": "I-55 / Exit 1",
+        "city": "Amarillo",
+        "state": "TX",
+        "price": "4.77500000",
+        "longitude": -101,
+        "latitude": 35
+      }
+    ],
+    "state": [
+      {
+        "opis_id": 5,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500001",
+        "longitude": -89.5,
+        "latitude": 41.85
+      },
+      {
+        "opis_id": 8,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500004",
+        "longitude": -89.2,
+        "latitude": 41.85
+      },
+      {
+        "opis_id": 27,
+        "name": "Remote",
+        "address": "I-55 / Exit 1",
+        "city": "Amarillo",
+        "state": "TX",
+        "price": "4.77500000",
+        "longitude": -101,
+        "latitude": 35
+      }
+    ],
+    "national": [
+      {
+        "opis_id": 5,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Philadelphia",
+        "state": "PA",
+        "price": "3.22500000",
+        "longitude": -75,
+        "latitude": 40
+      },
+      {
+        "opis_id": 27,
+        "name": "Remote",
+        "address": "I-55 / Exit 1",
+        "city": "Amarillo",
+        "state": "TX",
+        "price": "4.77500000",
+        "longitude": -101,
+        "latitude": 35
+      }
+    ],
+    "inside_origin": [
+      {
+        "opis_id": 1,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.01000000",
+        "longitude": -88,
+        "latitude": 41
+      },
+      {
+        "opis_id": 2,
+        "name": "Closer",
+        "address": "I-55 / Exit 1",
+        "city": "South",
+        "state": "IL",
+        "price": "3.00000000",
+        "longitude": -88,
+        "latitude": 41.105
+      }
+    ],
+    "rounding": [
+      {
+        "opis_id": 1,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500000",
+        "longitude": -87.65005,
+        "latitude": 41.85003
+      }
+    ],
+    "boundary": [
+      {
+        "opis_id": 1,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.01000000",
+        "longitude": -88,
+        "latitude": 41
+      },
+      {
+        "opis_id": 2,
+        "name": "Later",
+        "address": "I-55 / Exit 1",
+        "city": "South",
+        "state": "IL",
+        "price": "3.00000000",
+        "longitude": -88,
+        "latitude": 41.1575
+      }
+    ],
+    "escape": [
+      {
+        "opis_id": 10,
+        "name": "</script><script>bad()</script> & \"quoted\"",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.12500000",
+        "longitude": -87.65005,
+        "latitude": 41.85003
+      }
+    ],
+    "tied": [
+      {
+        "opis_id": 9,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500000",
+        "longitude": -87.65005,
+        "latitude": 41.85003
+      },
+      {
+        "opis_id": 5,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.22500000",
+        "longitude": -87.65005,
+        "latitude": 41.85003
+      },
+      {
+        "opis_id": 8,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "4.00000000",
+        "longitude": -87.65005,
+        "latitude": 41.85003
+      },
+      {
+        "opis_id": 6,
+        "name": "Midpoint",
+        "address": "I-55 / Exit 1",
+        "city": "Midway",
+        "state": "IL",
+        "price": "3.00000000",
+        "longitude": -87.75,
+        "latitude": 42.5
+      }
+    ],
+    "multi": [
+      {
+        "opis_id": 1,
+        "name": "Origin & Co.",
+        "address": "I-55 / Exit 1",
+        "city": "Chicago",
+        "state": "IL",
+        "price": "3.00000000",
+        "longitude": -88,
+        "latitude": 41
+      },
+      {
+        "opis_id": 2,
+        "name": "Lower price",
+        "address": "I-55 / Exit 1",
+        "city": "B",
+        "state": "IL",
+        "price": "2.00000000",
+        "longitude": -88,
+        "latitude": 41.5
+      },
+      {
+        "opis_id": 3,
+        "name": "Last pump",
+        "address": "I-55 / Exit 1",
+        "city": "C",
+        "state": "IL",
+        "price": "4.00000000",
+        "longitude": -88,
+        "latitude": 42.25
+      },
+      {
+        "opis_id": 4,
+        "name": "Outside corridor",
+        "address": "I-55 / Exit 1",
+        "city": "D",
+        "state": "WI",
+        "price": "1.00000000",
+        "longitude": -88.3,
+        "latitude": 42.75
+      }
+    ]
+  },
+  "csv": {
+    "replacement": "OPIS Truckstop ID,Truckstop Name,Address,City,State,Rack ID,Retail Price\n5,Updated Station,I-55,Chicago,IL,0,4.17900001\n"
+  },
+  "groups": [
+    {
+      "name": "01_modes_and_cache",
+      "station_set": "two",
+      "steps": [
+        {
+          "id": "cheapest_cold",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "short",
+          "expected_sql": 1
+        },
+        {
+          "id": "repeat",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "normalized_city",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "   chicago , il ",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "balanced_switch",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "map_cheapest",
+          "request": {
+            "method": "GET",
+            "path": "@cheapest_cold"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "map_balanced",
+          "request": {
+            "method": "GET",
+            "path": "@balanced_switch"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "custom_vehicle",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": 600,
+              "mpg": 15,
+              "max_extra_cost": 5,
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "custom_repeat",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": "600.00",
+              "mpg": "15.00",
+              "max_extra_cost": "5.0"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "fractional_mpg",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": 645,
+              "mpg": "12.37",
+              "max_extra_cost": "0.50",
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "zero_budget",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "optimization": "balanced",
+              "max_extra_cost": 0
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "custom_range_only",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": 60
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "custom_mpg_only",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "mpg": "8.75"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "equivalent_numbers",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "mpg": "1e1",
+              "max_extra_cost": 3,
+              "range_miles": 500.0
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "mixed_coordinates",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41.850030,-87.650050",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "both_coordinates",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41.8500303, -87.6500501",
+              "finish": "43.0389,-87.90647"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "other_host",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            },
+            "host": "127.0.0.1:9123"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "expired_map",
+          "request": {
+            "method": "GET",
+            "path": "@cheapest_cold"
+          },
+          "expected_status": 404,
+          "before": {
+            "expire_plan": "cheapest_cold"
+          },
+          "expected_sql": 0
+        },
+        {
+          "id": "warm_road_after_expiry",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "rebuilt_map",
+          "request": {
+            "method": "GET",
+            "path": "@warm_road_after_expiry"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "02_supplied_snapshot",
+      "station_set": "supplied",
+      "steps": [
+        {
+          "id": "cross_country",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Los Angeles, CA"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "long"
+        },
+        {
+          "id": "cross_country_balanced",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Los Angeles, CA",
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "cross_country_custom",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Los Angeles, CA",
+              "range_miles": 600,
+              "mpg": 15,
+              "optimization": "balanced",
+              "max_extra_cost": 5
+            }
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "cross_country_fractional",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Los Angeles, CA",
+              "range_miles": 490,
+              "mpg": 9.83,
+              "optimization": "balanced",
+              "max_extra_cost": "2.37"
+            }
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "cross_country_map",
+          "request": {
+            "method": "GET",
+            "path": "@cross_country_balanced"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "cross_country_reversed",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Los Angeles, CA",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 200,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "long_reverse"
+        },
+        {
+          "id": "snapshot_short",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "short"
+        }
+      ]
+    },
+    {
+      "name": "03_equal_endpoints",
+      "station_set": "empty",
+      "steps": [
+        {
+          "id": "zero_city",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "zero_repeat",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "zero_mixed",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "41.85003,-87.65005",
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "zero_coords",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41.8800001, -87.6300001",
+              "finish": "41.88,-87.63"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "zero_alias",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "NYC, NY",
+              "finish": "New York, NY"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "min_limits",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL",
+              "mpg": 1,
+              "range_miles": 50,
+              "max_extra_cost": 0
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "max_limits",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL",
+              "mpg": "100.00",
+              "range_miles": 1500,
+              "max_extra_cost": "1000.00"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "zero_map",
+          "request": {
+            "method": "GET",
+            "path": "@zero_mixed"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "04_estimate_nearby",
+      "station_set": "nearby",
+      "steps": [
+        {
+          "id": "nearby_estimate",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "short",
+          "expected_sql": 2
+        },
+        {
+          "id": "nearby_map",
+          "request": {
+            "method": "GET",
+            "path": "@nearby_estimate"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "05_estimate_state",
+      "station_set": "state",
+      "steps": [
+        {
+          "id": "state_estimate",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "short",
+          "expected_sql": 2
+        },
+        {
+          "id": "state_map",
+          "request": {
+            "method": "GET",
+            "path": "@state_estimate"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "06_estimate_national",
+      "station_set": "national",
+      "steps": [
+        {
+          "id": "national_estimate",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "short",
+          "expected_sql": 2
+        },
+        {
+          "id": "national_map",
+          "request": {
+            "method": "GET",
+            "path": "@national_estimate"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "07_decimal_boundaries",
+      "station_set": "boundary",
+      "steps": [
+        {
+          "id": "cent_cheapest",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41,-88",
+              "finish": "42.6575,-88"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "boundary",
+          "expected_sql": 1
+        },
+        {
+          "id": "cent_budget_09",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41,-88",
+              "finish": "42.6575,-88",
+              "max_extra_cost": "0.09",
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "cent_budget_10",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41,-88",
+              "finish": "42.6575,-88",
+              "max_extra_cost": "0.10",
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        }
+      ]
+    },
+    {
+      "name": "08_receipt_rounding",
+      "station_set": "rounding",
+      "steps": [
+        {
+          "id": "half_up_3225",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "ten_miles",
+          "expected_sql": 1
+        }
+      ]
+    },
+    {
+      "name": "09_fractional_distance",
+      "station_set": "tied",
+      "steps": [
+        {
+          "id": "tied_prices_fractional",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "mpg": 7.37
+            }
+          },
+          "expected_status": 200,
+          "osrm": "decimal_miles",
+          "expected_sql": 1
+        }
+      ]
+    },
+    {
+      "name": "10_html_escaping",
+      "station_set": "escape",
+      "steps": [
+        {
+          "id": "special_characters",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "short"
+        },
+        {
+          "id": "escaped_map",
+          "request": {
+            "method": "GET",
+            "path": "@special_characters"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "11_price_import",
+      "station_set": "one",
+      "steps": [
+        {
+          "id": "before_import",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "short",
+          "expected_sql": 1
+        },
+        {
+          "id": "after_import",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "before": {
+            "import_csv": "replacement"
+          },
+          "expected_sql": 1
+        },
+        {
+          "id": "old_map_after_import",
+          "request": {
+            "method": "GET",
+            "path": "@before_import"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "new_map_after_import",
+          "request": {
+            "method": "GET",
+            "path": "@after_import"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "import_repeat",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "bootstrap_keeps_prices",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "before": {
+            "bootstrap": true
+          },
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "12_feasibility",
+      "station_set": "one",
+      "steps": [
+        {
+          "id": "fuel_gap",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 422,
+          "osrm": "gap",
+          "expected_sql": 1
+        },
+        {
+          "id": "gap_repeat",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 422,
+          "expected_sql": 1
+        },
+        {
+          "id": "exact_range_recovery",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": 1000
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "no_route",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 422,
+          "before": {
+            "clear_road_and_slot": true
+          },
+          "osrm": "no_route",
+          "expected_sql": 0
+        },
+        {
+          "id": "no_segment",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 422,
+          "before": {
+            "clear_road_and_slot": true
+          },
+          "osrm": "no_segment",
+          "expected_sql": 0
+        },
+        {
+          "id": "same_point",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 422,
+          "before": {
+            "clear_road_and_slot": true
+          },
+          "osrm": "same_point",
+          "expected_sql": 0
+        },
+        {
+          "id": "zero_meters",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 422,
+          "before": {
+            "clear_road_and_slot": true
+          },
+          "osrm": "zero_meters",
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "13_routing_failures",
+      "station_set": "one",
+      "steps": [
+        {
+          "id": "timeout",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "timeout",
+          "expected_sql": 0
+        },
+        {
+          "id": "offline",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "offline",
+          "expected_sql": 0
+        },
+        {
+          "id": "upstream_502",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "upstream_502",
+          "expected_sql": 0
+        },
+        {
+          "id": "bad_code",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "bad_code",
+          "expected_sql": 0
+        },
+        {
+          "id": "bad_json",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "bad_json",
+          "expected_sql": 0
+        },
+        {
+          "id": "empty_routes",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "empty_routes",
+          "expected_sql": 0
+        },
+        {
+          "id": "wrong_shape",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "wrong_shape",
+          "expected_sql": 0
+        },
+        {
+          "id": "invalid_point",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "invalid_point",
+          "expected_sql": 0
+        },
+        {
+          "id": "wrong_type",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "wrong_type",
+          "expected_sql": 0
+        },
+        {
+          "id": "negative_length",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "negative_length",
+          "expected_sql": 0
+        },
+        {
+          "id": "negative_duration",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "negative_duration",
+          "expected_sql": 0
+        },
+        {
+          "id": "missing_time",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "missing_time",
+          "expected_sql": 0
+        },
+        {
+          "id": "successful_retry",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "short",
+          "expected_sql": 1
+        }
+      ]
+    },
+    {
+      "name": "14_resource_failures",
+      "station_set": "one",
+      "steps": [
+        {
+          "id": "per_road_lock",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 429,
+          "before": {
+            "lock_road": true
+          },
+          "expected_sql": 0
+        },
+        {
+          "id": "global_slot",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 429,
+          "before": {
+            "lock_slot": true
+          },
+          "expected_sql": 0
+        },
+        {
+          "id": "quota_cache_down",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "fault": "redis_get",
+          "expected_sql": 0
+        },
+        {
+          "id": "plan_cache_down",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "fault": "price_version",
+          "expected_sql": 0
+        },
+        {
+          "id": "database_down",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "fault": "postgres",
+          "before": {
+            "clear_slot": true
+          },
+          "osrm": "short"
+        },
+        {
+          "id": "recovery_cached_road",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "map_cache_down",
+          "request": {
+            "method": "GET",
+            "path": "@recovery_cached_road"
+          },
+          "expected_status": 503,
+          "fault": "redis_get",
+          "expected_sql": 0
+        },
+        {
+          "id": "ready",
+          "request": {
+            "method": "GET",
+            "path": "/api/health/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "health_db_down",
+          "request": {
+            "method": "GET",
+            "path": "/api/health/"
+          },
+          "expected_status": 503,
+          "fault": "postgres"
+        },
+        {
+          "id": "health_redis_down",
+          "request": {
+            "method": "GET",
+            "path": "/api/health/"
+          },
+          "expected_status": 503,
+          "fault": "redis_get"
+        },
+        {
+          "id": "health_both_down",
+          "request": {
+            "method": "GET",
+            "path": "/api/health/"
+          },
+          "expected_status": 503,
+          "fault": "both"
+        }
+      ]
+    },
+    {
+      "name": "15_empty_stations",
+      "station_set": "empty",
+      "steps": [
+        {
+          "id": "empty_prices",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 503,
+          "osrm": "short",
+          "expected_sql": 2
+        },
+        {
+          "id": "health_empty",
+          "request": {
+            "method": "GET",
+            "path": "/api/health/"
+          },
+          "expected_status": 503
+        },
+        {
+          "id": "health_empty_cache_down",
+          "request": {
+            "method": "GET",
+            "path": "/api/health/"
+          },
+          "expected_status": 503,
+          "fault": "redis_get"
+        }
+      ]
+    },
+    {
+      "name": "16_client_quota",
+      "station_set": "empty",
+      "rate": "2/min",
+      "steps": [
+        {
+          "id": "first_counted",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 200,
+          "now": 1000
+        },
+        {
+          "id": "hit_counted",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 200,
+          "now": 1001
+        },
+        {
+          "id": "forwarded_ignored",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            },
+            "headers": {
+              "X-Forwarded-For": "192.0.2.44"
+            }
+          },
+          "expected_status": 429,
+          "now": 1002.1
+        },
+        {
+          "id": "other_ip",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            },
+            "ip": "192.0.2.44"
+          },
+          "expected_status": 200,
+          "now": 1003
+        },
+        {
+          "id": "singular_wait",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 429,
+          "now": 1059.5
+        },
+        {
+          "id": "rollover",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 200,
+          "now": 1060
+        }
+      ]
+    },
+    {
+      "name": "17_quota_dispatch",
+      "station_set": "empty",
+      "rate": "2/min",
+      "steps": [
+        {
+          "id": "negotiation_before_quota",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/",
+            "headers": {
+              "Accept": "text/html"
+            }
+          },
+          "expected_status": 406
+        },
+        {
+          "id": "method_counted",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "invalid_counted",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {}
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "quota_before_media",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "bad",
+            "content_type": "text/plain"
+          },
+          "expected_status": 429
+        },
+        {
+          "id": "quota_before_options",
+          "request": {
+            "method": "OPTIONS",
+            "path": "/api/route/"
+          },
+          "expected_status": 429
+        }
+      ]
+    },
+    {
+      "name": "18_validation",
+      "station_set": "empty",
+      "steps": [
+        {
+          "id": "empty_object",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {}
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "missing_start",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "missing_finish",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "null_places",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": null,
+              "finish": null
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "blank_places",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "  ",
+              "finish": ""
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "structured_places",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": [],
+              "finish": {}
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "numeric_boolean_places",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": 123,
+              "finish": true
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "null_character",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "a\u0000b",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "too_long",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "bad_city_state",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Toronto, ON",
+              "finish": "NowhereUnknown, TX"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "suggest_city",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicagoo, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "foreign_coordinates",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "43.65,-79.38",
+              "finish": "32,-117.02"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "bad_coordinates",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "91,0",
+              "finish": "NaN,-87"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "failed_float",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "a,b1",
+              "finish": "12,33,44"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "empty_half",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": ",TX",
+              "finish": " 0, "
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "unknown_key",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "mpgg": 15
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "multiple_place_errors",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "NotAPlace, TX",
+              "finish": "0,0",
+              "mpgg": 15,
+              "unrecognized": true
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "scalar_errors_win",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "bad",
+              "finish": "0,0",
+              "mpg": 0,
+              "mpgg": 15
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "bad_mode",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "optimization": "Balanced"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "mode_spaces",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "optimization": " balanced "
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "null_options",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "optimization": null,
+              "range_miles": null,
+              "mpg": null,
+              "max_extra_cost": null
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "boolean_options",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "optimization": true,
+              "range_miles": true,
+              "mpg": true,
+              "max_extra_cost": false
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "low_limits",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": 49,
+              "mpg": "0.99",
+              "max_extra_cost": "-0.01"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "high_limits",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": 1501,
+              "mpg": "100.01",
+              "max_extra_cost": "1000.01"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "whole_digits",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "mpg": "1000",
+              "max_extra_cost": "10000"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "total_digits",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "mpg": "1000.00",
+              "max_extra_cost": "10000.00"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "fraction_digits",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": "500.01",
+              "mpg": "10.125",
+              "max_extra_cost": "3.000"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "nonfinite_strings",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": "ten",
+              "mpg": "NaN",
+              "max_extra_cost": "Infinity"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        },
+        {
+          "id": "too_many_characters",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "range_miles": "22222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+              "mpg": "33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+              "max_extra_cost": "44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444"
+            }
+          },
+          "expected_status": 400,
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "19_media_and_json",
+      "station_set": "empty",
+      "steps": [
+        {
+          "id": "json_null",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "null",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_list",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "[]",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_boolean",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "false",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_number",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "1",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_float",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "2.5",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_string",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "\"abc\"",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_nan",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "NaN",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_invalid",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "{\"start\":",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_empty",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_spaces",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "   ",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "json_surrogate",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "{\"start\":\"\\ud800\",\"finish\":\"Chicago, IL\"}",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "text",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "{}",
+            "content_type": "text/plain"
+          },
+          "expected_status": 415
+        },
+        {
+          "id": "form",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "{}",
+            "content_type": "application/x-www-form-urlencoded"
+          },
+          "expected_status": 415
+        },
+        {
+          "id": "missing_type",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "{}",
+            "content_type": ""
+          },
+          "expected_status": 415
+        },
+        {
+          "id": "json_suffix",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "{}",
+            "content_type": "application/problem+json"
+          },
+          "expected_status": 415
+        },
+        {
+          "id": "long_type",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "{}",
+            "content_type": "application/json; x=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "expected_status": 415
+        },
+        {
+          "id": "empty_plain",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "",
+            "content_type": "text/plain"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "unsupported_charset",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "text": "{}",
+            "content_type": "application/json; charset=hex"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "accepted_charset",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            },
+            "content_type": "application/json; charset=UTF-8"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "json_format",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/?format=json",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "bad_format",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/?format=xml",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            }
+          },
+          "expected_status": 404
+        },
+        {
+          "id": "bad_accept",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            },
+            "headers": {
+              "Accept": "application/xml"
+            }
+          },
+          "expected_status": 406
+        },
+        {
+          "id": "pretty_json",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            },
+            "headers": {
+              "Accept": "application/json; indent=3"
+            }
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "wrong_host",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Chicago, IL"
+            },
+            "host": "invalid.example"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "body_too_large",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "repeat_space": 2621441,
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "query_too_many",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/?a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b&a=b",
+            "text": "{}",
+            "content_type": "application/json"
+          },
+          "expected_status": 400
+        }
+      ]
+    },
+    {
+      "name": "20_routes_and_maps",
+      "station_set": "empty",
+      "steps": [
+        {
+          "id": "home",
+          "request": {
+            "method": "GET",
+            "path": "/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "docs",
+          "request": {
+            "method": "GET",
+            "path": "/api/docs/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "schema",
+          "request": {
+            "method": "GET",
+            "path": "/api/schema/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "docs_without_slash",
+          "request": {
+            "method": "GET",
+            "path": "/api/docs"
+          },
+          "expected_status": 301
+        },
+        {
+          "id": "schema_without_slash",
+          "request": {
+            "method": "GET",
+            "path": "/api/schema"
+          },
+          "expected_status": 301
+        },
+        {
+          "id": "health_without_slash",
+          "request": {
+            "method": "GET",
+            "path": "/api/health"
+          },
+          "expected_status": 301
+        },
+        {
+          "id": "map_without_slash",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/map"
+          },
+          "expected_status": 301
+        },
+        {
+          "id": "route_without_slash",
+          "request": {
+            "method": "GET",
+            "path": "/api/route"
+          },
+          "expected_status": 301
+        },
+        {
+          "id": "post_without_slash",
+          "request": {
+            "method": "POST",
+            "path": "/api/route?format=json",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 301
+        },
+        {
+          "id": "valid_id_missing",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/map/"
+          },
+          "expected_status": 404
+        },
+        {
+          "id": "invalid_id",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/xyz/map/"
+          },
+          "expected_status": 404
+        },
+        {
+          "id": "uppercase_id",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/map/"
+          },
+          "expected_status": 404
+        },
+        {
+          "id": "unknown_path",
+          "request": {
+            "method": "GET",
+            "path": "/openapi.json"
+          },
+          "expected_status": 404
+        },
+        {
+          "id": "bad_map_mode",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/map/?optimization=eco"
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "empty_map_mode",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/map/?optimization="
+          },
+          "expected_status": 400
+        },
+        {
+          "id": "last_map_mode",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/map/?optimization=wrong&optimization=balanced"
+          },
+          "expected_status": 404
+        },
+        {
+          "id": "route_get",
+          "request": {
+            "method": "GET",
+            "path": "/api/route/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "route_put",
+          "request": {
+            "method": "PUT",
+            "path": "/api/route/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "route_patch",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/route/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "route_delete",
+          "request": {
+            "method": "DELETE",
+            "path": "/api/route/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "route_head",
+          "request": {
+            "method": "HEAD",
+            "path": "/api/route/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "route_options",
+          "request": {
+            "method": "OPTIONS",
+            "path": "/api/route/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "home_post",
+          "request": {
+            "method": "POST",
+            "path": "/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "home_head",
+          "request": {
+            "method": "HEAD",
+            "path": "/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "home_options",
+          "request": {
+            "method": "OPTIONS",
+            "path": "/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "docs_post",
+          "request": {
+            "method": "POST",
+            "path": "/api/docs/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "docs_head",
+          "request": {
+            "method": "HEAD",
+            "path": "/api/docs/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "docs_options",
+          "request": {
+            "method": "OPTIONS",
+            "path": "/api/docs/"
+          },
+          "expected_status": 200
+        },
+        {
+          "id": "schema_post",
+          "request": {
+            "method": "POST",
+            "path": "/api/schema/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "schema_head",
+          "request": {
+            "method": "HEAD",
+            "path": "/api/schema/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "schema_options",
+          "request": {
+            "method": "OPTIONS",
+            "path": "/api/schema/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "health_post",
+          "request": {
+            "method": "POST",
+            "path": "/api/health/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "health_head",
+          "request": {
+            "method": "HEAD",
+            "path": "/api/health/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "health_options",
+          "request": {
+            "method": "OPTIONS",
+            "path": "/api/health/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "map_post",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/map/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "map_head",
+          "request": {
+            "method": "HEAD",
+            "path": "/api/route/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/map/"
+          },
+          "expected_status": 405
+        },
+        {
+          "id": "map_options",
+          "request": {
+            "method": "OPTIONS",
+            "path": "/api/route/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/map/"
+          },
+          "expected_status": 405
+        }
+      ]
+    },
+    {
+      "name": "21_within_origin_radius",
+      "station_set": "inside_origin",
+      "steps": [
+        {
+          "id": "cheaper_inside_ten_miles",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41,-88",
+              "finish": "42.6575,-88"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "boundary",
+          "expected_sql": 1
+        }
+      ]
+    },
+    {
+      "name": "22_multiblock_and_carry",
+      "station_set": "multi",
+      "steps": [
+        {
+          "id": "carry_leftover",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41,-88",
+              "finish": "43,-88"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "dense",
+          "expected_sql": 1
+        },
+        {
+          "id": "carry_balanced",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41,-88",
+              "finish": "43,-88",
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "middle_gap",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41,-88",
+              "finish": "43,-88",
+              "range_miles": 250
+            }
+          },
+          "expected_status": 422,
+          "expected_sql": 1
+        },
+        {
+          "id": "exact_300",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41,-88",
+              "finish": "43,-88",
+              "range_miles": 300
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        }
+      ]
+    },
+    {
+      "name": "23_balanced_first",
+      "station_set": "two",
+      "steps": [
+        {
+          "id": "cold_balanced",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "optimization": "balanced"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "short",
+          "expected_sql": 1
+        },
+        {
+          "id": "switch_to_cheapest",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        },
+        {
+          "id": "budget_only",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "max_extra_cost": "1.01"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "low_premium_reuse",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI",
+              "optimization": "balanced",
+              "max_extra_cost": "1.01"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        }
+      ]
+    },
+    {
+      "name": "24_cold_coordinates",
+      "station_set": "two",
+      "steps": [
+        {
+          "id": "coordinates_first",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "41.85003,-87.65005",
+              "finish": "43.0389,-87.90647"
+            }
+          },
+          "expected_status": 200,
+          "osrm": "short",
+          "expected_sql": 1
+        },
+        {
+          "id": "labels_only",
+          "request": {
+            "method": "POST",
+            "path": "/api/route/",
+            "json": {
+              "start": "Chicago, IL",
+              "finish": "Milwaukee, WI"
+            }
+          },
+          "expected_status": 200,
+          "expected_sql": 1
+        },
+        {
+          "id": "coordinates_map",
+          "request": {
+            "method": "GET",
+            "path": "@coordinates_first"
+          },
+          "expected_status": 200,
+          "expected_sql": 0
+        }
+      ]
+    }
+  ]
+}

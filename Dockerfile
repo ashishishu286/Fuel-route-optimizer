@@ -7,4 +7,4 @@ COPY --chown=app:app . .
 USER app
 EXPOSE 8000
 ENTRYPOINT ["sh", "entrypoint.sh"]
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "45", "--preload", "--no-control-socket"]
+CMD ["gunicorn", "app.main:app", "--worker-class", "asgi", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "45", "--forwarded-allow-ips=", "--keep-alive", "0", "--no-control-socket"]

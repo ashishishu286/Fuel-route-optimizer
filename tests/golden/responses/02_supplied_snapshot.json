@@ -1,0 +1,1680 @@
+{
+  "cross_country": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "6762",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-118.24368,34.05223",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/9a4a03eda04a76d8ed6f78ee0d002cb0924e5ac91ed0d2f435003060464f4f75/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 1,
+        "time_ms": 32.16
+      },
+      "optimization": "cheapest",
+      "total_cost": 600.63,
+      "total_stops": 11,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 73127,
+          "name": "Gas N Wash",
+          "address": "I-55, EXIT 285",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.399,
+          "gallons_bought": 1.3535611,
+          "cost": 4.6,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 1.3535611,
+          "miles_to_next_stop": 13.535611,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 69047,
+          "name": "SPEEDWAY #7461",
+          "address": "I-294 & SR-50/SR-31",
+          "city": "Alsip",
+          "state": "IL",
+          "latitude": 41.66892,
+          "longitude": -87.73866,
+          "mile_marker": 13.535611,
+          "miles_off_route": 3.724,
+          "price_per_gallon": 3.219,
+          "gallons_bought": 0.1892635,
+          "cost": 0.61,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 0.1892635,
+          "miles_to_next_stop": 1.892635,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 3,
+          "station_id": 70108,
+          "name": "RICKY ROCKETS FUEL CENTER",
+          "address": "SR-50 & SR-83",
+          "city": "Midlothian",
+          "state": "IL",
+          "latitude": 41.62531,
+          "longitude": -87.71755,
+          "mile_marker": 15.428246,
+          "miles_off_route": 6.388,
+          "price_per_gallon": 3.099,
+          "gallons_bought": 25.9650253,
+          "cost": 80.47,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 25.9650253,
+          "miles_to_next_stop": 259.650253,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 4,
+          "station_id": 2231,
+          "name": "QUIKTRIP #605",
+          "address": "I-270, EXIT 33",
+          "city": "Saint Louis",
+          "state": "MO",
+          "latitude": 38.62727,
+          "longitude": -90.19789,
+          "mile_marker": 275.078499,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.899,
+          "gallons_bought": 48.4102501,
+          "cost": 140.34,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 48.4102501,
+          "miles_to_next_stop": 484.102501,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 5,
+          "station_id": 3383,
+          "name": "E-Express at Central Truck Stop",
+          "address": "I-35, EXIT 137",
+          "city": "Oklahoma City",
+          "state": "OK",
+          "latitude": 35.46756,
+          "longitude": -97.51643,
+          "mile_marker": 759.181,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.879,
+          "gallons_bought": 25.7029832,
+          "cost": 74.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 25.7029832,
+          "miles_to_next_stop": 257.029832,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 6,
+          "station_id": 72816,
+          "name": "QUIKTRIP #7914",
+          "address": "I-27 EXIT 117",
+          "city": "Amarillo",
+          "state": "TX",
+          "latitude": 35.222,
+          "longitude": -101.8313,
+          "mile_marker": 1016.210832,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.84566666,
+          "gallons_bought": 50.0,
+          "cost": 142.28,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 35.482276,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 7,
+          "station_id": 61761,
+          "name": "ALLSUPS CONVENIENCE STORE #2304",
+          "address": "I-40, EXIT 36 & US-385",
+          "city": "Vega",
+          "state": "TX",
+          "latitude": 35.24283,
+          "longitude": -102.42826,
+          "mile_marker": 1051.693108,
+          "miles_off_route": 2.614,
+          "price_per_gallon": 2.999,
+          "gallons_bought": 3.5482276,
+          "cost": 10.64,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 46.4517724,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 53.936463,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 8,
+          "station_id": 66693,
+          "name": "Allsup Marketplace #2400",
+          "address": "I-40, EXIT 356",
+          "city": "San Jon",
+          "state": "NM",
+          "latitude": 35.10756,
+          "longitude": -103.32856,
+          "mile_marker": 1105.629571,
+          "miles_off_route": 4.953,
+          "price_per_gallon": 3.059,
+          "gallons_bought": 5.3936463,
+          "cost": 16.5,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 44.6063537,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 162.250192,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 9,
+          "station_id": 7080,
+          "name": "ONE9 #1422",
+          "address": "I-40, EXIT 197",
+          "city": "Moriarty",
+          "state": "NM",
+          "latitude": 34.99005,
+          "longitude": -106.04919,
+          "mile_marker": 1267.879763,
+          "miles_off_route": 7.707,
+          "price_per_gallon": 3.11566666,
+          "gallons_bought": 16.2250192,
+          "cost": 50.55,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 33.7749808,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 35.591994,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 10,
+          "station_id": 70879,
+          "name": "MAVERIK COUNTRY STORE #611",
+          "address": "I-40 EXIT 154",
+          "city": "Albuquerque",
+          "state": "NM",
+          "latitude": 35.08449,
+          "longitude": -106.65114,
+          "mile_marker": 1303.471757,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.194,
+          "gallons_bought": 3.5591994,
+          "cost": 11.37,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 46.4408006,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 330.099181,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 11,
+          "station_id": 72044,
+          "name": "Maverik Country Store #709",
+          "address": "I-40 Exit 163",
+          "city": "Williams",
+          "state": "AZ",
+          "latitude": 35.24946,
+          "longitude": -112.191,
+          "mile_marker": 1633.570938,
+          "miles_off_route": 3.685,
+          "price_per_gallon": 3.219,
+          "gallons_bought": 21.5187026,
+          "cost": 69.27,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 16.9900819,
+          "departure_gallons": 38.5087845,
+          "miles_to_next_stop": 385.087845,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Los Angeles, CA",
+      "distance_miles": 2018.658783,
+      "duration_hours": 29.665,
+      "total_gallons": 201.8658783,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 600.63,
+          "total_stops": 11
+        },
+        "balanced": {
+          "total_cost": 601.47,
+          "total_stops": 7
+        },
+        "stops_saved": 4,
+        "extra_cost": 0.84
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -88.99369,
+            40.4842
+          ],
+          [
+            -90.19789,
+            38.62727
+          ],
+          [
+            -93.29824,
+            37.21533
+          ],
+          [
+            -95.99277,
+            36.15398
+          ],
+          [
+            -97.51643,
+            35.46756
+          ],
+          [
+            -101.8313,
+            35.222
+          ],
+          [
+            -106.65114,
+            35.08449
+          ],
+          [
+            -111.65127,
+            35.19807
+          ],
+          [
+            -114.05301,
+            35.18944
+          ],
+          [
+            -117.02282,
+            34.89859
+          ],
+          [
+            -118.24368,
+            34.05223
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/9a4a03eda04a76d8ed6f78ee0d002cb0924e5ac91ed0d2f435003060464f4f75/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":1,\"time_ms\":32.16},\"optimization\":\"cheapest\",\"total_cost\":600.63,\"total_stops\":11,\"stops\":[{\"stop_number\":1,\"station_id\":73127,\"name\":\"Gas N Wash\",\"address\":\"I-55, EXIT 285\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.399,\"gallons_bought\":1.3535611,\"cost\":4.6,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":1.3535611,\"miles_to_next_stop\":13.535611,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":69047,\"name\":\"SPEEDWAY #7461\",\"address\":\"I-294 & SR-50/SR-31\",\"city\":\"Alsip\",\"state\":\"IL\",\"latitude\":41.66892,\"longitude\":-87.73866,\"mile_marker\":13.535611,\"miles_off_route\":3.724,\"price_per_gallon\":3.219,\"gallons_bought\":0.1892635,\"cost\":0.61,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":0.1892635,\"miles_to_next_stop\":1.892635,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":3,\"station_id\":70108,\"name\":\"RICKY ROCKETS FUEL CENTER\",\"address\":\"SR-50 & SR-83\",\"city\":\"Midlothian\",\"state\":\"IL\",\"latitude\":41.62531,\"longitude\":-87.71755,\"mile_marker\":15.428246,\"miles_off_route\":6.388,\"price_per_gallon\":3.099,\"gallons_bought\":25.9650253,\"cost\":80.47,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":25.9650253,\"miles_to_next_stop\":259.650253,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":4,\"station_id\":2231,\"name\":\"QUIKTRIP #605\",\"address\":\"I-270, EXIT 33\",\"city\":\"Saint Louis\",\"state\":\"MO\",\"latitude\":38.62727,\"longitude\":-90.19789,\"mile_marker\":275.078499,\"miles_off_route\":0.0,\"price_per_gallon\":2.899,\"gallons_bought\":48.4102501,\"cost\":140.34,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":48.4102501,\"miles_to_next_stop\":484.102501,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":5,\"station_id\":3383,\"name\":\"E-Express at Central Truck Stop\",\"address\":\"I-35, EXIT 137\",\"city\":\"Oklahoma City\",\"state\":\"OK\",\"latitude\":35.46756,\"longitude\":-97.51643,\"mile_marker\":759.181,\"miles_off_route\":0.0,\"price_per_gallon\":2.879,\"gallons_bought\":25.7029832,\"cost\":74.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":25.7029832,\"miles_to_next_stop\":257.029832,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":6,\"station_id\":72816,\"name\":\"QUIKTRIP #7914\",\"address\":\"I-27 EXIT 117\",\"city\":\"Amarillo\",\"state\":\"TX\",\"latitude\":35.222,\"longitude\":-101.8313,\"mile_marker\":1016.210832,\"miles_off_route\":0.0,\"price_per_gallon\":2.84566666,\"gallons_bought\":50.0,\"cost\":142.28,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":50.0,\"miles_to_next_stop\":35.482276,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":7,\"station_id\":61761,\"name\":\"ALLSUPS CONVENIENCE STORE #2304\",\"address\":\"I-40, EXIT 36 & US-385\",\"city\":\"Vega\",\"state\":\"TX\",\"latitude\":35.24283,\"longitude\":-102.42826,\"mile_marker\":1051.693108,\"miles_off_route\":2.614,\"price_per_gallon\":2.999,\"gallons_bought\":3.5482276,\"cost\":10.64,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":46.4517724,\"departure_gallons\":50.0,\"miles_to_next_stop\":53.936463,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":8,\"station_id\":66693,\"name\":\"Allsup Marketplace #2400\",\"address\":\"I-40, EXIT 356\",\"city\":\"San Jon\",\"state\":\"NM\",\"latitude\":35.10756,\"longitude\":-103.32856,\"mile_marker\":1105.629571,\"miles_off_route\":4.953,\"price_per_gallon\":3.059,\"gallons_bought\":5.3936463,\"cost\":16.5,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":44.6063537,\"departure_gallons\":50.0,\"miles_to_next_stop\":162.250192,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":9,\"station_id\":7080,\"name\":\"ONE9 #1422\",\"address\":\"I-40, EXIT 197\",\"city\":\"Moriarty\",\"state\":\"NM\",\"latitude\":34.99005,\"longitude\":-106.04919,\"mile_marker\":1267.879763,\"miles_off_route\":7.707,\"price_per_gallon\":3.11566666,\"gallons_bought\":16.2250192,\"cost\":50.55,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":33.7749808,\"departure_gallons\":50.0,\"miles_to_next_stop\":35.591994,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":10,\"station_id\":70879,\"name\":\"MAVERIK COUNTRY STORE #611\",\"address\":\"I-40 EXIT 154\",\"city\":\"Albuquerque\",\"state\":\"NM\",\"latitude\":35.08449,\"longitude\":-106.65114,\"mile_marker\":1303.471757,\"miles_off_route\":0.0,\"price_per_gallon\":3.194,\"gallons_bought\":3.5591994,\"cost\":11.37,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":46.4408006,\"departure_gallons\":50.0,\"miles_to_next_stop\":330.099181,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":11,\"station_id\":72044,\"name\":\"Maverik Country Store #709\",\"address\":\"I-40 Exit 163\",\"city\":\"Williams\",\"state\":\"AZ\",\"latitude\":35.24946,\"longitude\":-112.191,\"mile_marker\":1633.570938,\"miles_off_route\":3.685,\"price_per_gallon\":3.219,\"gallons_bought\":21.5187026,\"cost\":69.27,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":16.9900819,\"departure_gallons\":38.5087845,\"miles_to_next_stop\":385.087845,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Los Angeles, CA\",\"distance_miles\":2018.658783,\"duration_hours\":29.665,\"total_gallons\":201.8658783,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":600.63,\"total_stops\":11},\"balanced\":{\"total_cost\":601.47,\"total_stops\":7},\"stops_saved\":4,\"extra_cost\":0.84},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-88.99369,40.4842],[-90.19789,38.62727],[-93.29824,37.21533],[-95.99277,36.15398],[-97.51643,35.46756],[-101.8313,35.222],[-106.65114,35.08449],[-111.65127,35.19807],[-114.05301,35.18944],[-117.02282,34.89859],[-118.24368,34.05223]]}}"
+  },
+  "cross_country_balanced": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "4786",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/9a4a03eda04a76d8ed6f78ee0d002cb0924e5ac91ed0d2f435003060464f4f75/map/?optimization=balanced",
+      "metadata": {
+        "cache_hit": true,
+        "external_calls": 0,
+        "time_ms": 0.64
+      },
+      "optimization": "balanced",
+      "total_cost": 601.47,
+      "total_stops": 7,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 73127,
+          "name": "Gas N Wash",
+          "address": "I-55, EXIT 285",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.399,
+          "gallons_bought": 1.5428246,
+          "cost": 5.24,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 1.5428246,
+          "miles_to_next_stop": 15.428246,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 70108,
+          "name": "RICKY ROCKETS FUEL CENTER",
+          "address": "SR-50 & SR-83",
+          "city": "Midlothian",
+          "state": "IL",
+          "latitude": 41.62531,
+          "longitude": -87.71755,
+          "mile_marker": 15.428246,
+          "miles_off_route": 6.388,
+          "price_per_gallon": 3.099,
+          "gallons_bought": 25.9650253,
+          "cost": 80.47,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 25.9650253,
+          "miles_to_next_stop": 259.650253,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 3,
+          "station_id": 2231,
+          "name": "QUIKTRIP #605",
+          "address": "I-270, EXIT 33",
+          "city": "Saint Louis",
+          "state": "MO",
+          "latitude": 38.62727,
+          "longitude": -90.19789,
+          "mile_marker": 275.078499,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.899,
+          "gallons_bought": 48.4102501,
+          "cost": 140.34,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 48.4102501,
+          "miles_to_next_stop": 484.102501,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 4,
+          "station_id": 3383,
+          "name": "E-Express at Central Truck Stop",
+          "address": "I-35, EXIT 137",
+          "city": "Oklahoma City",
+          "state": "OK",
+          "latitude": 35.46756,
+          "longitude": -97.51643,
+          "mile_marker": 759.181,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.879,
+          "gallons_bought": 25.7029832,
+          "cost": 74.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 25.7029832,
+          "miles_to_next_stop": 257.029832,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 5,
+          "station_id": 72816,
+          "name": "QUIKTRIP #7914",
+          "address": "I-27 EXIT 117",
+          "city": "Amarillo",
+          "state": "TX",
+          "latitude": 35.222,
+          "longitude": -101.8313,
+          "mile_marker": 1016.210832,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.84566666,
+          "gallons_bought": 50.0,
+          "cost": 142.28,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 251.668931,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 6,
+          "station_id": 7080,
+          "name": "ONE9 #1422",
+          "address": "I-40, EXIT 197",
+          "city": "Moriarty",
+          "state": "NM",
+          "latitude": 34.99005,
+          "longitude": -106.04919,
+          "mile_marker": 1267.879763,
+          "miles_off_route": 7.707,
+          "price_per_gallon": 3.11566666,
+          "gallons_bought": 25.1668931,
+          "cost": 78.41,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 24.8331069,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 365.691175,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 7,
+          "station_id": 72044,
+          "name": "Maverik Country Store #709",
+          "address": "I-40 Exit 163",
+          "city": "Williams",
+          "state": "AZ",
+          "latitude": 35.24946,
+          "longitude": -112.191,
+          "mile_marker": 1633.570938,
+          "miles_off_route": 3.685,
+          "price_per_gallon": 3.219,
+          "gallons_bought": 25.077902,
+          "cost": 80.73,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 13.4308825,
+          "departure_gallons": 38.5087845,
+          "miles_to_next_stop": 385.087845,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Los Angeles, CA",
+      "distance_miles": 2018.658783,
+      "duration_hours": 29.665,
+      "total_gallons": 201.8658783,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 600.63,
+          "total_stops": 11
+        },
+        "balanced": {
+          "total_cost": 601.47,
+          "total_stops": 7
+        },
+        "stops_saved": 4,
+        "extra_cost": 0.84
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -88.99369,
+            40.4842
+          ],
+          [
+            -90.19789,
+            38.62727
+          ],
+          [
+            -93.29824,
+            37.21533
+          ],
+          [
+            -95.99277,
+            36.15398
+          ],
+          [
+            -97.51643,
+            35.46756
+          ],
+          [
+            -101.8313,
+            35.222
+          ],
+          [
+            -106.65114,
+            35.08449
+          ],
+          [
+            -111.65127,
+            35.19807
+          ],
+          [
+            -114.05301,
+            35.18944
+          ],
+          [
+            -117.02282,
+            34.89859
+          ],
+          [
+            -118.24368,
+            34.05223
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/9a4a03eda04a76d8ed6f78ee0d002cb0924e5ac91ed0d2f435003060464f4f75/map/?optimization=balanced\",\"metadata\":{\"cache_hit\":true,\"external_calls\":0,\"time_ms\":0.64},\"optimization\":\"balanced\",\"total_cost\":601.47,\"total_stops\":7,\"stops\":[{\"stop_number\":1,\"station_id\":73127,\"name\":\"Gas N Wash\",\"address\":\"I-55, EXIT 285\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.399,\"gallons_bought\":1.5428246,\"cost\":5.24,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":1.5428246,\"miles_to_next_stop\":15.428246,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":70108,\"name\":\"RICKY ROCKETS FUEL CENTER\",\"address\":\"SR-50 & SR-83\",\"city\":\"Midlothian\",\"state\":\"IL\",\"latitude\":41.62531,\"longitude\":-87.71755,\"mile_marker\":15.428246,\"miles_off_route\":6.388,\"price_per_gallon\":3.099,\"gallons_bought\":25.9650253,\"cost\":80.47,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":25.9650253,\"miles_to_next_stop\":259.650253,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":3,\"station_id\":2231,\"name\":\"QUIKTRIP #605\",\"address\":\"I-270, EXIT 33\",\"city\":\"Saint Louis\",\"state\":\"MO\",\"latitude\":38.62727,\"longitude\":-90.19789,\"mile_marker\":275.078499,\"miles_off_route\":0.0,\"price_per_gallon\":2.899,\"gallons_bought\":48.4102501,\"cost\":140.34,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":48.4102501,\"miles_to_next_stop\":484.102501,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":4,\"station_id\":3383,\"name\":\"E-Express at Central Truck Stop\",\"address\":\"I-35, EXIT 137\",\"city\":\"Oklahoma City\",\"state\":\"OK\",\"latitude\":35.46756,\"longitude\":-97.51643,\"mile_marker\":759.181,\"miles_off_route\":0.0,\"price_per_gallon\":2.879,\"gallons_bought\":25.7029832,\"cost\":74.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":25.7029832,\"miles_to_next_stop\":257.029832,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":5,\"station_id\":72816,\"name\":\"QUIKTRIP #7914\",\"address\":\"I-27 EXIT 117\",\"city\":\"Amarillo\",\"state\":\"TX\",\"latitude\":35.222,\"longitude\":-101.8313,\"mile_marker\":1016.210832,\"miles_off_route\":0.0,\"price_per_gallon\":2.84566666,\"gallons_bought\":50.0,\"cost\":142.28,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":50.0,\"miles_to_next_stop\":251.668931,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":6,\"station_id\":7080,\"name\":\"ONE9 #1422\",\"address\":\"I-40, EXIT 197\",\"city\":\"Moriarty\",\"state\":\"NM\",\"latitude\":34.99005,\"longitude\":-106.04919,\"mile_marker\":1267.879763,\"miles_off_route\":7.707,\"price_per_gallon\":3.11566666,\"gallons_bought\":25.1668931,\"cost\":78.41,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":24.8331069,\"departure_gallons\":50.0,\"miles_to_next_stop\":365.691175,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":7,\"station_id\":72044,\"name\":\"Maverik Country Store #709\",\"address\":\"I-40 Exit 163\",\"city\":\"Williams\",\"state\":\"AZ\",\"latitude\":35.24946,\"longitude\":-112.191,\"mile_marker\":1633.570938,\"miles_off_route\":3.685,\"price_per_gallon\":3.219,\"gallons_bought\":25.077902,\"cost\":80.73,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":13.4308825,\"departure_gallons\":38.5087845,\"miles_to_next_stop\":385.087845,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Los Angeles, CA\",\"distance_miles\":2018.658783,\"duration_hours\":29.665,\"total_gallons\":201.8658783,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":600.63,\"total_stops\":11},\"balanced\":{\"total_cost\":601.47,\"total_stops\":7},\"stops_saved\":4,\"extra_cost\":0.84},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-88.99369,40.4842],[-90.19789,38.62727],[-93.29824,37.21533],[-95.99277,36.15398],[-97.51643,35.46756],[-101.8313,35.222],[-106.65114,35.08449],[-111.65127,35.19807],[-114.05301,35.18944],[-117.02282,34.89859],[-118.24368,34.05223]]}}"
+  },
+  "cross_country_custom": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "4357",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/1639b297eef521f5358d13b4c56566c443701770b1e80a9363451488167cf065/map/?optimization=balanced",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 0,
+        "time_ms": 29.48
+      },
+      "optimization": "balanced",
+      "total_cost": 401.58,
+      "total_stops": 6,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 73127,
+          "name": "Gas N Wash",
+          "address": "I-55, EXIT 285",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.399,
+          "gallons_bought": 1.0285497333333333,
+          "cost": 3.5,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 1.0285497333333333,
+          "miles_to_next_stop": 15.428246,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 70108,
+          "name": "RICKY ROCKETS FUEL CENTER",
+          "address": "SR-50 & SR-83",
+          "city": "Midlothian",
+          "state": "IL",
+          "latitude": 41.62531,
+          "longitude": -87.71755,
+          "mile_marker": 15.428246,
+          "miles_off_route": 6.388,
+          "price_per_gallon": 3.099,
+          "gallons_bought": 31.0255844,
+          "cost": 96.15,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 31.0255844,
+          "miles_to_next_stop": 465.383766,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 3,
+          "station_id": 64112,
+          "name": "RAPID ROBERTS #123",
+          "address": "I-44, EXIT 80",
+          "city": "Springfield",
+          "state": "MO",
+          "latitude": 37.21533,
+          "longitude": -93.29824,
+          "mile_marker": 480.812012,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.899,
+          "gallons_bought": 35.69325466666667,
+          "cost": 103.47,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 35.69325466666667,
+          "miles_to_next_stop": 535.39882,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 4,
+          "station_id": 72816,
+          "name": "QUIKTRIP #7914",
+          "address": "I-27 EXIT 117",
+          "city": "Amarillo",
+          "state": "TX",
+          "latitude": 35.222,
+          "longitude": -101.8313,
+          "mile_marker": 1016.210832,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.84566666,
+          "gallons_bought": 40.0,
+          "cost": 113.83,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 40.0,
+          "miles_to_next_stop": 251.668931,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 5,
+          "station_id": 7080,
+          "name": "ONE9 #1422",
+          "address": "I-40, EXIT 197",
+          "city": "Moriarty",
+          "state": "NM",
+          "latitude": 34.99005,
+          "longitude": -106.04919,
+          "mile_marker": 1267.879763,
+          "miles_off_route": 7.707,
+          "price_per_gallon": 3.11566666,
+          "gallons_bought": 16.777928733333333,
+          "cost": 52.27,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 23.222071266666667,
+          "departure_gallons": 40.0,
+          "miles_to_next_stop": 365.691175,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 6,
+          "station_id": 72044,
+          "name": "Maverik Country Store #709",
+          "address": "I-40 Exit 163",
+          "city": "Williams",
+          "state": "AZ",
+          "latitude": 35.24946,
+          "longitude": -112.191,
+          "mile_marker": 1633.570938,
+          "miles_off_route": 3.685,
+          "price_per_gallon": 3.219,
+          "gallons_bought": 10.051934666666666,
+          "cost": 32.36,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 15.620588333333334,
+          "departure_gallons": 25.672523,
+          "miles_to_next_stop": 385.087845,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Los Angeles, CA",
+      "distance_miles": 2018.658783,
+      "duration_hours": 29.665,
+      "total_gallons": 134.5772522,
+      "currency": "USD",
+      "range_miles": 600,
+      "mpg": 15.0,
+      "tank_capacity_gallons": 40.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 5.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 397.93,
+          "total_stops": 11
+        },
+        "balanced": {
+          "total_cost": 401.58,
+          "total_stops": 6
+        },
+        "stops_saved": 5,
+        "extra_cost": 3.65
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -88.99369,
+            40.4842
+          ],
+          [
+            -90.19789,
+            38.62727
+          ],
+          [
+            -93.29824,
+            37.21533
+          ],
+          [
+            -95.99277,
+            36.15398
+          ],
+          [
+            -97.51643,
+            35.46756
+          ],
+          [
+            -101.8313,
+            35.222
+          ],
+          [
+            -106.65114,
+            35.08449
+          ],
+          [
+            -111.65127,
+            35.19807
+          ],
+          [
+            -114.05301,
+            35.18944
+          ],
+          [
+            -117.02282,
+            34.89859
+          ],
+          [
+            -118.24368,
+            34.05223
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/1639b297eef521f5358d13b4c56566c443701770b1e80a9363451488167cf065/map/?optimization=balanced\",\"metadata\":{\"cache_hit\":false,\"external_calls\":0,\"time_ms\":29.48},\"optimization\":\"balanced\",\"total_cost\":401.58,\"total_stops\":6,\"stops\":[{\"stop_number\":1,\"station_id\":73127,\"name\":\"Gas N Wash\",\"address\":\"I-55, EXIT 285\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.399,\"gallons_bought\":1.0285497333333333,\"cost\":3.5,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":1.0285497333333333,\"miles_to_next_stop\":15.428246,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":70108,\"name\":\"RICKY ROCKETS FUEL CENTER\",\"address\":\"SR-50 & SR-83\",\"city\":\"Midlothian\",\"state\":\"IL\",\"latitude\":41.62531,\"longitude\":-87.71755,\"mile_marker\":15.428246,\"miles_off_route\":6.388,\"price_per_gallon\":3.099,\"gallons_bought\":31.0255844,\"cost\":96.15,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":31.0255844,\"miles_to_next_stop\":465.383766,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":3,\"station_id\":64112,\"name\":\"RAPID ROBERTS #123\",\"address\":\"I-44, EXIT 80\",\"city\":\"Springfield\",\"state\":\"MO\",\"latitude\":37.21533,\"longitude\":-93.29824,\"mile_marker\":480.812012,\"miles_off_route\":0.0,\"price_per_gallon\":2.899,\"gallons_bought\":35.69325466666667,\"cost\":103.47,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":35.69325466666667,\"miles_to_next_stop\":535.39882,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":4,\"station_id\":72816,\"name\":\"QUIKTRIP #7914\",\"address\":\"I-27 EXIT 117\",\"city\":\"Amarillo\",\"state\":\"TX\",\"latitude\":35.222,\"longitude\":-101.8313,\"mile_marker\":1016.210832,\"miles_off_route\":0.0,\"price_per_gallon\":2.84566666,\"gallons_bought\":40.0,\"cost\":113.83,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":40.0,\"miles_to_next_stop\":251.668931,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":5,\"station_id\":7080,\"name\":\"ONE9 #1422\",\"address\":\"I-40, EXIT 197\",\"city\":\"Moriarty\",\"state\":\"NM\",\"latitude\":34.99005,\"longitude\":-106.04919,\"mile_marker\":1267.879763,\"miles_off_route\":7.707,\"price_per_gallon\":3.11566666,\"gallons_bought\":16.777928733333333,\"cost\":52.27,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":23.222071266666667,\"departure_gallons\":40.0,\"miles_to_next_stop\":365.691175,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":6,\"station_id\":72044,\"name\":\"Maverik Country Store #709\",\"address\":\"I-40 Exit 163\",\"city\":\"Williams\",\"state\":\"AZ\",\"latitude\":35.24946,\"longitude\":-112.191,\"mile_marker\":1633.570938,\"miles_off_route\":3.685,\"price_per_gallon\":3.219,\"gallons_bought\":10.051934666666666,\"cost\":32.36,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":15.620588333333334,\"departure_gallons\":25.672523,\"miles_to_next_stop\":385.087845,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Los Angeles, CA\",\"distance_miles\":2018.658783,\"duration_hours\":29.665,\"total_gallons\":134.5772522,\"currency\":\"USD\",\"range_miles\":600,\"mpg\":15.0,\"tank_capacity_gallons\":40.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":5.0,\"comparison\":{\"cheapest\":{\"total_cost\":397.93,\"total_stops\":11},\"balanced\":{\"total_cost\":401.58,\"total_stops\":6},\"stops_saved\":5,\"extra_cost\":3.65},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-88.99369,40.4842],[-90.19789,38.62727],[-93.29824,37.21533],[-95.99277,36.15398],[-97.51643,35.46756],[-101.8313,35.222],[-106.65114,35.08449],[-111.65127,35.19807],[-114.05301,35.18944],[-117.02282,34.89859],[-118.24368,34.05223]]}}"
+  },
+  "cross_country_fractional": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "4945",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/06ad33aa5743b877f50092acfbe1f976023dd3615fb77bac3833d242dd2d2e9c/map/?optimization=balanced",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 0,
+        "time_ms": 65.79
+      },
+      "optimization": "balanced",
+      "total_cost": 612.26,
+      "total_stops": 7,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 73127,
+          "name": "Gas N Wash",
+          "address": "I-55, EXIT 285",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.399,
+          "gallons_bought": 1.5695062054933875,
+          "cost": 5.33,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 1.5695062054933875,
+          "miles_to_next_stop": 15.428246,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 70108,
+          "name": "RICKY ROCKETS FUEL CENTER",
+          "address": "SR-50 & SR-83",
+          "city": "Midlothian",
+          "state": "IL",
+          "latitude": 41.62531,
+          "longitude": -87.71755,
+          "mile_marker": 15.428246,
+          "miles_off_route": 6.388,
+          "price_per_gallon": 3.099,
+          "gallons_bought": 26.41406439471007,
+          "cost": 81.86,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 26.41406439471007,
+          "miles_to_next_stop": 259.650253,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 3,
+          "station_id": 2231,
+          "name": "QUIKTRIP #605",
+          "address": "I-270, EXIT 33",
+          "city": "Saint Louis",
+          "state": "MO",
+          "latitude": 38.62727,
+          "longitude": -90.19789,
+          "mile_marker": 275.078499,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.899,
+          "gallons_bought": 49.24745686673449,
+          "cost": 142.77,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 49.24745686673449,
+          "miles_to_next_stop": 484.102501,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 4,
+          "station_id": 3383,
+          "name": "E-Express at Central Truck Stop",
+          "address": "I-35, EXIT 137",
+          "city": "Oklahoma City",
+          "state": "OK",
+          "latitude": 35.46756,
+          "longitude": -97.51643,
+          "mile_marker": 759.181,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.879,
+          "gallons_bought": 26.14749053916582,
+          "cost": 75.28,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 26.14749053916582,
+          "miles_to_next_stop": 257.029832,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 5,
+          "station_id": 72816,
+          "name": "QUIKTRIP #7914",
+          "address": "I-27 EXIT 117",
+          "city": "Amarillo",
+          "state": "TX",
+          "latitude": 35.222,
+          "longitude": -101.8313,
+          "mile_marker": 1016.210832,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.84566666,
+          "gallons_bought": 49.84740590030519,
+          "cost": 141.85,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 49.84740590030519,
+          "miles_to_next_stop": 251.668931,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 6,
+          "station_id": 7080,
+          "name": "ONE9 #1422",
+          "address": "I-40, EXIT 197",
+          "city": "Moriarty",
+          "state": "NM",
+          "latitude": 34.99005,
+          "longitude": -106.04919,
+          "mile_marker": 1267.879763,
+          "miles_off_route": 7.707,
+          "price_per_gallon": 3.11566666,
+          "gallons_bought": 25.60212929806714,
+          "cost": 79.77,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 24.245276602238047,
+          "departure_gallons": 49.84740590030519,
+          "miles_to_next_stop": 365.691175,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 7,
+          "station_id": 72044,
+          "name": "Maverik Country Store #709",
+          "address": "I-40 Exit 163",
+          "city": "Williams",
+          "state": "AZ",
+          "latitude": 35.24946,
+          "longitude": -112.191,
+          "mile_marker": 1633.570938,
+          "miles_off_route": 3.685,
+          "price_per_gallon": 3.219,
+          "gallons_bought": 26.528893184130215,
+          "cost": 85.4,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 12.645862156663275,
+          "departure_gallons": 39.17475534079349,
+          "miles_to_next_stop": 385.087845,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Los Angeles, CA",
+      "distance_miles": 2018.658783,
+      "duration_hours": 29.665,
+      "total_gallons": 205.3569463886063,
+      "currency": "USD",
+      "range_miles": 490,
+      "mpg": 9.83,
+      "tank_capacity_gallons": 49.84740590030519,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 2.37,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 611.4,
+          "total_stops": 11
+        },
+        "balanced": {
+          "total_cost": 612.26,
+          "total_stops": 7
+        },
+        "stops_saved": 4,
+        "extra_cost": 0.86
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -88.99369,
+            40.4842
+          ],
+          [
+            -90.19789,
+            38.62727
+          ],
+          [
+            -93.29824,
+            37.21533
+          ],
+          [
+            -95.99277,
+            36.15398
+          ],
+          [
+            -97.51643,
+            35.46756
+          ],
+          [
+            -101.8313,
+            35.222
+          ],
+          [
+            -106.65114,
+            35.08449
+          ],
+          [
+            -111.65127,
+            35.19807
+          ],
+          [
+            -114.05301,
+            35.18944
+          ],
+          [
+            -117.02282,
+            34.89859
+          ],
+          [
+            -118.24368,
+            34.05223
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/06ad33aa5743b877f50092acfbe1f976023dd3615fb77bac3833d242dd2d2e9c/map/?optimization=balanced\",\"metadata\":{\"cache_hit\":false,\"external_calls\":0,\"time_ms\":65.79},\"optimization\":\"balanced\",\"total_cost\":612.26,\"total_stops\":7,\"stops\":[{\"stop_number\":1,\"station_id\":73127,\"name\":\"Gas N Wash\",\"address\":\"I-55, EXIT 285\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.399,\"gallons_bought\":1.5695062054933875,\"cost\":5.33,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":1.5695062054933875,\"miles_to_next_stop\":15.428246,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":70108,\"name\":\"RICKY ROCKETS FUEL CENTER\",\"address\":\"SR-50 & SR-83\",\"city\":\"Midlothian\",\"state\":\"IL\",\"latitude\":41.62531,\"longitude\":-87.71755,\"mile_marker\":15.428246,\"miles_off_route\":6.388,\"price_per_gallon\":3.099,\"gallons_bought\":26.41406439471007,\"cost\":81.86,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":26.41406439471007,\"miles_to_next_stop\":259.650253,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":3,\"station_id\":2231,\"name\":\"QUIKTRIP #605\",\"address\":\"I-270, EXIT 33\",\"city\":\"Saint Louis\",\"state\":\"MO\",\"latitude\":38.62727,\"longitude\":-90.19789,\"mile_marker\":275.078499,\"miles_off_route\":0.0,\"price_per_gallon\":2.899,\"gallons_bought\":49.24745686673449,\"cost\":142.77,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":49.24745686673449,\"miles_to_next_stop\":484.102501,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":4,\"station_id\":3383,\"name\":\"E-Express at Central Truck Stop\",\"address\":\"I-35, EXIT 137\",\"city\":\"Oklahoma City\",\"state\":\"OK\",\"latitude\":35.46756,\"longitude\":-97.51643,\"mile_marker\":759.181,\"miles_off_route\":0.0,\"price_per_gallon\":2.879,\"gallons_bought\":26.14749053916582,\"cost\":75.28,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":26.14749053916582,\"miles_to_next_stop\":257.029832,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":5,\"station_id\":72816,\"name\":\"QUIKTRIP #7914\",\"address\":\"I-27 EXIT 117\",\"city\":\"Amarillo\",\"state\":\"TX\",\"latitude\":35.222,\"longitude\":-101.8313,\"mile_marker\":1016.210832,\"miles_off_route\":0.0,\"price_per_gallon\":2.84566666,\"gallons_bought\":49.84740590030519,\"cost\":141.85,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":49.84740590030519,\"miles_to_next_stop\":251.668931,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":6,\"station_id\":7080,\"name\":\"ONE9 #1422\",\"address\":\"I-40, EXIT 197\",\"city\":\"Moriarty\",\"state\":\"NM\",\"latitude\":34.99005,\"longitude\":-106.04919,\"mile_marker\":1267.879763,\"miles_off_route\":7.707,\"price_per_gallon\":3.11566666,\"gallons_bought\":25.60212929806714,\"cost\":79.77,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":24.245276602238047,\"departure_gallons\":49.84740590030519,\"miles_to_next_stop\":365.691175,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":7,\"station_id\":72044,\"name\":\"Maverik Country Store #709\",\"address\":\"I-40 Exit 163\",\"city\":\"Williams\",\"state\":\"AZ\",\"latitude\":35.24946,\"longitude\":-112.191,\"mile_marker\":1633.570938,\"miles_off_route\":3.685,\"price_per_gallon\":3.219,\"gallons_bought\":26.528893184130215,\"cost\":85.4,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":12.645862156663275,\"departure_gallons\":39.17475534079349,\"miles_to_next_stop\":385.087845,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Los Angeles, CA\",\"distance_miles\":2018.658783,\"duration_hours\":29.665,\"total_gallons\":205.3569463886063,\"currency\":\"USD\",\"range_miles\":490,\"mpg\":9.83,\"tank_capacity_gallons\":49.84740590030519,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":2.37,\"comparison\":{\"cheapest\":{\"total_cost\":611.4,\"total_stops\":11},\"balanced\":{\"total_cost\":612.26,\"total_stops\":7},\"stops_saved\":4,\"extra_cost\":0.86},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-88.99369,40.4842],[-90.19789,38.62727],[-93.29824,37.21533],[-95.99277,36.15398],[-97.51643,35.46756],[-101.8313,35.222],[-106.65114,35.08449],[-111.65127,35.19807],[-114.05301,35.18944],[-117.02282,34.89859],[-118.24368,34.05223]]}}"
+  },
+  "cross_country_map": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "21684",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "html",
+    "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Chicago, IL to Los Angeles, CA · Fuel Route</title>\n  <link rel=\"stylesheet\" href=\"/leaflet/leaflet.css\"\n        integrity=\"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=\" crossorigin=\"\">\n  <style>* { box-sizing: border-box }\n:root { --ink:#102e29; --pine:#006552; --accent:#cdf476; --muted:#546961 }\nbody { margin:0; color:var(--ink); font:14px/1.4 system-ui,sans-serif; font-variant-numeric:tabular-nums }\nheader { display:flex; align-items:center; gap:12px; padding:0 26px; height:64px; background:var(--ink); color:white }\nheader svg { color:var(--accent) }\nheader strong { font-size:21px; letter-spacing:-.6px }\nheader span { margin-left:auto; font-size:13px; color:#d7e6dd }\nmain { height:calc(100dvh - 64px); display:grid; grid-template-columns:min(450px,46vw) 1fr }\naside { min-height:0; display:flex; flex-direction:column; z-index:2; box-shadow:2px 0 14px #112c2514 }\n.summary { padding:24px; border-bottom:1px solid #d9e2dc }\nh1,h2,dl,dd,ol,p { margin:0 }\nh1 { font-size:22px; letter-spacing:-.8px; line-height:1.35; text-wrap:balance }\nh1 span { color:var(--pine) }\ndl { display:flex; justify-content:space-between; margin-top:14px; gap:12px; flex-wrap:wrap }\ndt { font-size:12px; color:var(--muted); font-weight:500 }\ndd { font-size:clamp(16px,1.45vw,20px); font-weight:660; letter-spacing:-.5px }\ndl div:first-child dd { color:var(--pine) }\n.itinerary { padding:20px 0; overflow:auto; scrollbar-width:thin }\nh2 { padding:0 24px; font-size:17px; letter-spacing:-.3px }\nh2 span { background:#e0f0e8; color:var(--pine); padding:2px 8px; font-size:13px; border-radius:10px; margin-left:4px }\np { color:var(--muted); font-size:13px; margin:4px 24px 12px }\n.warning { color:#784600; background:#fff4d7; padding:10px }\nol { list-style:none; padding:0 }\nli { position:relative }\nli:not(:last-child)::before { content:\"\"; position:absolute; left:37px; top:38px; bottom:-24px; width:2px; background:#d4e2dc; pointer-events:none }\nbutton { color:inherit; background:white; cursor:pointer; font:inherit; border:0 }\nbutton:focus-visible { outline:3px solid var(--pine); outline-offset:-3px }\n.stop { width:100%; display:flex; gap:14px; align-items:flex-start; padding:16px 24px; text-align:left }\n.stop:hover,.stop[aria-pressed=true] { background:#f0f7f2 }\n.number,.pin { background:var(--pine); color:white; font-size:13px; font-weight:700; border-radius:50%; display:grid; place-items:center; width:28px; height:28px; flex:none; position:relative }\n.place,.amount { display:grid; gap:3px; min-width:0 }\n.place span { font-size:13px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; color:var(--muted) }\n.amount { margin-left:auto; text-align:right; white-space:nowrap; flex:none }\nsmall { font-size:12px; color:var(--muted) }\nfooter { font-size:12px; color:var(--muted); margin:16px 24px 0 }\na { color:var(--pine) }\n.canvas { position:relative; min-height:0 }\n#map { position:absolute; inset:0; background:#e4ece7; font-family:inherit }\n#fit,#offline { z-index:500; position:absolute; left:18px; top:18px; padding:10px 14px; border-radius:7px; box-shadow:0 1px 8px #122d2330; background:white }\n#fit { display:flex; align-items:center; gap:9px; font-weight:600 }\n#offline { top:auto; bottom:35px; font-size:12px }\n.pin { position:absolute; border:2px solid white; box-shadow:0 2px 6px #102e295e }\n.pin.selected,.pin.finish { background:var(--accent); color:var(--ink); border-color:var(--ink) }\n.leaflet-popup-content { line-height:1.6; font-size:14px }\n.leaflet-control-attribution { max-width:100%; text-align:right }\n@media (max-width:800px) {\n  header { height:52px; padding:0 16px; gap:8px }\n  header strong { font-size:18px }\n  header span { font-size:11px }\n  main { height:calc(100dvh - 52px); display:flex; flex-direction:column }\n  .canvas { order:-1; height:42%; flex-shrink:0 }\n  aside { flex:1; overflow:auto; display:block }\n  .summary { padding:16px 20px }\n  h1 { font-size:19px }\n  dl { margin-top:10px }\n  dd { font-size:16px }\n  .itinerary { overflow:visible; padding-top:16px }\n  .leaflet-control-attribution { font-size:10px }\n}\n.pin.group { border-radius:16px; font-size:12px; background:#103f35 }\nheader a { text-decoration:none; color:white; display:flex; align-items:center; gap:10px }\n.new { background:#cdf476; font-weight:650; color:var(--ink); border-radius:8px; padding:7px 13px; margin-left:12px }\nnav { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 10px }\nnav a { color:var(--muted); padding:11px 14px; border-radius:11px; border:1px solid #cddbd4; text-decoration:none; font-size:13px; font-weight:550 }\nnav a:hover { border-color:var(--pine) }\nnav a[aria-current] { color:var(--pine); background:#ebf8ec; border-color:currentColor; box-shadow:inset 0 0 0 1px currentColor }\nnav strong { display:block; font-size:23px; letter-spacing:-.5px }\n.delta { margin:0; line-height:1.5 }\n.tag,.low { background:#ffdf86; color:#563a00 }\n.tag { width:fit-content; border-radius:5px; padding:2px 6px; font-weight:600 }\n.estimate { background:#98451a }\n.leaflet-popup-content { font-size:13px; max-width:58vw; margin:12px 25px 12px 16px }\n.leaflet-popup-content div:last-child { color:var(--pine); margin-top:4px }\n@media (max-height:620px) {\n  aside { display:block; overflow:auto }\n  .itinerary { overflow:visible }\n}\n@media (max-width:800px) {\n  .canvas { height:38% }\n  nav { margin:10px 0 6px }\n  nav a { padding:8px 12px; font-size:12px }\n  nav strong { font-size:20px }\n  .new { margin-left:0; padding:5px 10px; font-size:12px }\n  .delta { font-size:12px }\n}\n@media (max-width:480px) {\n  .stop { padding:12px 16px; gap:10px }\n  li:not(:last-child)::before { left:29px }\n  header span { display:none }\n  .new { margin-left:auto }\n}\n@media (max-width:600px) {\n  .canvas:has(.leaflet-popup) #fit,.canvas:has(.leaflet-popup) #offline { visibility:hidden }\n  .leaflet-popup-content { max-width:56vw; font-size:12px; line-height:1.4 }\n}\n</style>\n</head>\n<body>\n  <header>\n    <a class=\"brand\" href=\"/\" aria-label=\"Fuel Route home\">\n  <svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\">\n    <circle cx=\"6\" cy=\"24\" r=\"3.5\"/><circle cx=\"26\" cy=\"8\" r=\"3.5\"/>\n    <path d=\"M10 24h11a4 4 0 0 0 0-8H11a4 4 0 0 1 0-8h11\"/>\n  </svg>\n  <strong>Fuel Route</strong>\n</a>\n\n    <span>500 mi range &nbsp; / &nbsp; 10 mpg</span>\n    <a class=\"new\" href=\"/\">New trip</a>\n  </header>\n  <main>\n    <aside>\n      <section class=\"summary\">\n        <h1>Chicago, IL <span>→</span> Los Angeles, CA</h1>\n        <dl>\n          <div><dt>Distance</dt><dd>2,018.7 mi</dd></div>\n          <div><dt>Driving time</dt><dd>29.7 hr</dd></div>\n          <div><dt>Fuel</dt><dd>201.87 gal</dd></div>\n        </dl>\n        \n        <nav aria-label=\"Compare fuel plans\">\n          <a href=\"?optimization=cheapest\" >\n            Cheapest <strong>$600.63</strong>11 stops\n          </a>\n          <a href=\"?optimization=balanced\" aria-current=\"page\">\n            Balanced <strong>$601.47</strong>7 stops\n          </a>\n        </nav>\n        \n        <p class=\"delta\">Balanced saves 4 stops for $0.84 more. Extra limit $3.00.</p>\n        \n        \n      </section>\n      <section class=\"itinerary\">\n        <h2>Fuel stops <span>7</span></h2>\n        <p>City centers only. Detours and stop time excluded.</p>\n        \n        <ol>\n          \n          <li><button class=\"stop\" type=\"button\" aria-pressed=\"false\">\n            <span class=\"number\">1</span>\n            <span class=\"place\">\n              <strong>Chicago, IL</strong>\n              <span>Gas N Wash</span>\n              <small>Mile 0.0 · $3.399/gal</small>\n              <small>Tank 0.00 → 1.54 gal</small>\n              \n            </span>\n            <span class=\"amount\"><strong>$5.24</strong>\n              <small>1.543 gal</small>\n            </span>\n          </button></li>\n          \n          <li><button class=\"stop\" type=\"button\" aria-pressed=\"false\">\n            <span class=\"number\">2</span>\n            <span class=\"place\">\n              <strong>Midlothian, IL</strong>\n              <span>RICKY ROCKETS FUEL CENTER</span>\n              <small>Mile 15.4 · $3.099/gal</small>\n              <small>Tank 0.00 → 25.97 gal</small>\n              \n            </span>\n            <span class=\"amount\"><strong>$80.47</strong>\n              <small>25.965 gal</small>\n            </span>\n          </button></li>\n          \n          <li><button class=\"stop\" type=\"button\" aria-pressed=\"false\">\n            <span class=\"number\">3</span>\n            <span class=\"place\">\n              <strong>Saint Louis, MO</strong>\n              <span>QUIKTRIP #605</span>\n              <small>Mile 275.1 · $2.899/gal</small>\n              <small>Tank 0.00 → 48.41 gal</small>\n              \n            </span>\n            <span class=\"amount\"><strong>$140.34</strong>\n              <small>48.410 gal</small>\n            </span>\n          </button></li>\n          \n          <li><button class=\"stop\" type=\"button\" aria-pressed=\"false\">\n            <span class=\"number\">4</span>\n            <span class=\"place\">\n              <strong>Oklahoma City, OK</strong>\n              <span>E-Express at Central Truck Stop</span>\n              <small>Mile 759.2 · $2.879/gal</small>\n              <small>Tank 0.00 → 25.70 gal</small>\n              \n            </span>\n            <span class=\"amount\"><strong>$74.00</strong>\n              <small>25.703 gal</small>\n            </span>\n          </button></li>\n          \n          <li><button class=\"stop\" type=\"button\" aria-pressed=\"false\">\n            <span class=\"number low\">5</span>\n            <span class=\"place\">\n              <strong>Amarillo, TX</strong>\n              <span>QUIKTRIP #7914</span>\n              <small>Mile 1016.2 · $2.846/gal</small>\n              <small>Tank 0.00 → 50.00 gal</small>\n              <small class=\"tag\">Lowest price in this plan</small>\n            </span>\n            <span class=\"amount\"><strong>$142.28</strong>\n              <small>50.000 gal</small>\n            </span>\n          </button></li>\n          \n          <li><button class=\"stop\" type=\"button\" aria-pressed=\"false\">\n            <span class=\"number\">6</span>\n            <span class=\"place\">\n              <strong>Moriarty, NM</strong>\n              <span>ONE9 #1422</span>\n              <small>Mile 1267.9 · $3.116/gal</small>\n              <small>Tank 24.83 → 50.00 gal</small>\n              \n            </span>\n            <span class=\"amount\"><strong>$78.41</strong>\n              <small>25.167 gal</small>\n            </span>\n          </button></li>\n          \n          <li><button class=\"stop\" type=\"button\" aria-pressed=\"false\">\n            <span class=\"number\">7</span>\n            <span class=\"place\">\n              <strong>Williams, AZ</strong>\n              <span>Maverik Country Store #709</span>\n              <small>Mile 1633.6 · $3.219/gal</small>\n              <small>Tank 13.43 → 38.51 gal</small>\n              \n            </span>\n            <span class=\"amount\"><strong>$80.73</strong>\n              <small>25.078 gal</small>\n            </span>\n          </button></li>\n          \n        </ol>\n        <footer>City locations by US Census Bureau and <a href=\"https://www.geonames.org/\">GeoNames</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></footer>\n      </section>\n    </aside>\n    <section class=\"canvas\" aria-label=\"Route map\">\n      <div id=\"map\"></div>\n      <button id=\"fit\" type=\"button\">\n        <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\">\n          <path d=\"M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4\"/>\n        </svg>Fit route\n      </button>\n      <span id=\"offline\" hidden>Map tiles unavailable</span>\n    </section>\n  </main>\n  <script id=\"plan\" type=\"application/json\">{\"optimization\": \"balanced\", \"total_cost\": 601.47, \"total_stops\": 7, \"stops\": [{\"stop_number\": 1, \"station_id\": 73127, \"name\": \"Gas N Wash\", \"address\": \"I-55, EXIT 285\", \"city\": \"Chicago\", \"state\": \"IL\", \"latitude\": 41.85003, \"longitude\": -87.65005, \"mile_marker\": 0.0, \"miles_off_route\": 0.0, \"price_per_gallon\": 3.399, \"gallons_bought\": 1.5428246, \"cost\": 5.24, \"estimated_price\": false, \"price_source\": \"station\", \"lowest_price\": false, \"arrival_gallons\": 0.0, \"departure_gallons\": 1.5428246, \"miles_to_next_stop\": 15.428246, \"reason\": \"Buy enough to reach a lower-priced stop.\"}, {\"stop_number\": 2, \"station_id\": 70108, \"name\": \"RICKY ROCKETS FUEL CENTER\", \"address\": \"SR-50 \\u0026 SR-83\", \"city\": \"Midlothian\", \"state\": \"IL\", \"latitude\": 41.62531, \"longitude\": -87.71755, \"mile_marker\": 15.428246, \"miles_off_route\": 6.388, \"price_per_gallon\": 3.099, \"gallons_bought\": 25.9650253, \"cost\": 80.47, \"estimated_price\": false, \"price_source\": \"station\", \"lowest_price\": false, \"arrival_gallons\": 0.0, \"departure_gallons\": 25.9650253, \"miles_to_next_stop\": 259.650253, \"reason\": \"Buy enough to reach a lower-priced stop.\"}, {\"stop_number\": 3, \"station_id\": 2231, \"name\": \"QUIKTRIP #605\", \"address\": \"I-270, EXIT 33\", \"city\": \"Saint Louis\", \"state\": \"MO\", \"latitude\": 38.62727, \"longitude\": -90.19789, \"mile_marker\": 275.078499, \"miles_off_route\": 0.0, \"price_per_gallon\": 2.899, \"gallons_bought\": 48.4102501, \"cost\": 140.34, \"estimated_price\": false, \"price_source\": \"station\", \"lowest_price\": false, \"arrival_gallons\": 0.0, \"departure_gallons\": 48.4102501, \"miles_to_next_stop\": 484.102501, \"reason\": \"Buy enough to reach a lower-priced stop.\"}, {\"stop_number\": 4, \"station_id\": 3383, \"name\": \"E-Express at Central Truck Stop\", \"address\": \"I-35, EXIT 137\", \"city\": \"Oklahoma City\", \"state\": \"OK\", \"latitude\": 35.46756, \"longitude\": -97.51643, \"mile_marker\": 759.181, \"miles_off_route\": 0.0, \"price_per_gallon\": 2.879, \"gallons_bought\": 25.7029832, \"cost\": 74.0, \"estimated_price\": false, \"price_source\": \"station\", \"lowest_price\": false, \"arrival_gallons\": 0.0, \"departure_gallons\": 25.7029832, \"miles_to_next_stop\": 257.029832, \"reason\": \"Buy enough to reach a lower-priced stop.\"}, {\"stop_number\": 5, \"station_id\": 72816, \"name\": \"QUIKTRIP #7914\", \"address\": \"I-27 EXIT 117\", \"city\": \"Amarillo\", \"state\": \"TX\", \"latitude\": 35.222, \"longitude\": -101.8313, \"mile_marker\": 1016.210832, \"miles_off_route\": 0.0, \"price_per_gallon\": 2.84566666, \"gallons_bought\": 50.0, \"cost\": 142.28, \"estimated_price\": false, \"price_source\": \"station\", \"lowest_price\": true, \"arrival_gallons\": 0.0, \"departure_gallons\": 50.0, \"miles_to_next_stop\": 251.668931, \"reason\": \"Fill the tank before the next planned purchase.\"}, {\"stop_number\": 6, \"station_id\": 7080, \"name\": \"ONE9 #1422\", \"address\": \"I-40, EXIT 197\", \"city\": \"Moriarty\", \"state\": \"NM\", \"latitude\": 34.99005, \"longitude\": -106.04919, \"mile_marker\": 1267.879763, \"miles_off_route\": 7.707, \"price_per_gallon\": 3.11566666, \"gallons_bought\": 25.1668931, \"cost\": 78.41, \"estimated_price\": false, \"price_source\": \"station\", \"lowest_price\": false, \"arrival_gallons\": 24.8331069, \"departure_gallons\": 50.0, \"miles_to_next_stop\": 365.691175, \"reason\": \"Fill the tank before the next planned purchase.\"}, {\"stop_number\": 7, \"station_id\": 72044, \"name\": \"Maverik Country Store #709\", \"address\": \"I-40 Exit 163\", \"city\": \"Williams\", \"state\": \"AZ\", \"latitude\": 35.24946, \"longitude\": -112.191, \"mile_marker\": 1633.570938, \"miles_off_route\": 3.685, \"price_per_gallon\": 3.219, \"gallons_bought\": 25.077902, \"cost\": 80.73, \"estimated_price\": false, \"price_source\": \"station\", \"lowest_price\": false, \"arrival_gallons\": 13.4308825, \"departure_gallons\": 38.5087845, \"miles_to_next_stop\": 385.087845, \"reason\": \"Buy enough to finish with an empty tank.\"}], \"start\": \"Chicago, IL\", \"finish\": \"Los Angeles, CA\", \"distance_miles\": 2018.658783, \"duration_hours\": 29.665, \"total_gallons\": 201.8658783, \"currency\": \"USD\", \"range_miles\": 500, \"mpg\": 10.0, \"tank_capacity_gallons\": 50.0, \"coordinate_accuracy\": \"city_level\", \"max_extra_cost\": 3.0, \"comparison\": {\"cheapest\": {\"total_cost\": 600.63, \"total_stops\": 11}, \"balanced\": {\"total_cost\": 601.47, \"total_stops\": 7}, \"stops_saved\": 4, \"extra_cost\": 0.84}, \"assumptions\": [\"Start empty. Stations within 10 miles of the route origin count as mile zero.\", \"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\", \"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"], \"attribution\": \"Routing by OSRM / FOSSGIS, \\u00a9 OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\", \"route_geojson\": {\"type\": \"LineString\", \"coordinates\": [[-87.65005, 41.85003], [-88.99369, 40.4842], [-90.19789, 38.62727], [-93.29824, 37.21533], [-95.99277, 36.15398], [-97.51643, 35.46756], [-101.8313, 35.222], [-106.65114, 35.08449], [-111.65127, 35.19807], [-114.05301, 35.18944], [-117.02282, 34.89859], [-118.24368, 34.05223]]}}</script>\n  <script src=\"/leaflet/leaflet.js\"\n          integrity=\"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=\" crossorigin=\"\"></script>\n  <script>const plan = JSON.parse(document.getElementById(\"plan\").textContent);\nconst map = L.map(\"map\", {zoomControl:false});\nconst pointTrip = plan.route_geojson.type === \"Point\";\nconst coords = pointTrip ? [plan.route_geojson.coordinates] : plan.route_geojson.coordinates;\nconst bounds = L.latLngBounds(coords.map(([lng,lat]) => [lat,lng]));\nplan.stops.forEach(stop => bounds.extend([stop.latitude,stop.longitude]));\nconst overview = {padding:[36,48], maxZoom:12, animate:false};\nmap.fitBounds(bounds, overview);\nL.control.zoom({position:\"topright\"}).addTo(map);\nconst tiles = L.tileLayer(\"https://tile.openstreetmap.org/{z}/{x}/{y}.png\", {\n  maxZoom:19,\n  attribution:'© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a> · <a href=\"https://www.openstreetmap.org/fixthemap\">Fix the map</a> · OSRM / FOSSGIS'\n}).addTo(map);\nlet loaded = 0;\ntiles.on(\"tileload\", () => { loaded++; document.querySelector(\"#offline\").hidden = true; });\ntiles.on(\"load\", () => { document.querySelector(\"#offline\").hidden = loaded > 0; });\n\nif (!pointTrip) {\n  L.geoJSON(plan.route_geojson, {color:\"white\", weight:8}).addTo(map);\n  L.geoJSON(plan.route_geojson, {color:\"#006552\", weight:5}).addTo(map);\n}\nconst buttons = [...document.querySelectorAll(\".stop\")];\n\nfunction icon(text, style=\"\") {\n  return L.divIcon({className:\"pin \" + style, html:text, iconSize:[29,29]});\n}\nfunction pinStyle(stop) {\n  return stop.lowest_price ? \"low\" : stop.estimated_price ? \"estimate\" : \"\";\n}\nfunction select(index) {\n  buttons.forEach((button,i) => button.setAttribute(\"aria-pressed\", i === index));\n  markers.forEach((marker,i) => {\n    marker.setIcon(icon(String(i+1), i === index ? \"selected\" : pinStyle(plan.stops[i])));\n    marker.setZIndexOffset(i === index ? 2000 : 0);\n  });\n}\nconst markers = plan.stops.map((stop,i) => {\n  const location = [stop.latitude, stop.longitude];\n  const marker = L.marker(location, {icon:icon(String(i+1),pinStyle(stop)), title:stop.name});\n  const content = document.createElement(\"div\");\n  const title = document.createElement(\"strong\");\n  title.textContent = stop.name;\n  const detail = document.createElement(\"div\");\n  detail.textContent = stop.estimated_price ? \"Estimated from the \" + stop.price_source + \" average\" :\n    stop.address + \" · \" + stop.miles_off_route.toFixed(1) + \" mi off route\";\n  const reason = document.createElement(\"div\");\n  reason.textContent = stop.reason + \" Next leg \" + stop.miles_to_next_stop.toFixed(1) + \" mi.\";\n  content.append(title, detail, \"Mile \" + stop.mile_marker.toFixed(1) + \" · $\" + stop.cost.toFixed(2), reason);\n  marker.bindPopup(content, {autoPanPaddingTopLeft:[6,12],autoPanPaddingBottomRight:[48,10]});\n  marker.on(\"click\", () => {\n    select(i);\n    buttons[i].scrollIntoView({block:\"nearest\"});\n  });\n  buttons[i].addEventListener(\"click\", () => {\n    select(i);\n    map.setView(location, 11, {animate:false});\n    marker.openPopup();\n  });\n  return marker;\n});\n// At overview zoom, replace overlapping consecutive markers with a range.\nconst visible = L.layerGroup().addTo(map);\nfunction drawStops() {\n  visible.clearLayers();\n  for (let first = 0; first < markers.length;) {\n    const point = markers[first].getLatLng();\n    const anchor = map.latLngToLayerPoint(point);\n    let next = first + 1;\n    while (next < markers.length && map.getZoom() < 11) {\n      const pixel = map.latLngToLayerPoint(markers[next].getLatLng());\n      if (anchor.distanceTo(pixel) >= 51) break;\n      next++;\n    }\n    if (next === first + 1) {\n      visible.addLayer(markers[first]);\n    } else {\n      const range = (first + 1) + \"–\" + next;\n      const group = L.latLngBounds(markers.slice(first,next).map(m => m.getLatLng()));\n      const badge = L.divIcon({className:\"pin group\",html:range,iconSize:[47,28]});\n      L.marker(point,{icon:badge,title:\"Zoom to stops \" + range})\n        .on(\"click\", () => map.fitBounds(group,{padding:[55,55],maxZoom:11}))\n        .addTo(visible);\n    }\n    first = next;\n  }\n}\nmap.on(\"zoomend\",drawStops);\nconst origin = coords[0];\nif (!pointTrip) L.circleMarker([origin[1],origin[0]], {radius:6,weight:2,color:\"#102e29\",fillColor:\"#cdf476\",fillOpacity:1})\n  .addTo(map).bindTooltip(document.createTextNode(plan.start));\nconst end = coords.at(-1);\nL.marker([end[1],end[0]], {icon:icon(\"⚑\",\"finish\"), title:pointTrip ? \"Start and finish\" : \"Finish\"}).addTo(map)\n  .bindTooltip(document.createTextNode(plan.finish));\nfunction fit() {\n  map.closePopup();\n  select(-1);\n  map.fitBounds(bounds, overview);\n}\ndocument.getElementById(\"fit\").addEventListener(\"click\", fit);\ndrawStops();\n</script>\n</body>\n</html>\n"
+  },
+  "cross_country_reversed": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "6782",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 2,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-118.24368,34.05223;-87.65005,41.85003",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/b4db97586862ae623435f22088d257574ec90308c641ed4f8caedd90a9959b92/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 1,
+        "time_ms": 26.81
+      },
+      "optimization": "cheapest",
+      "total_cost": 655.52,
+      "total_stops": 11,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": null,
+          "name": "Estimated origin fuel",
+          "address": null,
+          "city": null,
+          "state": "CA",
+          "latitude": 34.05223,
+          "longitude": -118.24368,
+          "mile_marker": 0.0,
+          "miles_off_route": null,
+          "price_per_gallon": 4.78525,
+          "gallons_bought": 27.4209038,
+          "cost": 131.22,
+          "estimated_price": true,
+          "price_source": "state",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 27.4209038,
+          "miles_to_next_stop": 274.209038,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 5419,
+          "name": "USA TRAVEL CENTER",
+          "address": "I-40, EXIT 48 & US-93",
+          "city": "Kingman",
+          "state": "AZ",
+          "latitude": 35.18944,
+          "longitude": -114.05301,
+          "mile_marker": 274.209038,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.399,
+          "gallons_bought": 9.3422292,
+          "cost": 31.75,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 9.3422292,
+          "miles_to_next_stop": 93.422292,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 3,
+          "station_id": 72724,
+          "name": "ONE9 #484",
+          "address": "I-40 EXIT 146",
+          "city": "Ash Fork",
+          "state": "AZ",
+          "latitude": 35.22501,
+          "longitude": -112.48407,
+          "mile_marker": 367.63133,
+          "miles_off_route": 2.068,
+          "price_per_gallon": 3.329,
+          "gallons_bought": 1.7456512,
+          "cost": 5.81,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 1.7456512,
+          "miles_to_next_stop": 17.456512,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 4,
+          "station_id": 72044,
+          "name": "Maverik Country Store #709",
+          "address": "I-40 Exit 163",
+          "city": "Williams",
+          "state": "AZ",
+          "latitude": 35.24946,
+          "longitude": -112.191,
+          "mile_marker": 385.087842,
+          "miles_off_route": 3.685,
+          "price_per_gallon": 3.219,
+          "gallons_bought": 33.0099184,
+          "cost": 106.26,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 33.0099184,
+          "miles_to_next_stop": 330.099184,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 5,
+          "station_id": 70879,
+          "name": "MAVERIK COUNTRY STORE #611",
+          "address": "I-40 EXIT 154",
+          "city": "Albuquerque",
+          "state": "NM",
+          "latitude": 35.08449,
+          "longitude": -106.65114,
+          "mile_marker": 715.187026,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.194,
+          "gallons_bought": 3.5592951,
+          "cost": 11.37,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 3.5592951,
+          "miles_to_next_stop": 35.592951,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 6,
+          "station_id": 7080,
+          "name": "ONE9 #1422",
+          "address": "I-40, EXIT 197",
+          "city": "Moriarty",
+          "state": "NM",
+          "latitude": 34.99005,
+          "longitude": -106.04919,
+          "mile_marker": 750.779977,
+          "miles_off_route": 7.707,
+          "price_per_gallon": 3.11566666,
+          "gallons_bought": 16.224985,
+          "cost": 50.55,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 16.224985,
+          "miles_to_next_stop": 162.24985,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 7,
+          "station_id": 66693,
+          "name": "Allsup Marketplace #2400",
+          "address": "I-40, EXIT 356",
+          "city": "San Jon",
+          "state": "NM",
+          "latitude": 35.10756,
+          "longitude": -103.32856,
+          "mile_marker": 913.029827,
+          "miles_off_route": 4.953,
+          "price_per_gallon": 3.059,
+          "gallons_bought": 5.3935523,
+          "cost": 16.5,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 5.3935523,
+          "miles_to_next_stop": 53.935523,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 8,
+          "station_id": 61761,
+          "name": "ALLSUPS CONVENIENCE STORE #2304",
+          "address": "I-40, EXIT 36 & US-385",
+          "city": "Vega",
+          "state": "TX",
+          "latitude": 35.24283,
+          "longitude": -102.42826,
+          "mile_marker": 966.96535,
+          "miles_off_route": 2.614,
+          "price_per_gallon": 2.999,
+          "gallons_bought": 3.5482601,
+          "cost": 10.64,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 3.5482601,
+          "miles_to_next_stop": 35.482601,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 9,
+          "station_id": 72816,
+          "name": "QUIKTRIP #7914",
+          "address": "I-27 EXIT 117",
+          "city": "Amarillo",
+          "state": "TX",
+          "latitude": 35.222,
+          "longitude": -101.8313,
+          "mile_marker": 1002.447951,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.84566666,
+          "gallons_bought": 50.0,
+          "cost": 142.28,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 257.029832,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 10,
+          "station_id": 3383,
+          "name": "E-Express at Central Truck Stop",
+          "address": "I-35, EXIT 137",
+          "city": "Oklahoma City",
+          "state": "OK",
+          "latitude": 35.46756,
+          "longitude": -97.51643,
+          "mile_marker": 1259.477783,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.879,
+          "gallons_bought": 25.7029832,
+          "cost": 74.0,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 24.2970168,
+          "departure_gallons": 50.0,
+          "miles_to_next_stop": 484.102501,
+          "reason": "Fill the tank before the next planned purchase."
+        },
+        {
+          "stop_number": 11,
+          "station_id": 2231,
+          "name": "QUIKTRIP #605",
+          "address": "I-270, EXIT 33",
+          "city": "Saint Louis",
+          "state": "MO",
+          "latitude": 38.62727,
+          "longitude": -90.19789,
+          "mile_marker": 1743.580284,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 2.899,
+          "gallons_bought": 25.9181,
+          "cost": 75.14,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 1.5897499,
+          "departure_gallons": 27.5078499,
+          "miles_to_next_stop": 275.078499,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Los Angeles, CA",
+      "finish": "Chicago, IL",
+      "distance_miles": 2018.658783,
+      "duration_hours": 29.665,
+      "total_gallons": 201.8658783,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 655.52,
+          "total_stops": 11
+        },
+        "balanced": {
+          "total_cost": 656.46,
+          "total_stops": 7
+        },
+        "stops_saved": 4,
+        "extra_cost": 0.94
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only.",
+        "No starting station found. Origin fuel uses the mean price in CA."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.24368,
+            34.05223
+          ],
+          [
+            -117.02282,
+            34.89859
+          ],
+          [
+            -114.05301,
+            35.18944
+          ],
+          [
+            -111.65127,
+            35.19807
+          ],
+          [
+            -106.65114,
+            35.08449
+          ],
+          [
+            -101.8313,
+            35.222
+          ],
+          [
+            -97.51643,
+            35.46756
+          ],
+          [
+            -95.99277,
+            36.15398
+          ],
+          [
+            -93.29824,
+            37.21533
+          ],
+          [
+            -90.19789,
+            38.62727
+          ],
+          [
+            -88.99369,
+            40.4842
+          ],
+          [
+            -87.65005,
+            41.85003
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/b4db97586862ae623435f22088d257574ec90308c641ed4f8caedd90a9959b92/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":1,\"time_ms\":26.81},\"optimization\":\"cheapest\",\"total_cost\":655.52,\"total_stops\":11,\"stops\":[{\"stop_number\":1,\"station_id\":null,\"name\":\"Estimated origin fuel\",\"address\":null,\"city\":null,\"state\":\"CA\",\"latitude\":34.05223,\"longitude\":-118.24368,\"mile_marker\":0.0,\"miles_off_route\":null,\"price_per_gallon\":4.78525,\"gallons_bought\":27.4209038,\"cost\":131.22,\"estimated_price\":true,\"price_source\":\"state\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":27.4209038,\"miles_to_next_stop\":274.209038,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":5419,\"name\":\"USA TRAVEL CENTER\",\"address\":\"I-40, EXIT 48 & US-93\",\"city\":\"Kingman\",\"state\":\"AZ\",\"latitude\":35.18944,\"longitude\":-114.05301,\"mile_marker\":274.209038,\"miles_off_route\":0.0,\"price_per_gallon\":3.399,\"gallons_bought\":9.3422292,\"cost\":31.75,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":9.3422292,\"miles_to_next_stop\":93.422292,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":3,\"station_id\":72724,\"name\":\"ONE9 #484\",\"address\":\"I-40 EXIT 146\",\"city\":\"Ash Fork\",\"state\":\"AZ\",\"latitude\":35.22501,\"longitude\":-112.48407,\"mile_marker\":367.63133,\"miles_off_route\":2.068,\"price_per_gallon\":3.329,\"gallons_bought\":1.7456512,\"cost\":5.81,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":1.7456512,\"miles_to_next_stop\":17.456512,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":4,\"station_id\":72044,\"name\":\"Maverik Country Store #709\",\"address\":\"I-40 Exit 163\",\"city\":\"Williams\",\"state\":\"AZ\",\"latitude\":35.24946,\"longitude\":-112.191,\"mile_marker\":385.087842,\"miles_off_route\":3.685,\"price_per_gallon\":3.219,\"gallons_bought\":33.0099184,\"cost\":106.26,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":33.0099184,\"miles_to_next_stop\":330.099184,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":5,\"station_id\":70879,\"name\":\"MAVERIK COUNTRY STORE #611\",\"address\":\"I-40 EXIT 154\",\"city\":\"Albuquerque\",\"state\":\"NM\",\"latitude\":35.08449,\"longitude\":-106.65114,\"mile_marker\":715.187026,\"miles_off_route\":0.0,\"price_per_gallon\":3.194,\"gallons_bought\":3.5592951,\"cost\":11.37,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":3.5592951,\"miles_to_next_stop\":35.592951,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":6,\"station_id\":7080,\"name\":\"ONE9 #1422\",\"address\":\"I-40, EXIT 197\",\"city\":\"Moriarty\",\"state\":\"NM\",\"latitude\":34.99005,\"longitude\":-106.04919,\"mile_marker\":750.779977,\"miles_off_route\":7.707,\"price_per_gallon\":3.11566666,\"gallons_bought\":16.224985,\"cost\":50.55,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":16.224985,\"miles_to_next_stop\":162.24985,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":7,\"station_id\":66693,\"name\":\"Allsup Marketplace #2400\",\"address\":\"I-40, EXIT 356\",\"city\":\"San Jon\",\"state\":\"NM\",\"latitude\":35.10756,\"longitude\":-103.32856,\"mile_marker\":913.029827,\"miles_off_route\":4.953,\"price_per_gallon\":3.059,\"gallons_bought\":5.3935523,\"cost\":16.5,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":5.3935523,\"miles_to_next_stop\":53.935523,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":8,\"station_id\":61761,\"name\":\"ALLSUPS CONVENIENCE STORE #2304\",\"address\":\"I-40, EXIT 36 & US-385\",\"city\":\"Vega\",\"state\":\"TX\",\"latitude\":35.24283,\"longitude\":-102.42826,\"mile_marker\":966.96535,\"miles_off_route\":2.614,\"price_per_gallon\":2.999,\"gallons_bought\":3.5482601,\"cost\":10.64,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":3.5482601,\"miles_to_next_stop\":35.482601,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":9,\"station_id\":72816,\"name\":\"QUIKTRIP #7914\",\"address\":\"I-27 EXIT 117\",\"city\":\"Amarillo\",\"state\":\"TX\",\"latitude\":35.222,\"longitude\":-101.8313,\"mile_marker\":1002.447951,\"miles_off_route\":0.0,\"price_per_gallon\":2.84566666,\"gallons_bought\":50.0,\"cost\":142.28,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":50.0,\"miles_to_next_stop\":257.029832,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":10,\"station_id\":3383,\"name\":\"E-Express at Central Truck Stop\",\"address\":\"I-35, EXIT 137\",\"city\":\"Oklahoma City\",\"state\":\"OK\",\"latitude\":35.46756,\"longitude\":-97.51643,\"mile_marker\":1259.477783,\"miles_off_route\":0.0,\"price_per_gallon\":2.879,\"gallons_bought\":25.7029832,\"cost\":74.0,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":24.2970168,\"departure_gallons\":50.0,\"miles_to_next_stop\":484.102501,\"reason\":\"Fill the tank before the next planned purchase.\"},{\"stop_number\":11,\"station_id\":2231,\"name\":\"QUIKTRIP #605\",\"address\":\"I-270, EXIT 33\",\"city\":\"Saint Louis\",\"state\":\"MO\",\"latitude\":38.62727,\"longitude\":-90.19789,\"mile_marker\":1743.580284,\"miles_off_route\":0.0,\"price_per_gallon\":2.899,\"gallons_bought\":25.9181,\"cost\":75.14,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":1.5897499,\"departure_gallons\":27.5078499,\"miles_to_next_stop\":275.078499,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Los Angeles, CA\",\"finish\":\"Chicago, IL\",\"distance_miles\":2018.658783,\"duration_hours\":29.665,\"total_gallons\":201.8658783,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":655.52,\"total_stops\":11},\"balanced\":{\"total_cost\":656.46,\"total_stops\":7},\"stops_saved\":4,\"extra_cost\":0.94},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\",\"No starting station found. Origin fuel uses the mean price in CA.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-118.24368,34.05223],[-117.02282,34.89859],[-114.05301,35.18944],[-111.65127,35.19807],[-106.65114,35.08449],[-101.8313,35.222],[-97.51643,35.46756],[-95.99277,36.15398],[-93.29824,37.21533],[-90.19789,38.62727],[-88.99369,40.4842],[-87.65005,41.85003]]}}"
+  },
+  "snapshot_short": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "2079",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/1fe64abee9cd0eca8ac3c26ee526eb9a0f284dcc01cdd5ab899cb3df5c7c64d4/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 1,
+        "time_ms": 3.23
+      },
+      "optimization": "cheapest",
+      "total_cost": 33.34,
+      "total_stops": 2,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 73127,
+          "name": "Gas N Wash",
+          "address": "I-55, EXIT 285",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.399,
+          "gallons_bought": 4.0544128,
+          "cost": 13.78,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 4.0544128,
+          "miles_to_next_stop": 40.544128,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 855,
+          "name": "SPEEDWAY #7459",
+          "address": "US-41 & SR-137",
+          "city": "North Chicago",
+          "state": "IL",
+          "latitude": 42.32558,
+          "longitude": -87.84118,
+          "mile_marker": 40.544128,
+          "miles_off_route": 5.989,
+          "price_per_gallon": 3.289,
+          "gallons_bought": 5.9455872,
+          "cost": 19.56,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 5.9455872,
+          "miles_to_next_stop": 59.455872,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Milwaukee, WI",
+      "distance_miles": 100.0,
+      "duration_hours": 2.0,
+      "total_gallons": 10.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 33.34,
+          "total_stops": 2
+        },
+        "balanced": {
+          "total_cost": 33.99,
+          "total_stops": 1
+        },
+        "stops_saved": 1,
+        "extra_cost": 0.65
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -87.75,
+            42.5
+          ],
+          [
+            -87.90647,
+            43.0389
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/1fe64abee9cd0eca8ac3c26ee526eb9a0f284dcc01cdd5ab899cb3df5c7c64d4/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":1,\"time_ms\":3.23},\"optimization\":\"cheapest\",\"total_cost\":33.34,\"total_stops\":2,\"stops\":[{\"stop_number\":1,\"station_id\":73127,\"name\":\"Gas N Wash\",\"address\":\"I-55, EXIT 285\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.399,\"gallons_bought\":4.0544128,\"cost\":13.78,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":4.0544128,\"miles_to_next_stop\":40.544128,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":855,\"name\":\"SPEEDWAY #7459\",\"address\":\"US-41 & SR-137\",\"city\":\"North Chicago\",\"state\":\"IL\",\"latitude\":42.32558,\"longitude\":-87.84118,\"mile_marker\":40.544128,\"miles_off_route\":5.989,\"price_per_gallon\":3.289,\"gallons_bought\":5.9455872,\"cost\":19.56,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":5.9455872,\"miles_to_next_stop\":59.455872,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Milwaukee, WI\",\"distance_miles\":100.0,\"duration_hours\":2.0,\"total_gallons\":10.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":33.34,\"total_stops\":2},\"balanced\":{\"total_cost\":33.99,\"total_stops\":1},\"stops_saved\":1,\"extra_cost\":0.65},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-87.75,42.5],[-87.90647,43.0389]]}}"
+  }
+}

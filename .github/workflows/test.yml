@@ -1,29 +1,53 @@
 name: Fuel Route checks
-on: [push, pull_request]
+
+on: [push, pull_request, workflow_dispatch]
+
 permissions:
   contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build and start the demo stack
+      - name: Build and start PostgreSQL, Redis and FastAPI
         run: |
           cp .env.example .env
           docker compose config --quiet
-          docker compose up --build --wait --wait-timeout 150
-      - name: Check schema, readiness and tests
+          docker compose up --build --wait --wait-timeout 240
+      - name: Check readiness and database schema
         run: |
           curl -fsS http://127.0.0.1:8000/api/health/
-          docker compose exec -T web python manage.py check
-          docker compose exec -T web python manage.py makemigrations --check --dry-run
-          docker compose exec -T web pytest -q
+          docker compose exec -T web alembic check
+          docker compose exec -T web python -m pip check
+      - name: Verify the generated schema and a trip without OSRM
+        run: |
+          python3 - <<'PY'
+          import json
+          from urllib.request import Request, urlopen
+
+          root = "http://127.0.0.1:8000"
+          with urlopen(root + "/api/schema/", timeout=5) as response:
+              spec = json.load(response)
+          assert spec["openapi"].startswith("3.1.")
+          assert "post" in spec["paths"]["/api/route/"]
+          body = json.dumps({"start": "Chicago, IL", "finish": "Chicago, IL"}).encode()
+          request = Request(root + "/api/route/", body, {"Content-Type": "application/json"})
+          with urlopen(request, timeout=10) as response:
+              plan = json.load(response)
+          assert plan["total_cost"] == 0 and plan["metadata"]["external_calls"] == 0
+          assert plan["map_url"].startswith(root + "/api/route/")
+          with urlopen(plan["map_url"], timeout=5) as response:
+              assert b"No fuel required" in response.read()
+          PY
+      - name: Run the test suite with fixed routing responses
+        run: docker compose exec -T web python -m pytest -q
       - name: Show service logs on failure
         if: failure()
-        run: docker compose logs --tail=80
+        run: docker compose logs --tail=100
       - name: Stop the job's containers
         if: always()
         run: docker compose down

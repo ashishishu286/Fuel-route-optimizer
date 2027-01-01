@@ -1,0 +1,661 @@
+{
+  "json_null": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "41",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "non_field_errors": [
+        "No data provided"
+      ]
+    },
+    "raw_json": "{\"non_field_errors\":[\"No data provided\"]}"
+  },
+  "json_list": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "75",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "non_field_errors": [
+        "Invalid data. Expected a dictionary, but got list."
+      ]
+    },
+    "raw_json": "{\"non_field_errors\":[\"Invalid data. Expected a dictionary, but got list.\"]}"
+  },
+  "json_boolean": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "75",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "non_field_errors": [
+        "Invalid data. Expected a dictionary, but got bool."
+      ]
+    },
+    "raw_json": "{\"non_field_errors\":[\"Invalid data. Expected a dictionary, but got bool.\"]}"
+  },
+  "json_number": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "74",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "non_field_errors": [
+        "Invalid data. Expected a dictionary, but got int."
+      ]
+    },
+    "raw_json": "{\"non_field_errors\":[\"Invalid data. Expected a dictionary, but got int.\"]}"
+  },
+  "json_float": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "76",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "non_field_errors": [
+        "Invalid data. Expected a dictionary, but got float."
+      ]
+    },
+    "raw_json": "{\"non_field_errors\":[\"Invalid data. Expected a dictionary, but got float.\"]}"
+  },
+  "json_string": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "74",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "non_field_errors": [
+        "Invalid data. Expected a dictionary, but got str."
+      ]
+    },
+    "raw_json": "{\"non_field_errors\":[\"Invalid data. Expected a dictionary, but got str.\"]}"
+  },
+  "json_nan": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "87",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "JSON parse error - Out of range float values are not JSON compliant: 'NaN'"
+    },
+    "raw_json": "{\"detail\":\"JSON parse error - Out of range float values are not JSON compliant: 'NaN'\"}"
+  },
+  "json_invalid": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "74",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "JSON parse error - Expecting value: line 1 column 10 (char 9)"
+    },
+    "raw_json": "{\"detail\":\"JSON parse error - Expecting value: line 1 column 10 (char 9)\"}"
+  },
+  "json_empty": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "74",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "start": [
+        "This field is required."
+      ],
+      "finish": [
+        "This field is required."
+      ]
+    },
+    "raw_json": "{\"start\":[\"This field is required.\"],\"finish\":[\"This field is required.\"]}"
+  },
+  "json_spaces": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "73",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "JSON parse error - Expecting value: line 1 column 4 (char 3)"
+    },
+    "raw_json": "{\"detail\":\"JSON parse error - Expecting value: line 1 column 4 (char 3)\"}"
+  },
+  "json_surrogate": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "59",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "start": [
+        "Surrogate characters are not allowed: U+D800."
+      ]
+    },
+    "raw_json": "{\"start\":[\"Surrogate characters are not allowed: U+D800.\"]}"
+  },
+  "text": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "62",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Unsupported media type \"text/plain\" in request."
+    },
+    "raw_json": "{\"detail\":\"Unsupported media type \\\"text/plain\\\" in request.\"}"
+  },
+  "form": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "85",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Unsupported media type \"application/x-www-form-urlencoded\" in request."
+    },
+    "raw_json": "{\"detail\":\"Unsupported media type \\\"application/x-www-form-urlencoded\\\" in request.\"}"
+  },
+  "missing_type": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "52",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Unsupported media type \"\" in request."
+    },
+    "raw_json": "{\"detail\":\"Unsupported media type \\\"\\\" in request.\"}"
+  },
+  "json_suffix": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "76",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Unsupported media type \"application/problem+json\" in request."
+    },
+    "raw_json": "{\"detail\":\"Unsupported media type \\\"application/problem+json\\\" in request.\"}"
+  },
+  "long_type": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "332",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Unsupported media type \"application/json; x=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" in request."
+    },
+    "raw_json": "{\"detail\":\"Unsupported media type \\\"application/json; x=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\" in request.\"}"
+  },
+  "empty_plain": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "74",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "start": [
+        "This field is required."
+      ],
+      "finish": [
+        "This field is required."
+      ]
+    },
+    "raw_json": "{\"start\":[\"This field is required.\"],\"finish\":[\"This field is required.\"]}"
+  },
+  "unsupported_charset": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "72",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Unsupported charset \"hex\" in request Content-Type header."
+    },
+    "raw_json": "{\"detail\":\"Unsupported charset \\\"hex\\\" in request Content-Type header.\"}"
+  },
+  "accepted_charset": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "888",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 0,
+        "time_ms": 0.72
+      },
+      "optimization": "cheapest",
+      "total_cost": 0.0,
+      "total_stops": 0,
+      "stops": [],
+      "start": "Chicago, IL",
+      "finish": "Chicago, IL",
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
+      "total_gallons": 0.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "balanced": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Same start and finish. No driving or fuel purchase needed."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "Point",
+        "coordinates": [
+          -87.65005,
+          41.85003
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":0,\"time_ms\":0.72},\"optimization\":\"cheapest\",\"total_cost\":0.0,\"total_stops\":0,\"stops\":[],\"start\":\"Chicago, IL\",\"finish\":\"Chicago, IL\",\"distance_miles\":0.0,\"duration_hours\":0.0,\"total_gallons\":0.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":0.0,\"total_stops\":0},\"balanced\":{\"total_cost\":0.0,\"total_stops\":0},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Same start and finish. No driving or fuel purchase needed.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"Point\",\"coordinates\":[-87.65005,41.85003]}}"
+  },
+  "json_format": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "887",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/",
+      "metadata": {
+        "cache_hit": true,
+        "external_calls": 0,
+        "time_ms": 0.62
+      },
+      "optimization": "cheapest",
+      "total_cost": 0.0,
+      "total_stops": 0,
+      "stops": [],
+      "start": "Chicago, IL",
+      "finish": "Chicago, IL",
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
+      "total_gallons": 0.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "balanced": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Same start and finish. No driving or fuel purchase needed."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "Point",
+        "coordinates": [
+          -87.65005,
+          41.85003
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/\",\"metadata\":{\"cache_hit\":true,\"external_calls\":0,\"time_ms\":0.62},\"optimization\":\"cheapest\",\"total_cost\":0.0,\"total_stops\":0,\"stops\":[],\"start\":\"Chicago, IL\",\"finish\":\"Chicago, IL\",\"distance_miles\":0.0,\"duration_hours\":0.0,\"total_gallons\":0.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":0.0,\"total_stops\":0},\"balanced\":{\"total_cost\":0.0,\"total_stops\":0},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Same start and finish. No driving or fuel purchase needed.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"Point\",\"coordinates\":[-87.65005,41.85003]}}"
+  },
+  "bad_format": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "23",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Not found."
+    },
+    "raw_json": "{\"detail\":\"Not found.\"}"
+  },
+  "bad_accept": {
+    "status": 406,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "57",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Could not satisfy the request Accept header."
+    },
+    "raw_json": "{\"detail\":\"Could not satisfy the request Accept header.\"}"
+  },
+  "pretty_json": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "1173",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/",
+      "metadata": {
+        "cache_hit": true,
+        "external_calls": 0,
+        "time_ms": 0.58
+      },
+      "optimization": "cheapest",
+      "total_cost": 0.0,
+      "total_stops": 0,
+      "stops": [],
+      "start": "Chicago, IL",
+      "finish": "Chicago, IL",
+      "distance_miles": 0.0,
+      "duration_hours": 0.0,
+      "total_gallons": 0.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "balanced": {
+          "total_cost": 0.0,
+          "total_stops": 0
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Same start and finish. No driving or fuel purchase needed."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "Point",
+        "coordinates": [
+          -87.65005,
+          41.85003
+        ]
+      }
+    },
+    "raw_json": "{\n   \"map_url\": \"http://localhost:8000/api/route/01217b67ef4c38abd005f5bd81317971ee005e454005f0a058925c734740454e/map/\",\n   \"metadata\": {\n      \"cache_hit\": true,\n      \"external_calls\": 0,\n      \"time_ms\": 0.58\n   },\n   \"optimization\": \"cheapest\",\n   \"total_cost\": 0.0,\n   \"total_stops\": 0,\n   \"stops\": [],\n   \"start\": \"Chicago, IL\",\n   \"finish\": \"Chicago, IL\",\n   \"distance_miles\": 0.0,\n   \"duration_hours\": 0.0,\n   \"total_gallons\": 0.0,\n   \"currency\": \"USD\",\n   \"range_miles\": 500,\n   \"mpg\": 10.0,\n   \"tank_capacity_gallons\": 50.0,\n   \"coordinate_accuracy\": \"city_level\",\n   \"max_extra_cost\": 3.0,\n   \"comparison\": {\n      \"cheapest\": {\n         \"total_cost\": 0.0,\n         \"total_stops\": 0\n      },\n      \"balanced\": {\n         \"total_cost\": 0.0,\n         \"total_stops\": 0\n      },\n      \"stops_saved\": 0,\n      \"extra_cost\": 0.0\n   },\n   \"assumptions\": [\n      \"Same start and finish. No driving or fuel purchase needed.\"\n   ],\n   \"attribution\": \"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\n   \"route_geojson\": {\n      \"type\": \"Point\",\n      \"coordinates\": [\n         -87.65005,\n         41.85003\n      ]\n   }\n}"
+  },
+  "wrong_host": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "html",
+    "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Bad Request (400)</title>\n</head>\n<body>\n  <h1>Bad Request (400)</h1><p></p>\n</body>\n</html>\n"
+  },
+  "body_too_large": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "143",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "html",
+    "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Bad Request (400)</title>\n</head>\n<body>\n  <h1>Bad Request (400)</h1><p></p>\n</body>\n</html>\n"
+  },
+  "query_too_many": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "143",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "html",
+    "body": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Bad Request (400)</title>\n</head>\n<body>\n  <h1>Bad Request (400)</h1><p></p>\n</body>\n</html>\n"
+  }
+}

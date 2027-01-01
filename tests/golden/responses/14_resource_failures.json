@@ -1,0 +1,325 @@
+{
+  "per_road_lock": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json",
+      "Retry-After": "1",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "77",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "busy",
+      "detail": "This route is being calculated. Retry in a second."
+    },
+    "raw_json": "{\"code\":\"busy\",\"detail\":\"This route is being calculated. Retry in a second.\"}"
+  },
+  "global_slot": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json",
+      "Retry-After": "1",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "63",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "busy",
+      "detail": "Demo router busy. Retry in a second."
+    },
+    "raw_json": "{\"code\":\"busy\",\"detail\":\"Demo router busy. Retry in a second.\"}"
+  },
+  "quota_cache_down": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "64",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "detail": "Request limit service unavailable. Try again later."
+    },
+    "raw_json": "{\"detail\":\"Request limit service unavailable. Try again later.\"}"
+  },
+  "plan_cache_down": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "73",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "data_unavailable",
+      "detail": "Station data or cache unavailable."
+    },
+    "raw_json": "{\"code\":\"data_unavailable\",\"detail\":\"Station data or cache unavailable.\"}"
+  },
+  "database_down": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "73",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "data_unavailable",
+      "detail": "Station data or cache unavailable."
+    },
+    "raw_json": "{\"code\":\"data_unavailable\",\"detail\":\"Station data or cache unavailable.\"}"
+  },
+  "recovery_cached_road": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "1579",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/1fe64abee9cd0eca8ac3c26ee526eb9a0f284dcc01cdd5ab899cb3df5c7c64d4/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 0,
+        "time_ms": 2.02
+      },
+      "optimization": "cheapest",
+      "total_cost": 32.25,
+      "total_stops": 1,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 5,
+          "name": "Origin & Co.",
+          "address": "I-55 / Exit 1",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.225,
+          "gallons_bought": 10.0,
+          "cost": 32.25,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 10.0,
+          "miles_to_next_stop": 100.0,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Milwaukee, WI",
+      "distance_miles": 100.0,
+      "duration_hours": 2.0,
+      "total_gallons": 10.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 32.25,
+          "total_stops": 1
+        },
+        "balanced": {
+          "total_cost": 32.25,
+          "total_stops": 1
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -87.75,
+            42.5
+          ],
+          [
+            -87.90647,
+            43.0389
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/1fe64abee9cd0eca8ac3c26ee526eb9a0f284dcc01cdd5ab899cb3df5c7c64d4/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":0,\"time_ms\":2.02},\"optimization\":\"cheapest\",\"total_cost\":32.25,\"total_stops\":1,\"stops\":[{\"stop_number\":1,\"station_id\":5,\"name\":\"Origin & Co.\",\"address\":\"I-55 / Exit 1\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.225,\"gallons_bought\":10.0,\"cost\":32.25,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":10.0,\"miles_to_next_stop\":100.0,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Milwaukee, WI\",\"distance_miles\":100.0,\"duration_hours\":2.0,\"total_gallons\":10.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":32.25,\"total_stops\":1},\"balanced\":{\"total_cost\":32.25,\"total_stops\":1},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-87.75,42.5],[-87.90647,43.0389]]}}"
+  },
+  "map_cache_down": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "343",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "html",
+    "body": "<!doctype html>\n<html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Fuel Route · Map unavailable</title>\n<body style=\"font:18px system-ui;margin:12vh auto;padding:2rem;max-width:34rem;color:#143b32\">\n<h1>Map unavailable</h1><p>Cache unavailable. Try again later.</p></body></html>\n"
+  },
+  "ready": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "51",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "status": "ok",
+      "postgresql": "ok",
+      "redis": "ok"
+    },
+    "raw_json": "{\"status\": \"ok\", \"postgresql\": \"ok\", \"redis\": \"ok\"}"
+  },
+  "health_db_down": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "69",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "status": "unavailable",
+      "postgresql": "unavailable",
+      "redis": "ok"
+    },
+    "raw_json": "{\"status\": \"unavailable\", \"postgresql\": \"unavailable\", \"redis\": \"ok\"}"
+  },
+  "health_redis_down": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "69",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "status": "unavailable",
+      "postgresql": "ok",
+      "redis": "unavailable"
+    },
+    "raw_json": "{\"status\": \"unavailable\", \"postgresql\": \"ok\", \"redis\": \"unavailable\"}"
+  },
+  "health_both_down": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "78",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "status": "unavailable",
+      "postgresql": "unavailable",
+      "redis": "unavailable"
+    },
+    "raw_json": "{\"status\": \"unavailable\", \"postgresql\": \"unavailable\", \"redis\": \"unavailable\"}"
+  }
+}

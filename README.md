@@ -1,147 +1,236 @@
 # Fuel Route Optimizer
 
-Fuel Route Optimizer plans fuel purchases along a US driving route using Django REST Framework, PostgreSQL, Redis, OSRM and NumPy. It returns a cost breakdown, itinerary, GeoJSON and an interactive map. By default, it assumes a 500-mile range, 10 mpg and an empty tank.
+Plan fuel purchases along one US driving route. The planner shows where to buy, how many gallons to buy, the price used, and how much fuel remains after each leg. Switch between the cheapest plan and a plan with fewer purchases on the same map.
 
-[Technical reference](LEARN.md) · [Test results](VERIFICATION.md) · [Postman collection](postman/Fuel-Route.postman_collection.json) · [Data sources](data/README.md)
+[How it works and interview guide](EXPLAIN.md) · [Test results and API differences](VERIFICATION.md) · [Data sources](data/README.md)
 
-## Example: Chicago to Los Angeles
+## Run with Docker Compose
 
-On a live Chicago, IL to Los Angeles, CA route of 2,018.63 miles, both plans consumed 201.86 gallons. The default $3 extra allowance let the driver skip **11 purchases for $2.88 more**. The counts include the initial purchase.
+Install Docker Desktop with Linux containers on Windows or macOS, or Docker Engine with Compose v2 on Linux. Start Docker. Extract the ZIP and open a terminal in the directory containing `compose.yaml`. Start with a fresh PostgreSQL volume and Redis database. Keep these separate from any other app using the same machine.
 
-| Plan | Fuel purchases | Total | Additional cost |
-| --- | ---: | ---: | ---: |
-| Cheapest | 19 | $612.26 | — |
-| Balanced | 8 | $615.14 | $2.88 |
+On Linux, macOS or Windows Git Bash, run
 
-![Chicago to Los Angeles with both plans and an itemized stop list](docs/route.png)
-
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Routing by OSRM / FOSSGIS. These figures are from one run with the supplied CSV. Station locations use city centers. Prices, available routes and public service response times can change.
-
-## Run locally
-
-Use Docker with Compose v2. From the folder containing `compose.yaml`, run the following. On Fedora, prefix Docker commands with `sudo` if your user requires it.
-
-```bash
-cp -n .env.example .env
+```sh
+cp .env.example .env
 docker compose up --build
 ```
 
-Wait for Gunicorn to listen on port 8000. Open the [trip planner](http://127.0.0.1:8000/), [interactive Swagger UI](http://127.0.0.1:8000/api/docs/) or [health check](http://127.0.0.1:8000/api/health/). No API key or geographic download is needed. The first uncached driving route requires internet access.
+On Windows PowerShell, run
 
-### Try a route
-
-In a second terminal, try the default request or import the Postman collection. For the full collection, run in order with a 1,200 ms delay between requests. Request 03 uses the map URL saved by the previous POST.
-
-```bash
-curl -sS http://127.0.0.1:8000/api/route/ \
-  -H 'Content-Type: application/json' \
-  -d '{"start":"Chicago, IL","finish":"Los Angeles, CA"}' \
-  | python3 -m json.tool
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
 ```
 
-Open `map_url` in a browser. Switch plans using the two price cards. Click a group to zoom, or choose a purchase to inspect its address, reason and next leg. The gold label marks the lowest actual station price in the displayed plan. **Fit route** restores the overview.
+Compose waits for PostgreSQL 16 and Redis 7. The web entry point applies the Alembic schema, imports the included CSV and starts two Gunicorn ASGI workers. Expect this line on first load.
 
-| Task | Command from the project directory |
-| --- | --- |
-| Run tests | `docker compose exec web pytest -q` |
-| Check services | `docker compose ps` |
-| Read recent web logs | `docker compose logs --tail=60 web` |
-| Replace all prices from the image's CSV | `docker compose exec web python manage.py load_fuel_data` |
-| Stop while preserving the database | `docker compose down` |
+```text
+Loaded 6626 stations. Non-US rows: 620. Duplicate US rows: 905. Unmatched stations: 0.
+```
 
-Compose publishes only the web service on localhost. No source directory is mounted. Rebuild after edits, then explicitly reimport if the CSV changed. A manual import replaces the station snapshot. For a different file, use `docker compose cp prices.csv web:/tmp/prices.csv` and add `--file /tmp/prices.csv` to the import command.
+Open [the planner](http://127.0.0.1:8000/) once [health](http://127.0.0.1:8000/api/health/) returns `ok`. Port 8000 is bound to the local computer. Compose keeps the database in a named volume and uses an ephemeral Redis instance. Subsequent starts refresh coordinates while retaining imported prices. In a second terminal you can run
 
-### Run without Docker
+```sh
+docker compose ps
+docker compose logs --tail=80 web
+docker compose exec web python -m pytest -q
+docker compose down
+```
 
-Use Python 3.12, PostgreSQL and Redis. Create a database owned by your application user and grant that user permission to create the separate test database. Copy `.env.example` to `.env` and set the connection fields. The defaults use localhost and standard service ports.
+The last command stops the stack and keeps the database. The example password is for a private local demo. Keep your real `.env` out of Git.
 
-```bash
+## Run without Docker
+
+Use 64-bit Python 3.12, PostgreSQL 16 and Redis 7. Start PostgreSQL and Redis on the same computer. Use a dedicated empty database and a dedicated empty Redis database index. The Python commands go in the extracted project directory.
+
+### Windows
+
+Install Python with the `py` launcher and PostgreSQL with its command line tools. Start PostgreSQL from Services. Run Redis in WSL, for example with `sudo apt install redis-server` and `sudo service redis-server start` in Ubuntu. Verify `redis-cli ping` returns `PONG` and that `Test-NetConnection 127.0.0.1 -Port 6379` succeeds in PowerShell. You can also run the whole project inside WSL using the Linux instructions.
+
+```powershell
+Copy-Item .env.example .env
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+psql -h 127.0.0.1 -U postgres -d postgres
+```
+
+If PowerShell blocks activation, use Command Prompt with `.venv\Scripts\activate.bat` or call `.\.venv\Scripts\python.exe` and `.\.venv\Scripts\alembic.exe` directly. PostgreSQL's SQL Shell can replace the `psql` command. Gunicorn cannot run natively on Windows. The requirements skip it there and the local command below uses Uvicorn.
+
+### macOS
+
+One option is Homebrew. If you already have these services, use your existing installation.
+
+```sh
+brew install python@3.12 postgresql@16 redis
+brew services start postgresql@16
+brew services start redis
+export PATH="$(brew --prefix postgresql@16)/bin:$PATH"
+cp .env.example .env
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py load_fuel_data --bootstrap
-python manage.py check
-pytest -q
-gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2 --timeout 45 --preload --no-control-socket
+psql -d postgres
 ```
 
-The pytest suite uses a real PostgreSQL test database and isolated Redis keys. It replaces OSRM at the HTTP boundary so tests send no public routing traffic.
+### Linux
 
-## API
+Install Python 3.12 with venv support, PostgreSQL server and client, and Redis through your distribution. On Fedora, initialize a **new** PostgreSQL cluster if necessary with `sudo postgresql-setup --initdb`. Redis-compatible installations may use the `valkey` service. On Ubuntu with PostgreSQL and Redis installed, the commands are
 
-### `POST /api/route/`
+```sh
+sudo systemctl start postgresql redis-server
+cp .env.example .env
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+sudo -u postgres psql
+```
 
-Send JSON. Only `start` and `finish` are required. To request a shorter purchase list within a premium, try this example.
+### Database and server on all three platforms
+
+At the PostgreSQL admin prompt, create the local role and database once. Skip the creation statements if you already provisioned them. The local test suite uses `CREATEDB` to create and remove a temporary test database.
+
+```sql
+CREATE ROLE fuel LOGIN CREATEDB;
+\password fuel
+CREATE DATABASE fuel OWNER fuel;
+\q
+```
+
+Enter a local password at the prompt. Set `POSTGRES_PASSWORD` in `.env` to match. Adjust the user, database, host, port and Redis URL if needed. Verify your services with `psql -h 127.0.0.1 -U fuel -d fuel -c "SELECT 1"` and `redis-cli ping` where Redis runs. In the activated Python environment run
+
+```sh
+alembic upgrade head
+python -m scripts.load_fuel_data --bootstrap
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers
+```
+
+Keep this terminal open. Use another terminal with the virtual environment active for tests and imports.
+
+## Try every endpoint
+
+| Method and URL | Expected result |
+| --- | --- |
+| `GET /` | 200 and the trip planner form |
+| `POST /api/route/` | 200 and the selected plan, both totals, metadata, GeoJSON and a map URL |
+| `OPTIONS /api/route/` | 200 and JSON describing the accepted format |
+| `GET /api/route/{plan_id}/map/` | 200 and a Leaflet itinerary. Use the returned `map_url`. Add `?optimization=balanced` for the alternative. A missing or expired ID returns 404. |
+| `GET /api/docs/` | 200 and Swagger UI using the bundled assets |
+| `GET /api/schema/` | 200 and generated OpenAPI 3.1.0 JSON |
+| `GET /api/health/` | 200 when the station table has rows and Redis is reachable. Otherwise 503. |
+
+Use the trailing slash. The recognized slashless API URLs redirect with 301, which can change a POST to GET in some clients. The planner and docs also accept HEAD and OPTIONS. CSS and scripts use `/home.css`, `/leaflet/` and `/swagger/`.
+
+Open [Swagger UI](http://127.0.0.1:8000/api/docs/) and select **POST /api/route/ → Try it out**. For a deterministic example with no external route call, use
 
 ```json
-{
-  "start": "Chicago, IL",
-  "finish": "Los Angeles, CA",
-  "optimization": "balanced",
-  "max_extra_cost": 3,
-  "range_miles": 500,
-  "mpg": 10
-}
+{"start":"Chicago, IL","finish":"Chicago, IL"}
 ```
 
-| Field | Default | Meaning |
+Expect status 200, `distance_miles`, `total_cost` and `total_stops` all zero, `stops: []`, a Point and `metadata.external_calls: 0`. The linked HTML works without OSRM. Background map tiles require internet access.
+
+For a road trip in a POSIX shell, run
+
+```sh
+base=http://127.0.0.1:8000
+curl -sS "$base/api/health/"
+curl -sS -X OPTIONS "$base/api/route/"
+curl -sS "$base/api/route/" -H 'Content-Type: application/json' \
+  -d '{"start":"Chicago, IL","finish":"Milwaukee, WI","optimization":"balanced"}'
+```
+
+In Windows PowerShell, run
+
+```powershell
+$base = "http://127.0.0.1:8000"
+Invoke-RestMethod "$base/api/health/"
+$body = @{start="Chicago, IL"; finish="Milwaukee, WI"; optimization="balanced"} | ConvertTo-Json
+$plan = Invoke-RestMethod "$base/api/route/" -Method Post -ContentType "application/json" -Body $body
+$plan.comparison
+Start-Process $plan.map_url
+```
+
+Expected healthy JSON is `{"status":"ok","postgresql":"ok","redis":"ok"}`. A new road typically reports one external call. Repeat the same payload or switch modes for a plan cache hit and zero calls. Change MPG for a new plan that reuses the road. Actual distances and prices depend on the route and station snapshot.
+
+### Request fields
+
+| Field | Default | Accepted value |
 | --- | --- | --- |
-| `start`, `finish` | Required | US `City, ST` or `latitude,longitude` strings. You can mix formats. The 50 states and DC are supported. |
-| `optimization` | `cheapest` | `cheapest` minimizes raw fuel cost. `balanced` searches for fewer purchases within budget. |
-| `max_extra_cost` | 3 | Extra USD allowed over the cheapest plan, from 0 through 1,000 with up to two decimals |
-| `range_miles` | 500 | Integer from 50 through 1,500 |
-| `mpg` | 10 | Miles per gallon from 1 through 100 with up to two decimals |
+| `start`, `finish` | Required | Up to 120 characters after trimming. Use `Chicago, IL` or `41.85003,-87.65005` within a US state or DC. |
+| `optimization` | `cheapest` | `cheapest` or `balanced`, case sensitive |
+| `range_miles` | 500 | Whole number from 50 through 1,500 |
+| `mpg` | 10.00 | 1 through 100, at most two decimal places |
+| `max_extra_cost` | 3.00 | 0 through 1,000 USD, at most two decimal places |
 
-The tank capacity equals range divided by mpg. For example, 600 miles at 15 mpg means a 40-gallon tank. Unknown fields return 400. A misspelled city can produce suggestions, with no automatic substitution. Use coordinates for an absent or ambiguous locality.
+Unknown fields return 400. Input coordinates use latitude first. GeoJSON uses longitude first. Every positive purchase counts as a stop, including the origin. The vehicle starts empty. See [EXPLAIN.md](EXPLAIN.md) for the calculation and rounding rules.
 
-| Response | Meaning |
+## Tests and Postman
+
+```sh
+# Local
+python -m pytest -q
+python -m pytest -q tests/test_golden.py
+alembic check
+
+# Running Compose project
+docker compose exec web python -m pytest -q
+docker compose exec web alembic check
+```
+
+Expect 117 passing tests, including 84 core cases. The replay runs 202 requests in 24 ordered groups. Pytest uses real PostgreSQL and Redis with a unique test database and cache prefixes. It blocks live routing calls. Use development services for tests. The database login needs access to `postgres` and permission to create a database.
+
+Import [the collection](postman/Fuel-Route.postman_collection.json) into Postman. Start with a ready local app, set `base_url` to `http://127.0.0.1:8000`, run all requests in order and set the delay to 1,200 ms. Request 03 opens the map saved by the previous request. With Node.js installed you can instead run
+
+```sh
+npx --yes newman@6.2.3 run postman/Fuel-Route.postman_collection.json --delay-request 1200 --timeout-request 36000
+```
+
+This run needs OSRM connectivity. Expect 11 requests and 35 assertions. [Verification details](VERIFICATION.md) include the real run output and every changed fixture expectation. CI runs the Compose stack and offline tests without depending on the public demo.
+
+## Replace the price snapshot
+
+Use the same CSV headings as `data/fuel-prices-for-be-assessment.csv`. A normal import replaces **all** station rows with the matched US entries. Keep a backup of your current source file.
+
+```sh
+python -m scripts.load_fuel_data --file prices.csv
+python -m scripts.load_fuel_data --if-empty
+python -m scripts.load_fuel_data --bootstrap
+```
+
+In Docker, copy the input to the running web container first.
+
+```sh
+docker compose cp prices.csv web:/tmp/prices.csv
+docker compose exec web python -m scripts.load_fuel_data --file /tmp/prices.csv
+```
+
+`--if-empty` skips populated tables. `--bootstrap` loads an empty table or refreshes existing coordinates without replacing prices. A committed replacement or changed coordinates rotate the plan version. Existing maps keep their snapshot until expiry. Cached road geometry can be reused. Data sources, credits and the optional lookup rebuild are in [data/README.md](data/README.md).
+
+## Common problems
+
+| Symptom | What to do |
 | --- | --- |
-| `map_url`, `optimization` | Absolute link to the selected map and the selected mode |
-| `comparison` | Cost and purchase count for each mode, plus `stops_saved` and `extra_cost` |
-| `metadata` | Finished-plan cache hit, count of OSRM calls for this request and view time in ms before JSON rendering and network transfer |
-| `distance_miles`, `duration_hours` | Route length and estimated driving time excluding stops and detours |
-| `total_cost`, `total_stops`, `total_gallons` | Sum of USD receipts, number of positive purchases including origin, and fuel consumed |
-| `stops` | Station identity and location, mile marker, price, gallons, cost, arrival and departure fuel, next leg, purchase reason and price source |
-| `miles_off_route` on each stop | Straight-line distance from the estimated city center to the route. A virtual origin has no station offset. |
-| `route_geojson` | Simplified GeoJSON LineString in longitude, latitude order. Equal resolved endpoints give a Point, no purchases, zero cost and no routing call. |
-| `coordinate_accuracy`, `assumptions`, `attribution` | Location quality, model limits, any fallback and providers |
+| Port 8000 in use | Stop the other local service or change the host port in Compose and in Postman. |
+| Password failure or missing variables | Copy the example file. Check shell overrides and existing database credentials. Changing `.env` does not reset a password in an existing volume. |
+| `planner_station` already exists | Check that POSTGRES_DB points to the intended database. For a first install, use an empty database and keep any existing data intact. |
+| Test DB creation denied | Grant `CREATEDB` to the development test login or run the suite inside Compose. |
+| 400 | Check missing fields, spelling, coordinates, decimal places and field names. Use a listed host. |
+| 404 | Resubmit an expired map or fix the URL. Only `format=json` is supported on the route. |
+| 405, 406 or 415 | Use POST, accept JSON, and send `Content-Type: application/json`. |
+| 422 with `fuel_gap` | Inspect `from_mile` and `to_mile`. Try a feasible range or a route with more station coverage. |
+| 422 with `no_route` | Check whether OSRM can snap both locations to connected roads. |
+| 429 | Wait for the `Retry-After` interval. Delay consecutive new roads by at least one second. |
+| 503 | Inspect health, Redis and PostgreSQL. If they are ready, check OSRM connectivity and the error code. |
+| Health shows `empty` | Run the bootstrap command. A healthy database connection alone is insufficient. |
+| Map opens without tiles | Check browser connectivity to the tile provider. A cached plan still contains its itinerary. |
 
-### Other endpoints
+## Before deploying
 
-- `GET /api/route/<plan_id>/map/` reads a one-hour Redis snapshot. Add `?optimization=balanced` to view its alternative. No SQL or routing is required. Visitors fetch OpenStreetMap tiles separately. Anyone with the link can view it until expiry. Repeat the POST to refresh an expired map.
-- `GET /api/health/` checks Redis connectivity and the station table. A 503 means a dependency is unavailable or the station table is empty. This check never calls OSRM.
-- `GET /api/docs/` serves local Swagger UI. `GET /api/schema/` returns its OpenAPI 3.0.3 document.
-
-| Status | Typical reason |
-| --- | --- |
-| 400 | Invalid fields, unknown city or out-of-US endpoint |
-| 404 | Expired or unknown map |
-| 405 / 415 | Wrong method or content type |
-| 422 | No driving route, distinct locations snapped to one road point, or a gap beyond the vehicle range. Gap errors include both mile markers. |
-| 429 | Client limit reached, routing slot busy or the same route already in progress. Observe `Retry-After`. |
-| 503 | Upstream timeout, malformed route, missing prices or unavailable dependency |
-
-## How the calculation works
-
-1. The importer keeps the lowest retail price per US OPIS ID, breaking ties by input order. From 8,151 rows it excludes 620 non-US rows and removes 905 additional US rows. All 6,626 remaining IDs match a city. The lookup uses GeoNames, postal centers and Census data to resolve repeated names. Its 38,722 city keys pass state-boundary checks.
-2. One indexed PostgreSQL bounding-box query finds candidate stations. A broad area can still favor a sequential scan. The cheapest station at each shared coordinate is enough for pricing.
-3. NumPy projects cities onto the full route in blocks of 256 segments. Cumulative haversine miles are scaled to OSRM's road distance. The ten-mile corridor uses the full line. Only the display geometry is simplified.
-4. The vehicle starts empty. Offers within ten miles of the snapped origin count as mile zero. If none exist, one additional aggregate query looks for the mean price within 50 miles, then the state mean, then the national mean. A virtual purchase has `estimated_price: true`, a `price_source` and null station ID, address and offset. The planner never fills a mid-route gap with an invented station.
-5. Cheapest buys just enough to reach the first cheaper station. Otherwise it fills up and continues to the cheapest reachable station. A free destination prevents overbuying. The exchange argument and worked example are in [LEARN.md](LEARN.md#why-the-greedy-choice-works).
-6. Balanced searches all offers by purchase count. It keeps the lowest unrounded cost for each arrival state, checks the premium against both raw and rounded totals and returns the original plan when it finds no shorter option. Two candidates with slightly different unrounded totals can reverse order after receipt rounding. The search can miss a shorter solution at that exact cent boundary.
-7. Mileage is rounded to six decimals. Prices retain the CSV's eight decimals. Each purchase rounds half up to cents before summing. No fixed stop cost, reserve or minimum fill is imposed, so even a balanced plan may have small purchases.
-
-## Caching, operations and limits
-
-- The two modes share a one-hour bundle keyed by road, endpoint labels, vehicle, budget and price version. A separate 24-hour cache keeps raw geometry. Changing prices, vehicle or budget can reuse the route. A manual import changes the plan key after commit. Existing links keep their original snapshot until expiry. Redis restarts discard the local cache.
-- The route API applies a best-effort per-IP limit of 60 requests per minute, including cache hits and invalid requests. Set `API_THROTTLE_RATE` in `.env` to adjust it. DRF uses Redis and ignores forwarding headers for this direct localhost setup. Clients behind one proxy can share a quota. Configure trusted proxies explicitly before deployment. Simultaneous requests can race, so use a gateway for a strict limit.
-- A cold driving route uses one HTTP request. A repeat uses zero. Atomic Redis keys protect concurrent misses and reserve one shared public routing slot per second. The client sets connect and read timeouts, disables redirects and does no automatic retries. Successful requests log mode, time, cache status, call count and purchases.
-- OSRM chooses a road route. The planner optimizes purchases on that route. It excludes detours, stop time, traffic updates, opening hours and vehicle-specific road restrictions. Only endpoints are checked against US boundaries. A route may cross another country. Incomplete coverage can produce 422 even where real pumps exist.
-- The supplied prices are a snapshot and city matches cannot confirm individual exits. Real navigation would need verified pump coordinates, current prices, road access, a reserve and detour costs.
-- The public demo is for light, noncommercial use and has no uptime guarantee. An uncached driving request sends endpoint coordinates to the provider. For a deployment use a dedicated `OSRM_BASE_URL`, contactable user agent, private Redis, unique secrets, HTTPS, authentication and request limits.
-- References include [Django releases](https://www.djangoproject.com/download/), [DRF](https://www.django-rest-framework.org/), [OSRM HTTP API](https://project-osrm.org/docs/v26.6.1/http), [demo policy](https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server), [FOSSGIS](https://routing.openstreetmap.de/about.html) and [tile policy](https://operations.osmfoundation.org/policies/tiles/).
-
-## Data and deployment
-
-The bundled assessment price CSV has no supplied redistribution license. Keep the repository private unless its owner permits public redistribution. See [data sources and attribution](data/README.md) for the geographic datasets and third-party components. Never commit a local `.env` file.
+- [ ] Review `ALLOWED_HOSTS`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`, `REDIS_URL`, `API_THROTTLE_RATE`, `OSRM_BASE_URL` and `OSRM_USER_AGENT`. Compose overrides service hostnames and Redis URL for its private network.
+- [ ] Replace example credentials, keep secrets outside the repository, and separate runtime, schema administration and test permissions.
+- [ ] Keep PostgreSQL and Redis private. Restrict access, protect traffic and test restores. Use a fresh Redis database for this JSON cache.
+- [ ] Terminate HTTPS at a trusted gateway. Configure and test forwarded host and scheme handling so generated map URLs use the public HTTPS origin.
+- [ ] Add authentication and authorization before exposing the planner, maps or docs. The demo has no login. A plan ID alone is not access control.
+- [ ] Configure trusted proxy addresses explicitly. The default ignores forwarded IPs, so users behind one proxy share a quota. Strip untrusted forwarding headers, test the real client address, set the quota and enforce strict limits at the gateway if required.
+- [ ] Use a dedicated OSRM server and an appropriate tile service. The public demo has limited capacity. Review the shared routing slot, timeouts, usage policies and data permissions.
+- [ ] Apply Alembic revisions once before new workers start. Check health, cache invalidation, import recovery, logs and the Postman collection against staging.

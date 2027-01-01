@@ -3,8 +3,8 @@
 from decimal import Decimal as D
 from random import Random
 
-from planner.services.balanced import balance
-from planner.services.optimizer import Offer, optimize, total
+from app.services.balanced import balance
+from app.services.optimizer import Offer, optimize, total
 
 
 def exhaustive(prices, finish, capacity):

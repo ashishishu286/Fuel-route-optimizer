@@ -1,0 +1,15 @@
+numpy==2.5.5
+psycopg[binary]==3.3.11
+pytest==9.2.0
+python-dotenv==1.2.4
+redis==8.2.1
+requests==2.34.2
+shapely==2.2.0
+fastapi
+pydantic>=2,<3
+SQLAlchemy>=2.0,<2.1
+alembic
+jinja2
+uvicorn
+httpx2>=2.0.0
+gunicorn==27.0.1; sys_platform != "win32"

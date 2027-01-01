@@ -1,0 +1,84 @@
+{
+  "empty_prices": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "73",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 2,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "data_unavailable",
+      "detail": "Station data or cache unavailable."
+    },
+    "raw_json": "{\"code\":\"data_unavailable\",\"detail\":\"Station data or cache unavailable.\"}"
+  },
+  "health_empty": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "63",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "status": "unavailable",
+      "postgresql": "empty",
+      "redis": "ok"
+    },
+    "raw_json": "{\"status\": \"unavailable\", \"postgresql\": \"empty\", \"redis\": \"ok\"}"
+  },
+  "health_empty_cache_down": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "72",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "status": "unavailable",
+      "postgresql": "empty",
+      "redis": "unavailable"
+    },
+    "raw_json": "{\"status\": \"unavailable\", \"postgresql\": \"empty\", \"redis\": \"unavailable\"}"
+  }
+}

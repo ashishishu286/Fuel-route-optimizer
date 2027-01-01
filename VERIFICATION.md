@@ -1,50 +1,106 @@
-# Verification results — v2.2
+# Fuel Route Optimizer verification
 
-Checked on 25 December 2026 (IST). The services ran directly on Linux with Python 3.12.16, Django 6.1.4, DRF 3.18.3, Gunicorn 27.0.1, PostgreSQL 16.2 and Redis 6.2.14.
+Tests ran on Linux with Python 3.12, PostgreSQL 16 and Redis 7. The suite covers the FastAPI endpoints, CSV imports, geographic matching, fuel calculations, caching and HTML maps.
 
-## Changes from v2.1
+## Results
 
-The route view delegates to `planning.plan_trip`. Redis operations live in `trip_cache.py` and NumPy calculations in `geometry.py`. The two optimizers use the same decisions as version 2.1. The Swagger contract moved into `planner/openapi.json` and identifies version 2.2.0. The CSV, geographic lookups, database schema, Docker configuration, dependency versions, browser templates and Postman requests remain unchanged.
+| Check | Result |
+| --- | --- |
+| Core test cases | 84 passed. API 45, import 3, stations 3, walkthrough 7, places 20, optimizer 4, balanced 2 |
+| Golden replay | 24 ordered groups containing 202 requests, including 61 successful plans and 36 mocked OSRM calls |
+| Contract checks | One generated OpenAPI comparison and two long-query probes |
+| New web checks | Six cases covering valid long queries, ignored Accept parameters, long Accept lists and the 14 static assets |
+| Combined pytest suite | 117 passed |
+| Numerical comparison | No differences in the 61 plans. All stops, costs, fuel values, coordinates, comparisons, origins, map IDs and cache flags were compared |
+| Static and schema checks | Ruff check and format passed. The generated 3.1.0 schema passed `openapi-spec-validator` |
+| Integration | PostgreSQL schema setup, automatic load, repeat bootstrap, health, maps, Gunicorn ASGI and Uvicorn worked locally |
+| Live Postman | Newman 6.2.3 completed 11 requests and 35 assertions with zero failures. [Full console output](docs/postman-output.txt) |
+| Docker Compose | Could not start. The environment has no Docker executable or daemon socket. The native checks used the same entry point, separate local service addresses and local servers |
+| GitHub Actions | Workflow added. Its YAML was parsed and its HTTP smoke checks were exercised locally. No push or hosted workflow run |
+| Other platforms | Native Windows and macOS setup instructions are included. Those systems were unavailable for testing |
 
-## Response compatibility
+The seven core modules contain 50 test functions with 135 explicit assertions. Parameterization brings the case count to 84. The SQL checks count statements executed by SQLAlchemy. The import and failure tests commit or roll back in a temporary PostgreSQL database. Each test has its own Redis key prefix when needed.
 
-Both versions were tested against the same PostgreSQL price snapshot with isolated Redis prefixes, matching price-version identifiers and recorded OSRM responses. All 18 cases produced identical status codes, JSON after excluding `metadata.time_ms`, SQL counts and outbound call counts. The 13 successful cases also produced identical map HTML. Each map GET used zero SQL queries.
+## Every changed fixture expectation
 
-The cases included a new road, its repeat, a mode switch, custom vehicle and budget, an infeasible gap, zero premium, fractional mpg, alternate spelling, coordinate input, Fairfield to Chicago, an estimated LA origin, two zero-distance requests, a typo, non-US input, an unknown field, invalid range and a new price version.
+All 27 files under `tests/golden/` are byte-identical to the baseline. This includes `inputs.json`, `osrm.json`, `transport.json` and all 24 files under `responses/`. The following five entries explain every deliberate exception or formatting change in the replay. The new expectations live in [test_golden.py](tests/test_golden.py) and [test_web.py](tests/test_web.py).
 
-## Live route and cache
+| Fixture, relative to `tests/golden/` | Recorded result | Current expectation and reason |
+| --- | --- | --- |
+| `responses/19_media_and_json.json` → `pretty_json` | 200 with `Accept: application/json; indent=3` and indented JSON | 200 with the same parsed JSON. The indent parameter is ignored. A separate test verifies that no pretty printing is requested from the renderer. |
+| `responses/19_media_and_json.json` → `query_too_many` | 400 HTML at the query-field limit | 400 JSON for the two missing fields in `{}`. Query count no longer blocks body validation. |
+| `responses/20_routes_and_maps.json` → `schema` | 200 with the hand-authored OpenAPI 3.0.3 document | 200 with generated OpenAPI 3.1.0. The test compares the served schema with FastAPI's schema and checks the public paths, model properties, required fields, precision, defaults and route errors against the contract. |
+| `transport.json` → index 0, `application/json` | 400 HTML for 1,001 query fields | 400 with the same missing-field JSON as an ordinary empty object. The query guard was removed. |
+| `transport.json` → index 1, `application/json; charset=utf-8` | 500 HTML during early request parsing | 400 with missing-field JSON. The application no longer manufactures a server error based on the charset. |
 
-These results came from three consecutive HTTP POSTs to two local Gunicorn workers. The first request used the public OSRM server. Each returned map opened successfully.
+The two long-query probes now return
 
-| Chicago, IL to Los Angeles, CA | Client elapsed | View elapsed | OSRM calls | Purchases | Cost |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| First request | 6,600.85 ms | 6,588.57 ms | 1 | 19 | $612.26 |
-| Identical repeat | 3.93 ms | 1.09 ms | 0 | 19 | $612.26 |
-| Switch to Balanced | 5.53 ms | 2.01 ms | 0 | 8 | $615.14 |
+```json
+{"start":["This field is required."],"finish":["This field is required."]}
+```
 
-One road covered 2,018.628149 miles and used 201.8628149 gallons. View time excludes final rendering and network transfer. Public-server latency varies.
+The same two requests with valid trip data return 200. The Accept truncation checks use new test inputs. They place a JSON token after 900 other entries and use a long parameter on a JSON token. No older fixture contained those inputs.
 
-## Local performance comparison
+### Comparison rules for all groups
 
-To isolate the application, The same Chicago OSRM response was replayed via the Django test client. Both versions used PostgreSQL and Redis. Each version ran in eight processes, alternating the order of versions across pairs. Each process discarded one warm-up round, then measured six rounds of a cold road and plan followed by five cached POSTs. The cold measurements include parsing the recorded response and computing both modes. They exclude the public network.
+- Assert status for every step. All 202 application statuses still match. The separate UTF-8 transport probe changed from 500 to 400 as requested.
+- Compare decoded JSON objects and arrays, including all fields and numerical values, without a tolerance. Validate nonnegative `metadata.time_ms` separately. The fixed host, cache versions and deterministic IDs make it possible to compare the complete map URLs.
+- Compare rendered HTML and empty bodies directly, except for the explicitly listed query-limit cases. Check SQL counts, OSRM arguments and cache versions independently.
+- Compare `Retry-After` and redirect destinations when expected. Ignore header order, casing, server identity, automatic cache headers, content lengths, JSON whitespace and key order. FastAPI serves the static files directly. Different ETags, last-modified values and cache policies are possible.
+- No fixtures were deleted, regenerated from FastAPI, marked as expected failures or skipped. Tests against the live OSRM demo are separate from deterministic replay.
 
-| Median client time | Samples per version | V2.1 | V2.2 |
-| --- | ---: | ---: | ---: |
-| Cold road and plan | 48 | 85.79 ms | 79.96 ms |
-| Finished plan hit | 240 | 2.11 ms | 1.98 ms |
+## Schema differences
 
-In an earlier, smaller trial before moving a repeated subtraction outside the inner DP loop, the cold medians were 77.70 ms and 81.35 ms respectively. The order changed across runs. These results show comparable performance in this environment. They do not establish a speedup or predict production throughput.
+[Full sorted unified diff](docs/openapi.diff) compares the reference schema with the generated document. JSON object keys were sorted for readability. All three API paths and the field sets and required fields on `Trip`, `Plan` and `Stop` remain the same.
 
-## Other checks
+- FastAPI generates OpenAPI 3.1.0 operation IDs, descriptions, property titles, references and JSON Schema null unions. The reference fixture uses OpenAPI 3.0.3.
+- Decimal request fields advertise numeric or string input. Numeric limits and `multipleOf: 0.01` are retained. Pydantic serializes the defaults in the schema as `"10.00"` and `"3.00"`. The route still returns numeric MPG and budget values.
+- The generated components include typed geometry, metadata, summaries, comparison, health and error responses. Currency, coordinate accuracy and price source are constrained. The route documents 404, 405 and 406 as well as 400, 415, 422, 429 and 503. The 429 response documents `Retry-After`.
+- Validation returns 400. The 422 union describes only fuel gaps and unavailable routes. The map documents the path pattern, allowed mode, JSON mode error and HTML response. The schema and docs themselves stay outside the three business API paths.
 
-- **84 pytest tests passed**, including all 77 original tests. The independent solvers compare 5,000 greedy and 2,000 balanced cases. The seven new [walkthrough tests](tests/test_walkthrough.py) cover parsing, transaction rollback, duplicate workers, lock cleanup, tied prices, DP pruning and positive purchases.
-- All **11 Postman requests and 35 assertions** passed through Newman against the running API. The desktop Postman GUI was not used.
-- Chromium checks at desktop and phone widths covered the form, typo suggestions, map grouping, switching plans, stop popups, fit control, a virtual origin, a zero trip and a Swagger request. The route overlays and itinerary also worked with external tiles blocked.
-- Imported 6,626 stations from 8,151 rows with 620 non-US rows excluded, 905 duplicates removed and zero unmatched IDs. The PostgreSQL query example used a bitmap index scan on `station_bbox_idx` and returned 97 rows. A wide route may use another plan.
-- Validated the OpenAPI document with Swagger Parser, ran Ruff checks, checked Django migrations and validated the Compose configuration. The archive check covers clean extraction, Git integrity, bootstrap on a new database, repeat startup and pytest.
+## Sample runs
 
-## Limits
+A fixed synthetic Chicago to Los Angeles road with the bundled CSV yields $600.63 over 11 purchases in cheapest mode, $601.47 over 7 purchases in balanced mode, and $401.58 over 6 purchases with a 600-mile range, 15 MPG and $5 budget. All four variants in the socket check, including the fractional case, reuse one stubbed road.
 
-The original verification environment did not have Docker available. The container build, Compose networking, Redis 7 image and GitHub Actions were not verified in that run.
+A separate run using the public OSRM demo produced the following fields for Chicago to Los Angeles. The real road differs from the fixed test geometry. Live results can change as routing data changes.
 
-Station positions are city estimates and the CSV is a price snapshot. Detours, reserve fuel and time per stop are excluded. Balanced checks both the raw and rounded premium. Per-receipt rounding can still change the ranking of near-tied plans.
+```json
+{
+  "distance_miles": 2018.628025,
+  "comparison": {
+    "cheapest": {"total_cost": 612.26, "total_stops": 19},
+    "balanced": {"total_cost": 615.14, "total_stops": 8},
+    "stops_saved": 11,
+    "extra_cost": 2.88
+  }
+}
+```
+
+See [the full sample response](docs/live-route.json). Its map URL identifies a local cache snapshot and expires after an hour. Submit the trip on your own server to get a working link.
+
+### Selected command output
+
+```text
+$ docker compose up --build --wait
+bash: docker: command not found
+
+$ sh entrypoint.sh alembic check
+Loaded 6626 stations. Non-US rows: 620. Duplicate US rows: 905. Unmatched stations: 0.
+No new upgrade operations detected.
+
+$ python -m scripts.load_fuel_data --bootstrap
+Refreshed 0 station coordinates. Prices unchanged.
+
+$ python -m scripts.load_fuel_data --if-empty
+Stations already loaded.
+
+$ python -m pytest -q
+........................................................................ [ 61%]
+.............................................                            [100%]
+117 passed in 6.73s
+
+$ curl -fsS http://127.0.0.1:8000/api/health/
+{"status":"ok","postgresql":"ok","redis":"ok"}
+```
+
+The application logs omit the route names. The CLI output supplied here comes from local runs. The Postman console also includes the Node.js deprecation warning emitted by the installed Newman dependency.

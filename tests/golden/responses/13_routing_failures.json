@@ -1,0 +1,599 @@
+{
+  "timeout": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "95",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Could not reach the routing service. Try again later."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Could not reach the routing service. Try again later.\"}"
+  },
+  "offline": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "95",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Could not reach the routing service. Try again later."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Could not reach the routing service. Try again later.\"}"
+  },
+  "upstream_502": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "87",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service unavailable. Try again later."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service unavailable. Try again later.\"}"
+  },
+  "bad_code": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "84",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service returned an invalid route."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service returned an invalid route.\"}"
+  },
+  "bad_json": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "95",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Could not reach the routing service. Try again later."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Could not reach the routing service. Try again later.\"}"
+  },
+  "empty_routes": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "84",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service returned an invalid route."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service returned an invalid route.\"}"
+  },
+  "wrong_shape": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "84",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service returned an invalid route."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service returned an invalid route.\"}"
+  },
+  "invalid_point": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "84",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service returned an invalid route."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service returned an invalid route.\"}"
+  },
+  "wrong_type": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "84",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service returned an invalid route."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service returned an invalid route.\"}"
+  },
+  "negative_length": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "84",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service returned an invalid route."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service returned an invalid route.\"}"
+  },
+  "negative_duration": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "84",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service returned an invalid route."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service returned an invalid route.\"}"
+  },
+  "missing_time": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "84",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "routing_unavailable",
+      "detail": "Routing service returned an invalid route."
+    },
+    "raw_json": "{\"code\":\"routing_unavailable\",\"detail\":\"Routing service returned an invalid route.\"}"
+  },
+  "successful_retry": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "1579",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/1fe64abee9cd0eca8ac3c26ee526eb9a0f284dcc01cdd5ab899cb3df5c7c64d4/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 1,
+        "time_ms": 3.67
+      },
+      "optimization": "cheapest",
+      "total_cost": 32.25,
+      "total_stops": 1,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 5,
+          "name": "Origin & Co.",
+          "address": "I-55 / Exit 1",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.225,
+          "gallons_bought": 10.0,
+          "cost": 32.25,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 10.0,
+          "miles_to_next_stop": 100.0,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Milwaukee, WI",
+      "distance_miles": 100.0,
+      "duration_hours": 2.0,
+      "total_gallons": 10.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 32.25,
+          "total_stops": 1
+        },
+        "balanced": {
+          "total_cost": 32.25,
+          "total_stops": 1
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -87.75,
+            42.5
+          ],
+          [
+            -87.90647,
+            43.0389
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/1fe64abee9cd0eca8ac3c26ee526eb9a0f284dcc01cdd5ab899cb3df5c7c64d4/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":1,\"time_ms\":3.67},\"optimization\":\"cheapest\",\"total_cost\":32.25,\"total_stops\":1,\"stops\":[{\"stop_number\":1,\"station_id\":5,\"name\":\"Origin & Co.\",\"address\":\"I-55 / Exit 1\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.225,\"gallons_bought\":10.0,\"cost\":32.25,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":10.0,\"miles_to_next_stop\":100.0,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Milwaukee, WI\",\"distance_miles\":100.0,\"duration_hours\":2.0,\"total_gallons\":10.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":32.25,\"total_stops\":1},\"balanced\":{\"total_cost\":32.25,\"total_stops\":1},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-87.75,42.5],[-87.90647,43.0389]]}}"
+  }
+}

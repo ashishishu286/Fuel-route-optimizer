@@ -1,0 +1,141 @@
+{
+  "tied_prices_fractional": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "2114",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/e2c3be4c84b98dd3949b2439fc94cabdf295345c66747bb976fc62d649dccff9/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 1,
+        "time_ms": 2.87
+      },
+      "optimization": "cheapest",
+      "total_cost": 42.36,
+      "total_stops": 2,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 5,
+          "name": "Origin & Co.",
+          "address": "I-55 / Exit 1",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.225,
+          "gallons_bought": 7.365072998643148,
+          "cost": 23.75,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 7.365072998643148,
+          "miles_to_next_stop": 54.280588,
+          "reason": "Buy enough to reach a lower-priced stop."
+        },
+        {
+          "stop_number": 2,
+          "station_id": 6,
+          "name": "Midpoint",
+          "address": "I-55 / Exit 1",
+          "city": "Midway",
+          "state": "IL",
+          "latitude": 42.5,
+          "longitude": -87.75,
+          "mile_marker": 54.280588,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.0,
+          "gallons_bought": 6.203507055630936,
+          "cost": 18.61,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 6.203507055630936,
+          "miles_to_next_stop": 45.719847,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Milwaukee, WI",
+      "distance_miles": 100.000435,
+      "duration_hours": 2.053,
+      "total_gallons": 13.568580054274085,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 7.37,
+      "tank_capacity_gallons": 67.84260515603799,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 42.36,
+          "total_stops": 2
+        },
+        "balanced": {
+          "total_cost": 43.76,
+          "total_stops": 1
+        },
+        "stops_saved": 1,
+        "extra_cost": 1.4
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -87.75,
+            42.5
+          ],
+          [
+            -87.90647,
+            43.0389
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/e2c3be4c84b98dd3949b2439fc94cabdf295345c66747bb976fc62d649dccff9/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":1,\"time_ms\":2.87},\"optimization\":\"cheapest\",\"total_cost\":42.36,\"total_stops\":2,\"stops\":[{\"stop_number\":1,\"station_id\":5,\"name\":\"Origin & Co.\",\"address\":\"I-55 / Exit 1\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.225,\"gallons_bought\":7.365072998643148,\"cost\":23.75,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":7.365072998643148,\"miles_to_next_stop\":54.280588,\"reason\":\"Buy enough to reach a lower-priced stop.\"},{\"stop_number\":2,\"station_id\":6,\"name\":\"Midpoint\",\"address\":\"I-55 / Exit 1\",\"city\":\"Midway\",\"state\":\"IL\",\"latitude\":42.5,\"longitude\":-87.75,\"mile_marker\":54.280588,\"miles_off_route\":0.0,\"price_per_gallon\":3.0,\"gallons_bought\":6.203507055630936,\"cost\":18.61,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":6.203507055630936,\"miles_to_next_stop\":45.719847,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Milwaukee, WI\",\"distance_miles\":100.000435,\"duration_hours\":2.053,\"total_gallons\":13.568580054274085,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":7.37,\"tank_capacity_gallons\":67.84260515603799,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":42.36,\"total_stops\":2},\"balanced\":{\"total_cost\":43.76,\"total_stops\":1},\"stops_saved\":1,\"extra_cost\":1.4},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-87.75,42.5],[-87.90647,43.0389]]}}"
+  }
+}

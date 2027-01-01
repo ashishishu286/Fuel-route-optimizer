@@ -1,34 +1,32 @@
 from decimal import Decimal
-from io import StringIO
 
 import pytest
-from django.core.cache import cache
-from django.core.management import call_command
-from django.core.management.base import CommandError
+from sqlalchemy import func, select
 
-from planner.models import Station
+from app.database import SessionLocal
+from app.models import Station
+from app.services.trip_cache import cache, key
+from scripts.load_fuel_data import CommandError, load_fuel_data
 
-pytestmark = pytest.mark.usefixtures("isolated_cache")
+pytestmark = pytest.mark.usefixtures("db", "isolated_cache")
 
 
-@pytest.mark.django_db(transaction=True)
-def test_supplied_data_reload():
+def test_supplied_data_reload(capsys):
     for _ in range(2):
-        out = StringIO()
-        before = cache.get("prices-version")
-        call_command("load_fuel_data", stdout=out)
-        assert before != cache.get("prices-version")
+        before = cache.get(key("prices-version"))
+        load_fuel_data()
+        assert before != cache.get(key("prices-version"))
         assert (
             "Non-US rows: 620. Duplicate US rows: 905. Unmatched stations: 0"
-            in out.getvalue()
+            in capsys.readouterr().out
         )
-        assert Station.objects.count() == 6626
-        assert not Station.objects.filter(state="ON").exists()
-        assert Station.objects.get(pk=1653).price == Decimal("3.569")
+        with SessionLocal() as session:
+            assert session.scalar(select(func.count()).select_from(Station)) == 6626
+            assert session.scalar(select(Station).filter_by(state="ON")) is None
+            assert session.get(Station, 1653).price == Decimal("3.569")
 
 
-@pytest.mark.django_db
-def test_bad_load_preserves_data_and_reports_unknown(tmp_path):
+def test_bad_load_preserves_data_and_reports_unknown(tmp_path, capsys):
     header = (
         "OPIS Truckstop ID,Truckstop Name,Address,City,State,Rack ID,Retail Price\n"
     )
@@ -36,29 +34,33 @@ def test_bad_load_preserves_data_and_reports_unknown(tmp_path):
     path.write_text(
         header + "1,First,US-50, Chicago ,IL,0,3\n2,Other,US-50,Unknownville,IL,0,3\n"
     )
-    err = StringIO()
-    call_command("load_fuel_data", file=str(path), stderr=err)
-    assert "Unknownville" in err.getvalue()
+    load_fuel_data(file=path)
+    assert "Unknownville" in capsys.readouterr().err
     path.write_text(header + "3,Invalid,US-50,Chicago,IL,0,NaN\n")
     with pytest.raises(CommandError):
-        call_command("load_fuel_data", file=str(path))
-    assert Station.objects.get().opis_id == 1
+        load_fuel_data(file=path)
+    with SessionLocal() as session:
+        assert session.scalars(select(Station.opis_id)).one() == 1
 
 
-@pytest.mark.django_db(transaction=True)
-def test_upgrade_corrects_v1_station_preserving_custom_price():
-    s = Station.objects.create(
-        pk=69057,
+def test_upgrade_corrects_v1_station_preserving_custom_price(add_station):
+    add_station(
+        opis_id=69057,
         city="Fairfield",
         state="IL",
-        price="4.179",
+        price=Decimal("4.179"),
         latitude=42.21919,
         longitude=-88.06147,
     )
-    call_command("load_fuel_data", bootstrap=True)
-    s.refresh_from_db()
-    assert abs(s.latitude - 38.38) < 0.05 and s.price == Decimal("4.179")
-    version = cache.get("prices-version")
+    load_fuel_data(bootstrap=True)
+    with SessionLocal() as session:
+        s = session.get(Station, 69057)
+        assert abs(s.latitude - 38.38) < 0.05 and s.price == Decimal("4.179")
+    version = cache.get(key("prices-version"))
     assert version
-    call_command("load_fuel_data", bootstrap=True)
-    assert cache.get("prices-version") == version and Station.objects.count() == 1
+    load_fuel_data(bootstrap=True)
+    with SessionLocal() as session:
+        assert (
+            cache.get(key("prices-version")) == version
+            and session.scalar(select(func.count()).select_from(Station)) == 1
+        )

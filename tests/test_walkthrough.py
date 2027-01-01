@@ -1,28 +1,30 @@
-"""Short examples for LEARN.md. Run with pytest -v tests/test_walkthrough.py."""
-
+import json
 from decimal import Decimal
 from unittest.mock import Mock
 
 import numpy as np
 import pytest
-from django.core.cache import cache, caches
-from django.core.management import call_command
-from django.db import IntegrityError
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 
-from planner.models import Station
-from planner.serializers import RouteSerializer
-from planner.services import routing, trip_cache
-from planner.services.balanced import advance_layer, useful_arrivals
-from planner.services.optimizer import Offer, optimize
-from planner.services.places import resolve
+from app.database import SessionLocal
+from app.models import Station
+from app.schemas import Trip, resolve_places
+from app.services import routing, trip_cache
+from app.services.balanced import advance_layer, useful_arrivals
+from app.services.optimizer import Offer, optimize
+from app.services.places import resolve
+from app.services.trip_cache import cache, key
+from scripts.load_fuel_data import load_fuel_data
 
 
-def test_serializer_turns_strings_into_places_without_sql():
-    serializer = RouteSerializer(
-        data={"start": " chicago, il ", "finish": "Milwaukee, WI"}
-    )
-    assert serializer.is_valid(), serializer.errors
-    trip = serializer.validated_data
+def test_serializer_turns_strings_into_places_without_sql(assert_num_queries):
+    with assert_num_queries(0):
+        body = Trip.model_validate(
+            {"start": " chicago, il ", "finish": "Milwaukee, WI"}
+        )
+        assert isinstance(body, Trip)
+        trip = resolve_places(body.model_dump())
 
     assert trip["start"].label == "Chicago, IL"
     assert trip["start"].coords == (-87.65005, 41.85003)
@@ -31,9 +33,10 @@ def test_serializer_turns_strings_into_places_without_sql():
     assert trip["optimization"] == "cheapest"
 
 
-@pytest.mark.django_db(transaction=True)
-def test_failed_import_keeps_old_station_and_price_version(isolated_cache, tmp_path):
-    Station.objects.create(pk=1, latitude=41, longitude=-88, price=3)
+def test_failed_import_keeps_old_station_and_price_version(
+    isolated_cache, tmp_path, add_station
+):
+    add_station(opis_id=1, latitude=41, longitude=-88, price=3)
     old_version = trip_cache.price_version()
     # The duplicate filter accepts this new ID but the positive integer column
     # rejects it during the SQL insert, after the old rows have been deleted.
@@ -43,8 +46,9 @@ def test_failed_import_keeps_old_station_and_price_version(isolated_cache, tmp_p
         "-1,Example,I-55,Chicago,IL,0,4.00\n"
     )
     with pytest.raises(IntegrityError):
-        call_command("load_fuel_data", file=str(source))
-    assert Station.objects.get().pk == 1
+        load_fuel_data(file=source)
+    with SessionLocal() as db:
+        assert db.scalars(select(Station.opis_id)).one() == 1
     assert trip_cache.price_version() == old_version
 
 
@@ -55,16 +59,19 @@ def test_second_read_catches_another_workers_result(isolated_cache, monkeypatch)
     monkeypatch.setattr(routing, "get_route", fetch)
 
     # Simulate a worker publishing the road between our first read and lock.
-    original_add = cache.add
+    original_lock = cache.lock
 
-    def claim_after_other_worker(key, *args, **kwargs):
-        cache.set("route:demo", road)
-        return original_add(key, *args, **kwargs)
+    def claim_after_other_worker(name, *args, **kwargs):
+        cache.set(
+            key("route:demo"),
+            json.dumps([str(road.miles), road.points.tolist(), road.duration_hours]),
+        )
+        return original_lock(name, *args, **kwargs)
 
-    monkeypatch.setattr(caches["default"], "add", claim_after_other_worker)
+    monkeypatch.setattr(cache, "lock", claim_after_other_worker)
     result, calls = trip_cache.load_route("demo", start, finish)
     assert result.miles == 100 and calls == 0
-    assert cache.get("pending:route:demo") is None
+    assert cache.get(key("pending:route:demo")) is None
     fetch.assert_not_called()
 
 
@@ -74,8 +81,8 @@ def test_routing_failure_releases_the_per_road_lock(isolated_cache, monkeypatch)
     monkeypatch.setattr(routing, "get_route", fetch)
     with pytest.raises(routing.RoutingUnavailable):
         trip_cache.load_route("demo", start, finish)
-    assert cache.get("pending:route:demo") is None
-    assert cache.get("route:demo") is None
+    assert cache.get(key("pending:route:demo")) is None
+    assert cache.get(key("route:demo")) is None
 
 
 def test_greedy_tie_prefers_the_farther_reachable_pump():

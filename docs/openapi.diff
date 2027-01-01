@@ -1,0 +1,1029 @@
+--- Reference OpenAPI 3.0.3 schema
++++ Generated OpenAPI 3.1.0 schema
+@@ -1,254 +1,450 @@
+ {
+   "components": {
+     "schemas": {
++      "BusyError": {
++        "properties": {
++          "code": {
++            "const": "busy",
++            "title": "Code",
++            "type": "string"
++          },
++          "detail": {
++            "title": "Detail",
++            "type": "string"
++          }
++        },
++        "required": [
++          "code",
++          "detail"
++        ],
++        "title": "BusyError",
++        "type": "object"
++      },
++      "Comparison": {
++        "properties": {
++          "balanced": {
++            "$ref": "#/components/schemas/Summary"
++          },
++          "cheapest": {
++            "$ref": "#/components/schemas/Summary"
++          },
++          "extra_cost": {
++            "title": "Extra Cost",
++            "type": "number"
++          },
++          "stops_saved": {
++            "title": "Stops Saved",
++            "type": "integer"
++          }
++        },
++        "required": [
++          "cheapest",
++          "balanced",
++          "stops_saved",
++          "extra_cost"
++        ],
++        "title": "Comparison",
++        "type": "object"
++      },
++      "Detail": {
++        "properties": {
++          "detail": {
++            "title": "Detail",
++            "type": "string"
++          }
++        },
++        "required": [
++          "detail"
++        ],
++        "title": "Detail",
++        "type": "object"
++      },
++      "FuelGapError": {
++        "properties": {
++          "code": {
++            "const": "fuel_gap",
++            "title": "Code",
++            "type": "string"
++          },
++          "detail": {
++            "title": "Detail",
++            "type": "string"
++          },
++          "from_mile": {
++            "title": "From Mile",
++            "type": "number"
++          },
++          "to_mile": {
++            "title": "To Mile",
++            "type": "number"
++          }
++        },
++        "required": [
++          "code",
++          "detail",
++          "from_mile",
++          "to_mile"
++        ],
++        "title": "FuelGapError",
++        "type": "object"
++      },
++      "Geometry": {
++        "properties": {
++          "coordinates": {
++            "anyOf": [
++              {
++                "items": {
++                  "maxItems": 2,
++                  "minItems": 2,
++                  "prefixItems": [
++                    {
++                      "type": "number"
++                    },
++                    {
++                      "type": "number"
++                    }
++                  ],
++                  "type": "array"
++                },
++                "type": "array"
++              },
++              {
++                "maxItems": 2,
++                "minItems": 2,
++                "prefixItems": [
++                  {
++                    "type": "number"
++                  },
++                  {
++                    "type": "number"
++                  }
++                ],
++                "type": "array"
++              }
++            ],
++            "title": "Coordinates"
++          },
++          "type": {
++            "enum": [
++              "LineString",
++              "Point"
++            ],
++            "title": "Type",
++            "type": "string"
++          }
++        },
++        "required": [
++          "type",
++          "coordinates"
++        ],
++        "title": "Geometry",
++        "type": "object"
++      },
++      "Health": {
++        "properties": {
++          "postgresql": {
++            "enum": [
++              "ok",
++              "empty",
++              "unavailable"
++            ],
++            "title": "Postgresql",
++            "type": "string"
++          },
++          "redis": {
++            "enum": [
++              "ok",
++              "unavailable"
++            ],
++            "title": "Redis",
++            "type": "string"
++          },
++          "status": {
++            "enum": [
++              "ok",
++              "unavailable"
++            ],
++            "title": "Status",
++            "type": "string"
++          }
++        },
++        "required": [
++          "status",
++          "postgresql",
++          "redis"
++        ],
++        "title": "Health",
++        "type": "object"
++      },
++      "Metadata": {
++        "properties": {
++          "cache_hit": {
++            "title": "Cache Hit",
++            "type": "boolean"
++          },
++          "external_calls": {
++            "title": "External Calls",
++            "type": "integer"
++          },
++          "time_ms": {
++            "title": "Time Ms",
++            "type": "number"
++          }
++        },
++        "required": [
++          "cache_hit",
++          "external_calls",
++          "time_ms"
++        ],
++        "title": "Metadata",
++        "type": "object"
++      },
++      "NoRouteError": {
++        "properties": {
++          "code": {
++            "const": "no_route",
++            "title": "Code",
++            "type": "string"
++          },
++          "detail": {
++            "title": "Detail",
++            "type": "string"
++          }
++        },
++        "required": [
++          "code",
++          "detail"
++        ],
++        "title": "NoRouteError",
++        "type": "object"
++      },
+       "Plan": {
+         "properties": {
+           "assumptions": {
+             "items": {
+               "type": "string"
+             },
++            "title": "Assumptions",
+             "type": "array"
+           },
+           "attribution": {
++            "title": "Attribution",
+             "type": "string"
+           },
+           "comparison": {
+-            "properties": {
+-              "balanced": {
+-                "properties": {
+-                  "total_cost": {
+-                    "type": "number"
+-                  },
+-                  "total_stops": {
+-                    "type": "integer"
+-                  }
+-                },
+-                "required": [
+-                  "total_cost",
+-                  "total_stops"
+-                ],
+-                "type": "object"
+-              },
+-              "cheapest": {
+-                "properties": {
+-                  "total_cost": {
+-                    "type": "number"
+-                  },
+-                  "total_stops": {
+-                    "type": "integer"
+-                  }
+-                },
+-                "required": [
+-                  "total_cost",
+-                  "total_stops"
+-                ],
+-                "type": "object"
+-              },
+-              "extra_cost": {
+-                "type": "number"
+-              },
+-              "stops_saved": {
+-                "type": "integer"
+-              }
+-            },
+-            "required": [
+-              "cheapest",
+-              "balanced",
+-              "stops_saved",
+-              "extra_cost"
+-            ],
+-            "type": "object"
++            "$ref": "#/components/schemas/Comparison"
+           },
+           "coordinate_accuracy": {
++            "const": "city_level",
++            "title": "Coordinate Accuracy",
+             "type": "string"
+           },
+           "currency": {
++            "const": "USD",
++            "title": "Currency",
+             "type": "string"
+           },
+           "distance_miles": {
++            "title": "Distance Miles",
+             "type": "number"
+           },
+           "duration_hours": {
++            "title": "Duration Hours",
+             "type": "number"
+           },
+           "finish": {
++            "title": "Finish",
+             "type": "string"
+           },
+           "map_url": {
+-            "format": "uri",
++            "title": "Map Url",
+             "type": "string"
+           },
+           "max_extra_cost": {
++            "title": "Max Extra Cost",
+             "type": "number"
+           },
+           "metadata": {
+-            "properties": {
+-              "cache_hit": {
+-                "type": "boolean"
+-              },
+-              "external_calls": {
+-                "type": "integer"
+-              },
+-              "time_ms": {
+-                "type": "number"
+-              }
+-            },
+-            "required": [
+-              "cache_hit",
+-              "external_calls",
+-              "time_ms"
+-            ],
+-            "type": "object"
++            "$ref": "#/components/schemas/Metadata"
+           },
+           "mpg": {
++            "title": "Mpg",
+             "type": "number"
+           },
+           "optimization": {
+-            "default": "cheapest",
+             "enum": [
+               "cheapest",
+               "balanced"
+             ],
++            "title": "Optimization",
+             "type": "string"
+           },
+           "range_miles": {
++            "title": "Range Miles",
+             "type": "integer"
+           },
+           "route_geojson": {
+-            "properties": {
+-              "coordinates": {
+-                "oneOf": [
+-                  {
+-                    "items": {
+-                      "type": "number"
+-                    },
+-                    "maxItems": 2,
+-                    "minItems": 2,
+-                    "type": "array"
+-                  },
+-                  {
+-                    "items": {
+-                      "items": {
+-                        "type": "number"
+-                      },
+-                      "maxItems": 2,
+-                      "minItems": 2,
+-                      "type": "array"
+-                    },
+-                    "minItems": 2,
+-                    "type": "array"
+-                  }
+-                ]
+-              },
+-              "type": {
+-                "enum": [
+-                  "LineString",
+-                  "Point"
+-                ],
+-                "type": "string"
+-              }
+-            },
+-            "required": [
+-              "type",
+-              "coordinates"
+-            ],
+-            "type": "object"
++            "$ref": "#/components/schemas/Geometry"
+           },
+           "start": {
++            "title": "Start",
+             "type": "string"
+           },
+           "stops": {
+             "items": {
+               "$ref": "#/components/schemas/Stop"
+             },
++            "title": "Stops",
+             "type": "array"
+           },
+           "tank_capacity_gallons": {
++            "title": "Tank Capacity Gallons",
+             "type": "number"
+           },
+           "total_cost": {
++            "description": "Sum of individually rounded purchase costs in USD.",
++            "title": "Total Cost",
+             "type": "number"
+           },
+           "total_gallons": {
++            "title": "Total Gallons",
+             "type": "number"
+           },
+           "total_stops": {
++            "description": "Positive fuel purchases, including the first fill.",
++            "title": "Total Stops",
+             "type": "integer"
+           }
+         },
+         "required": [
+           "map_url",
++          "metadata",
++          "optimization",
++          "total_cost",
++          "total_stops",
++          "stops",
+           "start",
+           "finish",
+-          "optimization",
+-          "metadata",
+-          "comparison",
++          "distance_miles",
++          "duration_hours",
++          "total_gallons",
++          "currency",
+           "range_miles",
+           "mpg",
+           "tank_capacity_gallons",
+           "coordinate_accuracy",
+           "max_extra_cost",
+-          "distance_miles",
+-          "duration_hours",
+-          "total_gallons",
+-          "currency",
+-          "total_cost",
+-          "total_stops",
+-          "stops",
++          "comparison",
+           "assumptions",
+           "attribution",
+           "route_geojson"
+         ],
++        "title": "Plan",
++        "type": "object"
++      },
++      "ServiceError": {
++        "properties": {
++          "code": {
++            "enum": [
++              "routing_unavailable",
++              "data_unavailable"
++            ],
++            "title": "Code",
++            "type": "string"
++          },
++          "detail": {
++            "title": "Detail",
++            "type": "string"
++          }
++        },
++        "required": [
++          "code",
++          "detail"
++        ],
++        "title": "ServiceError",
+         "type": "object"
+       },
+       "Stop": {
+         "properties": {
+           "address": {
+-            "nullable": true,
+-            "type": "string"
++            "anyOf": [
++              {
++                "type": "string"
++              },
++              {
++                "type": "null"
++              }
++            ],
++            "title": "Address"
+           },
+           "arrival_gallons": {
++            "title": "Arrival Gallons",
+             "type": "number"
+           },
+           "city": {
+-            "nullable": true,
+-            "type": "string"
++            "anyOf": [
++              {
++                "type": "string"
++              },
++              {
++                "type": "null"
++              }
++            ],
++            "title": "City"
+           },
+           "cost": {
++            "title": "Cost",
+             "type": "number"
+           },
+           "departure_gallons": {
++            "title": "Departure Gallons",
+             "type": "number"
+           },
+           "estimated_price": {
++            "title": "Estimated Price",
+             "type": "boolean"
+           },
+           "gallons_bought": {
++            "title": "Gallons Bought",
+             "type": "number"
+           },
+           "latitude": {
++            "title": "Latitude",
+             "type": "number"
+           },
+           "longitude": {
++            "title": "Longitude",
+             "type": "number"
+           },
+           "lowest_price": {
++            "title": "Lowest Price",
+             "type": "boolean"
+           },
+           "mile_marker": {
++            "title": "Mile Marker",
+             "type": "number"
+           },
+           "miles_off_route": {
+-            "nullable": true,
+-            "type": "number"
++            "anyOf": [
++              {
++                "type": "number"
++              },
++              {
++                "type": "null"
++              }
++            ],
++            "title": "Miles Off Route"
+           },
+           "miles_to_next_stop": {
++            "title": "Miles To Next Stop",
+             "type": "number"
+           },
+           "name": {
++            "title": "Name",
+             "type": "string"
+           },
+           "price_per_gallon": {
++            "title": "Price Per Gallon",
+             "type": "number"
+           },
+           "price_source": {
+@@ -258,19 +454,37 @@
+               "state",
+               "national"
+             ],
++            "title": "Price Source",
+             "type": "string"
+           },
+           "reason": {
++            "title": "Reason",
+             "type": "string"
+           },
+           "state": {
+-            "type": "string"
++            "anyOf": [
++              {
++                "type": "string"
++              },
++              {
++                "type": "null"
++              }
++            ],
++            "title": "State"
+           },
+           "station_id": {
+-            "nullable": true,
+-            "type": "integer"
++            "anyOf": [
++              {
++                "type": "integer"
++              },
++              {
++                "type": "null"
++              }
++            ],
++            "title": "Station Id"
+           },
+           "stop_number": {
++            "title": "Stop Number",
+             "type": "integer"
+           }
+         },
+@@ -296,6 +510,25 @@
+           "miles_to_next_stop",
+           "reason"
+         ],
++        "title": "Stop",
++        "type": "object"
++      },
++      "Summary": {
++        "properties": {
++          "total_cost": {
++            "title": "Total Cost",
++            "type": "number"
++          },
++          "total_stops": {
++            "title": "Total Stops",
++            "type": "integer"
++          }
++        },
++        "required": [
++          "total_cost",
++          "total_stops"
++        ],
++        "title": "Summary",
+         "type": "object"
+       },
+       "Trip": {
+@@ -310,24 +543,42 @@
+         },
+         "properties": {
+           "finish": {
+-            "description": "City, ST or latitude,longitude in a US state or DC.",
++            "description": "US city, ST or latitude,longitude",
+             "maxLength": 120,
++            "title": "Finish",
+             "type": "string"
+           },
+           "max_extra_cost": {
+-            "default": 3,
+-            "description": "Maximum extra USD over cheapest for the balanced plan.",
+-            "maximum": 1000,
+-            "minimum": 0,
+-            "multipleOf": 0.01,
+-            "type": "number"
++            "anyOf": [
++              {
++                "maximum": 1000.0,
++                "minimum": 0.0,
++                "multipleOf": 0.01,
++                "type": "number"
++              },
++              {
++                "type": "string"
++              }
++            ],
++            "default": "3.00",
++            "description": "Extra USD allowed for fewer purchases, up to two decimal places.",
++            "title": "Max Extra Cost"
+           },
+           "mpg": {
+-            "default": 10,
+-            "maximum": 100,
+-            "minimum": 1,
+-            "multipleOf": 0.01,
+-            "type": "number"
++            "anyOf": [
++              {
++                "maximum": 100.0,
++                "minimum": 1.0,
++                "multipleOf": 0.01,
++                "type": "number"
++              },
++              {
++                "type": "string"
++              }
++            ],
++            "default": "10.00",
++            "description": "Miles per US gallon, up to two decimal places.",
++            "title": "Mpg"
+           },
+           "optimization": {
+             "default": "cheapest",
+@@ -335,17 +586,20 @@
+               "cheapest",
+               "balanced"
+             ],
++            "title": "Optimization",
+             "type": "string"
+           },
+           "range_miles": {
+             "default": 500,
+-            "maximum": 1500,
+-            "minimum": 50,
++            "maximum": 1500.0,
++            "minimum": 50.0,
++            "title": "Range Miles",
+             "type": "integer"
+           },
+           "start": {
+-            "description": "City, ST or latitude,longitude in a US state or DC.",
++            "description": "US city, ST or latitude,longitude",
+             "maxLength": 120,
++            "title": "Start",
+             "type": "string"
+           }
+         },
+@@ -353,71 +607,41 @@
+           "start",
+           "finish"
+         ],
++        "title": "Trip",
+         "type": "object"
+       }
+     }
+   },
+   "info": {
+-    "description": "Plan fuel purchases on a US driving route. Select Try it out to send a request. Prices come from a CSV snapshot. Locations are city estimates. Allow at least one second between new routes.",
++    "description": "Compare fuel purchases on a US driving route. Prices are a snapshot and locations are city estimates.",
+     "title": "Fuel Route",
+     "version": "2.2.0"
+   },
+-  "openapi": "3.0.3",
++  "openapi": "3.1.0",
+   "paths": {
+     "/api/health/": {
+       "get": {
++        "operationId": "health_api_health__get",
+         "responses": {
+           "200": {
+             "content": {
+               "application/json": {
+                 "schema": {
+-                  "properties": {
+-                    "postgresql": {
+-                      "type": "string"
+-                    },
+-                    "redis": {
+-                      "type": "string"
+-                    },
+-                    "status": {
+-                      "type": "string"
+-                    }
+-                  },
+-                  "required": [
+-                    "status",
+-                    "postgresql",
+-                    "redis"
+-                  ],
+-                  "type": "object"
+-                }
+-              }
+-            },
+-            "description": "Ready"
++                  "$ref": "#/components/schemas/Health"
++                }
++              }
++            },
++            "description": "Successful Response"
+           },
+           "503": {
+             "content": {
+               "application/json": {
+                 "schema": {
+-                  "properties": {
+-                    "postgresql": {
+-                      "type": "string"
+-                    },
+-                    "redis": {
+-                      "type": "string"
+-                    },
+-                    "status": {
+-                      "type": "string"
+-                    }
+-                  },
+-                  "required": [
+-                    "status",
+-                    "postgresql",
+-                    "redis"
+-                  ],
+-                  "type": "object"
+-                }
+-              }
+-            },
+-            "description": "Unavailable"
++                  "$ref": "#/components/schemas/Health"
++                }
++              }
++            },
++            "description": "Service Unavailable"
+           }
+         },
+         "summary": "Check the station table and Redis"
+@@ -425,7 +649,8 @@
+     },
+     "/api/route/": {
+       "post": {
+-        "description": "Cheapest minimizes unrounded fuel cost. Balanced seeks fewer purchases under the supplied budget. Both share one cached map. Trip duration excludes stops and detours.",
++        "description": "Cheapest minimizes unrounded cost. Balanced seeks fewer purchases within the extra budget.",
++        "operationId": "route_api_route__post",
+         "requestBody": {
+           "content": {
+             "application/json": {
+@@ -445,22 +670,133 @@
+                 }
+               }
+             },
+-            "description": "Selected plan and comparison"
++            "description": "Successful Response"
+           },
+           "400": {
+-            "description": "Invalid input, unknown place or out-of-US coordinate"
++            "content": {
++              "application/json": {
++                "schema": {
++                  "anyOf": [
++                    {
++                      "additionalProperties": {
++                        "items": {
++                          "type": "string"
++                        },
++                        "type": "array"
++                      },
++                      "type": "object"
++                    },
++                    {
++                      "$ref": "#/components/schemas/Detail"
++                    }
++                  ],
++                  "title": "Response 400 Route Api Route  Post"
++                }
++              }
++            },
++            "description": "Invalid input or JSON"
++          },
++          "404": {
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/Detail"
++                }
++              }
++            },
++            "description": "Unsupported format"
++          },
++          "405": {
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/Detail"
++                }
++              }
++            },
++            "description": "Unsupported method"
++          },
++          "406": {
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/Detail"
++                }
++              }
++            },
++            "description": "JSON response not accepted"
+           },
+           "415": {
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/Detail"
++                }
++              }
++            },
+             "description": "JSON required"
+           },
+           "422": {
+-            "description": "No road route or insufficient range between stations"
++            "content": {
++              "application/json": {
++                "schema": {
++                  "anyOf": [
++                    {
++                      "$ref": "#/components/schemas/FuelGapError"
++                    },
++                    {
++                      "$ref": "#/components/schemas/NoRouteError"
++                    }
++                  ],
++                  "title": "Response 422 Route Api Route  Post"
++                }
++              }
++            },
++            "description": "Fuel gap or no driving route"
+           },
+           "429": {
+-            "description": "Client limit reached or routing slot busy. Observe Retry-After."
++            "content": {
++              "application/json": {
++                "schema": {
++                  "anyOf": [
++                    {
++                      "$ref": "#/components/schemas/BusyError"
++                    },
++                    {
++                      "$ref": "#/components/schemas/Detail"
++                    }
++                  ],
++                  "title": "Response 429 Route Api Route  Post"
++                }
++              }
++            },
++            "description": "Client limit or router busy",
++            "headers": {
++              "Retry-After": {
++                "description": "Seconds to wait",
++                "schema": {
++                  "type": "integer"
++                }
++              }
++            }
+           },
+           "503": {
+-            "description": "Routing, cache or station data unavailable"
++            "content": {
++              "application/json": {
++                "schema": {
++                  "anyOf": [
++                    {
++                      "$ref": "#/components/schemas/ServiceError"
++                    },
++                    {
++                      "$ref": "#/components/schemas/Detail"
++                    }
++                  ],
++                  "title": "Response 503 Route Api Route  Post"
++                }
++              }
++            },
++            "description": "Routing, station data or cache unavailable"
+           }
+         },
+         "summary": "Calculate a route and compare two purchase plans"
+@@ -468,6 +804,7 @@
+     },
+     "/api/route/{plan_id}/map/": {
+       "get": {
++        "operationId": "route_map_api_route__plan_id__map__get",
+         "parameters": [
+           {
+             "in": "path",
+@@ -475,18 +812,21 @@
+             "required": true,
+             "schema": {
+               "pattern": "^[0-9a-f]{64}$",
++              "title": "Plan Id",
+               "type": "string"
+             }
+           },
+           {
+             "in": "query",
+             "name": "optimization",
++            "required": false,
+             "schema": {
+               "default": "cheapest",
+               "enum": [
+                 "cheapest",
+                 "balanced"
+               ],
++              "title": "Optimization",
+               "type": "string"
+             }
+           }
+@@ -500,19 +840,39 @@
+                 }
+               }
+             },
+-            "description": "Interactive itinerary"
++            "description": "Successful Response"
+           },
+           "400": {
+-            "description": "Invalid mode"
++            "content": {
++              "application/json": {
++                "schema": {
++                  "properties": {
++                    "detail": {
++                      "title": "Detail",
++                      "type": "string"
++                    }
++                  },
++                  "required": [
++                    "detail"
++                  ],
++                  "title": "Detail",
++                  "type": "object"
++                }
++              }
++            },
++            "description": "Unknown optimization mode"
+           },
+           "404": {
+-            "description": "Unknown or expired plan"
++            "description": "Unknown or expired map"
++          },
++          "4XX": {
++            "description": "Other client errors"
+           },
+           "503": {
+-            "description": "Redis unavailable"
+-          }
+-        },
+-        "summary": "Open a cached map in your browser"
++            "description": "Cache unavailable"
++          }
++        },
++        "summary": "Open a cached itinerary"
+       }
+     }
+   }

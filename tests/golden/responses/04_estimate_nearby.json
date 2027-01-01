@@ -1,0 +1,136 @@
+{
+  "nearby_estimate": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "1658",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 2,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/1fe64abee9cd0eca8ac3c26ee526eb9a0f284dcc01cdd5ab899cb3df5c7c64d4/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 1,
+        "time_ms": 4.71
+      },
+      "optimization": "cheapest",
+      "total_cost": 32.25,
+      "total_stops": 1,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": null,
+          "name": "Estimated origin fuel",
+          "address": null,
+          "city": null,
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": null,
+          "price_per_gallon": 3.22500002,
+          "gallons_bought": 10.0,
+          "cost": 32.25,
+          "estimated_price": true,
+          "price_source": "nearby",
+          "lowest_price": false,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 10.0,
+          "miles_to_next_stop": 100.0,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Milwaukee, WI",
+      "distance_miles": 100.0,
+      "duration_hours": 2.0,
+      "total_gallons": 10.0,
+      "currency": "USD",
+      "range_miles": 500,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 50.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 32.25,
+          "total_stops": 1
+        },
+        "balanced": {
+          "total_cost": 32.25,
+          "total_stops": 1
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only.",
+        "No starting station found. Origin fuel uses the mean price within 50 miles."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -87.75,
+            42.5
+          ],
+          [
+            -87.90647,
+            43.0389
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/1fe64abee9cd0eca8ac3c26ee526eb9a0f284dcc01cdd5ab899cb3df5c7c64d4/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":1,\"time_ms\":4.71},\"optimization\":\"cheapest\",\"total_cost\":32.25,\"total_stops\":1,\"stops\":[{\"stop_number\":1,\"station_id\":null,\"name\":\"Estimated origin fuel\",\"address\":null,\"city\":null,\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":null,\"price_per_gallon\":3.22500002,\"gallons_bought\":10.0,\"cost\":32.25,\"estimated_price\":true,\"price_source\":\"nearby\",\"lowest_price\":false,\"arrival_gallons\":0.0,\"departure_gallons\":10.0,\"miles_to_next_stop\":100.0,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Milwaukee, WI\",\"distance_miles\":100.0,\"duration_hours\":2.0,\"total_gallons\":10.0,\"currency\":\"USD\",\"range_miles\":500,\"mpg\":10.0,\"tank_capacity_gallons\":50.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":32.25,\"total_stops\":1},\"balanced\":{\"total_cost\":32.25,\"total_stops\":1},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\",\"No starting station found. Origin fuel uses the mean price within 50 miles.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-87.75,42.5],[-87.90647,43.0389]]}}"
+  },
+  "nearby_map": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "15150",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "html",
+    "body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Chicago, IL to Milwaukee, WI · Fuel Route</title>\n  <link rel=\"stylesheet\" href=\"/leaflet/leaflet.css\"\n        integrity=\"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=\" crossorigin=\"\">\n  <style>* { box-sizing: border-box }\n:root { --ink:#102e29; --pine:#006552; --accent:#cdf476; --muted:#546961 }\nbody { margin:0; color:var(--ink); font:14px/1.4 system-ui,sans-serif; font-variant-numeric:tabular-nums }\nheader { display:flex; align-items:center; gap:12px; padding:0 26px; height:64px; background:var(--ink); color:white }\nheader svg { color:var(--accent) }\nheader strong { font-size:21px; letter-spacing:-.6px }\nheader span { margin-left:auto; font-size:13px; color:#d7e6dd }\nmain { height:calc(100dvh - 64px); display:grid; grid-template-columns:min(450px,46vw) 1fr }\naside { min-height:0; display:flex; flex-direction:column; z-index:2; box-shadow:2px 0 14px #112c2514 }\n.summary { padding:24px; border-bottom:1px solid #d9e2dc }\nh1,h2,dl,dd,ol,p { margin:0 }\nh1 { font-size:22px; letter-spacing:-.8px; line-height:1.35; text-wrap:balance }\nh1 span { color:var(--pine) }\ndl { display:flex; justify-content:space-between; margin-top:14px; gap:12px; flex-wrap:wrap }\ndt { font-size:12px; color:var(--muted); font-weight:500 }\ndd { font-size:clamp(16px,1.45vw,20px); font-weight:660; letter-spacing:-.5px }\ndl div:first-child dd { color:var(--pine) }\n.itinerary { padding:20px 0; overflow:auto; scrollbar-width:thin }\nh2 { padding:0 24px; font-size:17px; letter-spacing:-.3px }\nh2 span { background:#e0f0e8; color:var(--pine); padding:2px 8px; font-size:13px; border-radius:10px; margin-left:4px }\np { color:var(--muted); font-size:13px; margin:4px 24px 12px }\n.warning { color:#784600; background:#fff4d7; padding:10px }\nol { list-style:none; padding:0 }\nli { position:relative }\nli:not(:last-child)::before { content:\"\"; position:absolute; left:37px; top:38px; bottom:-24px; width:2px; background:#d4e2dc; pointer-events:none }\nbutton { color:inherit; background:white; cursor:pointer; font:inherit; border:0 }\nbutton:focus-visible { outline:3px solid var(--pine); outline-offset:-3px }\n.stop { width:100%; display:flex; gap:14px; align-items:flex-start; padding:16px 24px; text-align:left }\n.stop:hover,.stop[aria-pressed=true] { background:#f0f7f2 }\n.number,.pin { background:var(--pine); color:white; font-size:13px; font-weight:700; border-radius:50%; display:grid; place-items:center; width:28px; height:28px; flex:none; position:relative }\n.place,.amount { display:grid; gap:3px; min-width:0 }\n.place span { font-size:13px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; color:var(--muted) }\n.amount { margin-left:auto; text-align:right; white-space:nowrap; flex:none }\nsmall { font-size:12px; color:var(--muted) }\nfooter { font-size:12px; color:var(--muted); margin:16px 24px 0 }\na { color:var(--pine) }\n.canvas { position:relative; min-height:0 }\n#map { position:absolute; inset:0; background:#e4ece7; font-family:inherit }\n#fit,#offline { z-index:500; position:absolute; left:18px; top:18px; padding:10px 14px; border-radius:7px; box-shadow:0 1px 8px #122d2330; background:white }\n#fit { display:flex; align-items:center; gap:9px; font-weight:600 }\n#offline { top:auto; bottom:35px; font-size:12px }\n.pin { position:absolute; border:2px solid white; box-shadow:0 2px 6px #102e295e }\n.pin.selected,.pin.finish { background:var(--accent); color:var(--ink); border-color:var(--ink) }\n.leaflet-popup-content { line-height:1.6; font-size:14px }\n.leaflet-control-attribution { max-width:100%; text-align:right }\n@media (max-width:800px) {\n  header { height:52px; padding:0 16px; gap:8px }\n  header strong { font-size:18px }\n  header span { font-size:11px }\n  main { height:calc(100dvh - 52px); display:flex; flex-direction:column }\n  .canvas { order:-1; height:42%; flex-shrink:0 }\n  aside { flex:1; overflow:auto; display:block }\n  .summary { padding:16px 20px }\n  h1 { font-size:19px }\n  dl { margin-top:10px }\n  dd { font-size:16px }\n  .itinerary { overflow:visible; padding-top:16px }\n  .leaflet-control-attribution { font-size:10px }\n}\n.pin.group { border-radius:16px; font-size:12px; background:#103f35 }\nheader a { text-decoration:none; color:white; display:flex; align-items:center; gap:10px }\n.new { background:#cdf476; font-weight:650; color:var(--ink); border-radius:8px; padding:7px 13px; margin-left:12px }\nnav { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 10px }\nnav a { color:var(--muted); padding:11px 14px; border-radius:11px; border:1px solid #cddbd4; text-decoration:none; font-size:13px; font-weight:550 }\nnav a:hover { border-color:var(--pine) }\nnav a[aria-current] { color:var(--pine); background:#ebf8ec; border-color:currentColor; box-shadow:inset 0 0 0 1px currentColor }\nnav strong { display:block; font-size:23px; letter-spacing:-.5px }\n.delta { margin:0; line-height:1.5 }\n.tag,.low { background:#ffdf86; color:#563a00 }\n.tag { width:fit-content; border-radius:5px; padding:2px 6px; font-weight:600 }\n.estimate { background:#98451a }\n.leaflet-popup-content { font-size:13px; max-width:58vw; margin:12px 25px 12px 16px }\n.leaflet-popup-content div:last-child { color:var(--pine); margin-top:4px }\n@media (max-height:620px) {\n  aside { display:block; overflow:auto }\n  .itinerary { overflow:visible }\n}\n@media (max-width:800px) {\n  .canvas { height:38% }\n  nav { margin:10px 0 6px }\n  nav a { padding:8px 12px; font-size:12px }\n  nav strong { font-size:20px }\n  .new { margin-left:0; padding:5px 10px; font-size:12px }\n  .delta { font-size:12px }\n}\n@media (max-width:480px) {\n  .stop { padding:12px 16px; gap:10px }\n  li:not(:last-child)::before { left:29px }\n  header span { display:none }\n  .new { margin-left:auto }\n}\n@media (max-width:600px) {\n  .canvas:has(.leaflet-popup) #fit,.canvas:has(.leaflet-popup) #offline { visibility:hidden }\n  .leaflet-popup-content { max-width:56vw; font-size:12px; line-height:1.4 }\n}\n</style>\n</head>\n<body>\n  <header>\n    <a class=\"brand\" href=\"/\" aria-label=\"Fuel Route home\">\n  <svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" aria-hidden=\"true\">\n    <circle cx=\"6\" cy=\"24\" r=\"3.5\"/><circle cx=\"26\" cy=\"8\" r=\"3.5\"/>\n    <path d=\"M10 24h11a4 4 0 0 0 0-8H11a4 4 0 0 1 0-8h11\"/>\n  </svg>\n  <strong>Fuel Route</strong>\n</a>\n\n    <span>500 mi range &nbsp; / &nbsp; 10 mpg</span>\n    <a class=\"new\" href=\"/\">New trip</a>\n  </header>\n  <main>\n    <aside>\n      <section class=\"summary\">\n        <h1>Chicago, IL <span>→</span> Milwaukee, WI</h1>\n        <dl>\n          <div><dt>Distance</dt><dd>100.0 mi</dd></div>\n          <div><dt>Driving time</dt><dd>2.0 hr</dd></div>\n          <div><dt>Fuel</dt><dd>10.00 gal</dd></div>\n        </dl>\n        \n        <nav aria-label=\"Compare fuel plans\">\n          <a href=\"?optimization=cheapest\" aria-current=\"page\">\n            Cheapest <strong>$32.25</strong>1 stop\n          </a>\n          <a href=\"?optimization=balanced\" >\n            Balanced <strong>$32.25</strong>1 stop\n          </a>\n        </nav>\n        \n        <p class=\"delta\">Both plans have the same stops. Extra limit $3.00.</p>\n        \n        \n      </section>\n      <section class=\"itinerary\">\n        <h2>Fuel stops <span>1</span></h2>\n        <p>City centers only. Detours and stop time excluded.</p>\n        <p class=\"warning\">No starting station found. Origin fuel uses the mean price within 50 miles.</p>\n        <ol>\n          \n          <li><button class=\"stop\" type=\"button\" aria-pressed=\"false\">\n            <span class=\"number estimate\">1</span>\n            <span class=\"place\">\n              <strong>Estimated origin fuel</strong>\n              <span>Nearby average</span>\n              <small>Mile 0.0 · $3.225/gal</small>\n              <small>Tank 0.00 → 10.00 gal</small>\n              \n            </span>\n            <span class=\"amount\"><strong>$32.25</strong>\n              <small>10.000 gal</small>\n            </span>\n          </button></li>\n          \n        </ol>\n        <footer>City locations by US Census Bureau and <a href=\"https://www.geonames.org/\">GeoNames</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a></footer>\n      </section>\n    </aside>\n    <section class=\"canvas\" aria-label=\"Route map\">\n      <div id=\"map\"></div>\n      <button id=\"fit\" type=\"button\">\n        <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\">\n          <path d=\"M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4\"/>\n        </svg>Fit route\n      </button>\n      <span id=\"offline\" hidden>Map tiles unavailable</span>\n    </section>\n  </main>\n  <script id=\"plan\" type=\"application/json\">{\"optimization\": \"cheapest\", \"total_cost\": 32.25, \"total_stops\": 1, \"stops\": [{\"stop_number\": 1, \"station_id\": null, \"name\": \"Estimated origin fuel\", \"address\": null, \"city\": null, \"state\": \"IL\", \"latitude\": 41.85003, \"longitude\": -87.65005, \"mile_marker\": 0.0, \"miles_off_route\": null, \"price_per_gallon\": 3.22500002, \"gallons_bought\": 10.0, \"cost\": 32.25, \"estimated_price\": true, \"price_source\": \"nearby\", \"lowest_price\": false, \"arrival_gallons\": 0.0, \"departure_gallons\": 10.0, \"miles_to_next_stop\": 100.0, \"reason\": \"Buy enough to finish with an empty tank.\"}], \"start\": \"Chicago, IL\", \"finish\": \"Milwaukee, WI\", \"distance_miles\": 100.0, \"duration_hours\": 2.0, \"total_gallons\": 10.0, \"currency\": \"USD\", \"range_miles\": 500, \"mpg\": 10.0, \"tank_capacity_gallons\": 50.0, \"coordinate_accuracy\": \"city_level\", \"max_extra_cost\": 3.0, \"comparison\": {\"cheapest\": {\"total_cost\": 32.25, \"total_stops\": 1}, \"balanced\": {\"total_cost\": 32.25, \"total_stops\": 1}, \"stops_saved\": 0, \"extra_cost\": 0.0}, \"assumptions\": [\"Start empty. Stations within 10 miles of the route origin count as mile zero.\", \"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\", \"Fixed route. USD costs rounded per purchase. Duration is driving time only.\", \"No starting station found. Origin fuel uses the mean price within 50 miles.\"], \"attribution\": \"Routing by OSRM / FOSSGIS, \\u00a9 OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\", \"route_geojson\": {\"type\": \"LineString\", \"coordinates\": [[-87.65005, 41.85003], [-87.75, 42.5], [-87.90647, 43.0389]]}}</script>\n  <script src=\"/leaflet/leaflet.js\"\n          integrity=\"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=\" crossorigin=\"\"></script>\n  <script>const plan = JSON.parse(document.getElementById(\"plan\").textContent);\nconst map = L.map(\"map\", {zoomControl:false});\nconst pointTrip = plan.route_geojson.type === \"Point\";\nconst coords = pointTrip ? [plan.route_geojson.coordinates] : plan.route_geojson.coordinates;\nconst bounds = L.latLngBounds(coords.map(([lng,lat]) => [lat,lng]));\nplan.stops.forEach(stop => bounds.extend([stop.latitude,stop.longitude]));\nconst overview = {padding:[36,48], maxZoom:12, animate:false};\nmap.fitBounds(bounds, overview);\nL.control.zoom({position:\"topright\"}).addTo(map);\nconst tiles = L.tileLayer(\"https://tile.openstreetmap.org/{z}/{x}/{y}.png\", {\n  maxZoom:19,\n  attribution:'© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a> · <a href=\"https://www.openstreetmap.org/fixthemap\">Fix the map</a> · OSRM / FOSSGIS'\n}).addTo(map);\nlet loaded = 0;\ntiles.on(\"tileload\", () => { loaded++; document.querySelector(\"#offline\").hidden = true; });\ntiles.on(\"load\", () => { document.querySelector(\"#offline\").hidden = loaded > 0; });\n\nif (!pointTrip) {\n  L.geoJSON(plan.route_geojson, {color:\"white\", weight:8}).addTo(map);\n  L.geoJSON(plan.route_geojson, {color:\"#006552\", weight:5}).addTo(map);\n}\nconst buttons = [...document.querySelectorAll(\".stop\")];\n\nfunction icon(text, style=\"\") {\n  return L.divIcon({className:\"pin \" + style, html:text, iconSize:[29,29]});\n}\nfunction pinStyle(stop) {\n  return stop.lowest_price ? \"low\" : stop.estimated_price ? \"estimate\" : \"\";\n}\nfunction select(index) {\n  buttons.forEach((button,i) => button.setAttribute(\"aria-pressed\", i === index));\n  markers.forEach((marker,i) => {\n    marker.setIcon(icon(String(i+1), i === index ? \"selected\" : pinStyle(plan.stops[i])));\n    marker.setZIndexOffset(i === index ? 2000 : 0);\n  });\n}\nconst markers = plan.stops.map((stop,i) => {\n  const location = [stop.latitude, stop.longitude];\n  const marker = L.marker(location, {icon:icon(String(i+1),pinStyle(stop)), title:stop.name});\n  const content = document.createElement(\"div\");\n  const title = document.createElement(\"strong\");\n  title.textContent = stop.name;\n  const detail = document.createElement(\"div\");\n  detail.textContent = stop.estimated_price ? \"Estimated from the \" + stop.price_source + \" average\" :\n    stop.address + \" · \" + stop.miles_off_route.toFixed(1) + \" mi off route\";\n  const reason = document.createElement(\"div\");\n  reason.textContent = stop.reason + \" Next leg \" + stop.miles_to_next_stop.toFixed(1) + \" mi.\";\n  content.append(title, detail, \"Mile \" + stop.mile_marker.toFixed(1) + \" · $\" + stop.cost.toFixed(2), reason);\n  marker.bindPopup(content, {autoPanPaddingTopLeft:[6,12],autoPanPaddingBottomRight:[48,10]});\n  marker.on(\"click\", () => {\n    select(i);\n    buttons[i].scrollIntoView({block:\"nearest\"});\n  });\n  buttons[i].addEventListener(\"click\", () => {\n    select(i);\n    map.setView(location, 11, {animate:false});\n    marker.openPopup();\n  });\n  return marker;\n});\n// At overview zoom, replace overlapping consecutive markers with a range.\nconst visible = L.layerGroup().addTo(map);\nfunction drawStops() {\n  visible.clearLayers();\n  for (let first = 0; first < markers.length;) {\n    const point = markers[first].getLatLng();\n    const anchor = map.latLngToLayerPoint(point);\n    let next = first + 1;\n    while (next < markers.length && map.getZoom() < 11) {\n      const pixel = map.latLngToLayerPoint(markers[next].getLatLng());\n      if (anchor.distanceTo(pixel) >= 51) break;\n      next++;\n    }\n    if (next === first + 1) {\n      visible.addLayer(markers[first]);\n    } else {\n      const range = (first + 1) + \"–\" + next;\n      const group = L.latLngBounds(markers.slice(first,next).map(m => m.getLatLng()));\n      const badge = L.divIcon({className:\"pin group\",html:range,iconSize:[47,28]});\n      L.marker(point,{icon:badge,title:\"Zoom to stops \" + range})\n        .on(\"click\", () => map.fitBounds(group,{padding:[55,55],maxZoom:11}))\n        .addTo(visible);\n    }\n    first = next;\n  }\n}\nmap.on(\"zoomend\",drawStops);\nconst origin = coords[0];\nif (!pointTrip) L.circleMarker([origin[1],origin[0]], {radius:6,weight:2,color:\"#102e29\",fillColor:\"#cdf476\",fillOpacity:1})\n  .addTo(map).bindTooltip(document.createTextNode(plan.start));\nconst end = coords.at(-1);\nL.marker([end[1],end[0]], {icon:icon(\"⚑\",\"finish\"), title:pointTrip ? \"Start and finish\" : \"Finish\"}).addTo(map)\n  .bindTooltip(document.createTextNode(plan.finish));\nfunction fit() {\n  map.closePopup();\n  select(-1);\n  map.fitBounds(bounds, overview);\n}\ndocument.getElementById(\"fit\").addEventListener(\"click\", fit);\ndrawStops();\n</script>\n</body>\n</html>\n"
+  }
+}

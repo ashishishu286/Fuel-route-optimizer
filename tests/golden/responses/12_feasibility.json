@@ -1,0 +1,325 @@
+{
+  "fuel_gap": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "120",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "fuel_gap",
+      "detail": "No fuel between mile 0 and 1000.000000 (500-mile range).",
+      "from_mile": 0.0,
+      "to_mile": 1000.0
+    },
+    "raw_json": "{\"code\":\"fuel_gap\",\"detail\":\"No fuel between mile 0 and 1000.000000 (500-mile range).\",\"from_mile\":0.0,\"to_mile\":1000.0}"
+  },
+  "gap_repeat": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "120",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "fuel_gap",
+      "detail": "No fuel between mile 0 and 1000.000000 (500-mile range).",
+      "from_mile": 0.0,
+      "to_mile": 1000.0
+    },
+    "raw_json": "{\"code\":\"fuel_gap\",\"detail\":\"No fuel between mile 0 and 1000.000000 (500-mile range).\",\"from_mile\":0.0,\"to_mile\":1000.0}"
+  },
+  "exact_range_recovery": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "1585",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 1,
+    "osrm_calls": [],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "map_url": "http://localhost:8000/api/route/1efd00ed334f6f1a820182fa9af09403e9342100216c6c5376c238fe8b347a6c/map/",
+      "metadata": {
+        "cache_hit": false,
+        "external_calls": 0,
+        "time_ms": 2.0
+      },
+      "optimization": "cheapest",
+      "total_cost": 322.5,
+      "total_stops": 1,
+      "stops": [
+        {
+          "stop_number": 1,
+          "station_id": 5,
+          "name": "Origin & Co.",
+          "address": "I-55 / Exit 1",
+          "city": "Chicago",
+          "state": "IL",
+          "latitude": 41.85003,
+          "longitude": -87.65005,
+          "mile_marker": 0.0,
+          "miles_off_route": 0.0,
+          "price_per_gallon": 3.225,
+          "gallons_bought": 100.0,
+          "cost": 322.5,
+          "estimated_price": false,
+          "price_source": "station",
+          "lowest_price": true,
+          "arrival_gallons": 0.0,
+          "departure_gallons": 100.0,
+          "miles_to_next_stop": 1000.0,
+          "reason": "Buy enough to finish with an empty tank."
+        }
+      ],
+      "start": "Chicago, IL",
+      "finish": "Milwaukee, WI",
+      "distance_miles": 1000.0,
+      "duration_hours": 2.0,
+      "total_gallons": 100.0,
+      "currency": "USD",
+      "range_miles": 1000,
+      "mpg": 10.0,
+      "tank_capacity_gallons": 100.0,
+      "coordinate_accuracy": "city_level",
+      "max_extra_cost": 3.0,
+      "comparison": {
+        "cheapest": {
+          "total_cost": 322.5,
+          "total_stops": 1
+        },
+        "balanced": {
+          "total_cost": 322.5,
+          "total_stops": 1
+        },
+        "stops_saved": 0,
+        "extra_cost": 0.0
+      },
+      "assumptions": [
+        "Start empty. Stations within 10 miles of the route origin count as mile zero.",
+        "City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.",
+        "Fixed route. USD costs rounded per purchase. Duration is driving time only."
+      ],
+      "attribution": "Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.",
+      "route_geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -87.65005,
+            41.85003
+          ],
+          [
+            -87.75,
+            42.5
+          ],
+          [
+            -87.90647,
+            43.0389
+          ]
+        ]
+      }
+    },
+    "raw_json": "{\"map_url\":\"http://localhost:8000/api/route/1efd00ed334f6f1a820182fa9af09403e9342100216c6c5376c238fe8b347a6c/map/\",\"metadata\":{\"cache_hit\":false,\"external_calls\":0,\"time_ms\":2.0},\"optimization\":\"cheapest\",\"total_cost\":322.5,\"total_stops\":1,\"stops\":[{\"stop_number\":1,\"station_id\":5,\"name\":\"Origin & Co.\",\"address\":\"I-55 / Exit 1\",\"city\":\"Chicago\",\"state\":\"IL\",\"latitude\":41.85003,\"longitude\":-87.65005,\"mile_marker\":0.0,\"miles_off_route\":0.0,\"price_per_gallon\":3.225,\"gallons_bought\":100.0,\"cost\":322.5,\"estimated_price\":false,\"price_source\":\"station\",\"lowest_price\":true,\"arrival_gallons\":0.0,\"departure_gallons\":100.0,\"miles_to_next_stop\":1000.0,\"reason\":\"Buy enough to finish with an empty tank.\"}],\"start\":\"Chicago, IL\",\"finish\":\"Milwaukee, WI\",\"distance_miles\":1000.0,\"duration_hours\":2.0,\"total_gallons\":100.0,\"currency\":\"USD\",\"range_miles\":1000,\"mpg\":10.0,\"tank_capacity_gallons\":100.0,\"coordinate_accuracy\":\"city_level\",\"max_extra_cost\":3.0,\"comparison\":{\"cheapest\":{\"total_cost\":322.5,\"total_stops\":1},\"balanced\":{\"total_cost\":322.5,\"total_stops\":1},\"stops_saved\":0,\"extra_cost\":0.0},\"assumptions\":[\"Start empty. Stations within 10 miles of the route origin count as mile zero.\",\"City-level positions within 10 miles of the route. Detours, reserves and stop time excluded.\",\"Fixed route. USD costs rounded per purchase. Duration is driving time only.\"],\"attribution\":\"Routing by OSRM / FOSSGIS, © OpenStreetMap contributors. Cities by GeoNames and US Census Bureau.\",\"route_geojson\":{\"type\":\"LineString\",\"coordinates\":[[-87.65005,41.85003],[-87.75,42.5],[-87.90647,43.0389]]}}"
+  },
+  "no_route": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "93",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "no_route",
+      "detail": "No driving route or nearby road was found for these locations."
+    },
+    "raw_json": "{\"code\":\"no_route\",\"detail\":\"No driving route or nearby road was found for these locations.\"}"
+  },
+  "no_segment": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "93",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "no_route",
+      "detail": "No driving route or nearby road was found for these locations."
+    },
+    "raw_json": "{\"code\":\"no_route\",\"detail\":\"No driving route or nearby road was found for these locations.\"}"
+  },
+  "same_point": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "76",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "no_route",
+      "detail": "The locations resolve to the same road point."
+    },
+    "raw_json": "{\"code\":\"no_route\",\"detail\":\"The locations resolve to the same road point.\"}"
+  },
+  "zero_meters": {
+    "status": 422,
+    "headers": {
+      "Content-Type": "application/json",
+      "Allow": "OPTIONS, POST",
+      "X-Frame-Options": "DENY",
+      "Content-Length": "76",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "sql_count": 0,
+    "osrm_calls": [
+      {
+        "url": "https://router.project-osrm.org/route/v1/driving/-87.65005,41.85003;-87.90647,43.0389",
+        "params": {
+          "geometries": "geojson",
+          "overview": "full",
+          "steps": "false",
+          "generate_hints": "false",
+          "radiuses": "10000;10000"
+        },
+        "headers": {
+          "User-Agent": "FuelRouteAssessment/2.0 (educational demo)"
+        },
+        "allow_redirects": false,
+        "timeout": [
+          8,
+          20
+        ]
+      }
+    ],
+    "price_version": "00000000000040008000000000000001",
+    "body_kind": "json",
+    "body": {
+      "code": "no_route",
+      "detail": "The locations resolve to the same road point."
+    },
+    "raw_json": "{\"code\":\"no_route\",\"detail\":\"The locations resolve to the same road point.\"}"
+  }
+}
